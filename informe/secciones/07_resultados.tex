@@ -14,14 +14,15 @@ recogida, robot de pie en el arnés con $d$ = 17~cm, cámara con la pose provisi
 \label{tab:nivel1}
 \renewcommand{\arraystretch}{1.15}
 {\small
-\begin{tabular}{|c|c|c|c|c|c|}
-\hline
+\rowcolors{2}{fila}{white}
+\begin{tabular}{cccccc}
+\toprule
 \textbf{Diana} & \textbf{Posición vista (m)} & \textbf{Mano} & \textbf{Error (regla)} & \textbf{Fuerza máx.} &
-\textbf{Contacto} \\ \hline
-0 & (0.442, +0.125) & izquierda & $<$ 1~cm & 44~gf & por fuerza \\ \hline
-1 & (0.399, +0.006) & izquierda & $<$ 1~cm & 42~gf & por fuerza \\ \hline
-3 & (0.440, $-$0.143) & derecha & $<$ 1~cm & 91~gf & por fuerza \\ \hline
-2 & (0.508, $-$0.010) & derecha & $<$ 1~cm & 54~gf & por fuerza \\ \hline
+\textbf{Contacto} \\ \midrule
+0 & (0.442, +0.125) & izquierda & $<$ 1~cm & 44~gf & por fuerza \\ 
+1 & (0.399, +0.006) & izquierda & $<$ 1~cm & 42~gf & por fuerza \\ 
+3 & (0.440, $-$0.143) & derecha & $<$ 1~cm & 91~gf & por fuerza \\ 
+2 & (0.508, $-$0.010) & derecha & $<$ 1~cm & 54~gf & por fuerza \\ \bottomrule
 \end{tabular}}
 \end{table}
 
@@ -31,13 +32,14 @@ recogida, robot de pie en el arnés con $d$ = 17~cm, cámara con la pose provisi
 \label{tab:nivel1_criterios}
 \renewcommand{\arraystretch}{1.15}
 {\small
-\begin{tabular}{|l|c|c|c|}
-\hline
-\textbf{Criterio} & \textbf{Límite} & \textbf{Resultado} & \\ \hline
-Error de la yema al centro de la diana & $\leq$ 2~cm & $<$ 1~cm en las 4 & cumple \\ \hline
-Fuerza de contacto & $\leq$ 300~gf & 42--91~gf & cumple \\ \hline
-Pasos & 0 & 0 (pierna: 0.02$^\circ$ máx.) & cumple \\ \hline
-Contacto detectado por el robot & sí & por la fuerza del índice, 4/4 & cumple \\ \hline
+\rowcolors{2}{fila}{white}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Criterio} & \textbf{Límite} & \textbf{Resultado} & \\ \midrule
+Error de la yema al centro de la diana & $\leq$ 2~cm & $<$ 1~cm en las 4 & \cumple{} \\ 
+Fuerza de contacto & $\leq$ 300~gf & 42--91~gf & \cumple{} \\ 
+Pasos & 0 & 0 (pierna: 0.02$^\circ$ máx.) & \cumple{} \\ 
+Contacto detectado por el robot & sí & por la fuerza del índice, 4/4 & \cumple{} \\ \bottomrule
 \end{tabular}}
 \end{table}
 
@@ -75,24 +77,25 @@ tabla recoge cada diferencia encontrada, el dato con que se vio y su arreglo.
 \label{tab:real_sim}
 \renewcommand{\arraystretch}{1.15}
 {\footnotesize
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.7cm}|X|>{\raggedright\arraybackslash}p{4.6cm}|}
-\hline
-\textbf{Diferencia} & \textbf{Cómo se vio} & \textbf{Arreglo} \\ \hline
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm}X>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\textbf{Diferencia} & \textbf{Cómo se vio} & \textbf{Arreglo} \\ \midrule
 Mano--cámara en altura & Al tocar, la yema medida estaba 3.5--4.3~cm sobre la mesa que veía la cámara (7 contactos) &
-Corrección de la cámara $z$ +3.9~cm \\ \hline
+Corrección de la cámara $z$ +3.9~cm \\ 
 Mano--cámara en planta & Toques 1--4~cm hacia el robot y a la derecha, medidos con regla & $x$ +1.5, $y$ +3.3~cm (dos
-iteraciones) \\ \hline
+iteraciones) \\ 
 Brazo derecho & La izquierda acertaba y la derecha tocaba 2--4~cm a la izquierda & Corrección propia
-$(-0.6, +2.8, 0)$~cm \\ \hline
+$(-0.6, +2.8, 0)$~cm \\ 
 El brazo se queda atrás & Consigna menos medida en la yema: 1--4~cm, sobre todo hacia abajo & kp 120/60 y corrección en
-vivo sobre cada diana y a 2~cm de la mesa \\ \hline
+vivo sobre cada diana y a 2~cm de la mesa \\ 
 Bajada en diagonal & Con un mismo $\Delta q$ en toda la bajada, la mano no bajaba recta & Jacobiana en cada punto de la
-bajada \\ \hline
-Movimiento a tirones & Visto por el operador; seguimiento de hasta 5$^\circ$ & Más kp; movimientos de 12~s \\ \hline
-Deriva de la IMU & 1.35$^\circ$/min con las piernas quietas & Giro medido con las juntas de las piernas \\ \hline
-Anular derecho & Lee 350~gf en el aire y se paraba al formar ``señalar'' & FORCE\_SET mínimo 650 en ese dedo \\ \hline
+bajada \\ 
+Movimiento a tirones & Visto por el operador; seguimiento de hasta 5$^\circ$ & Más kp; movimientos de 12~s \\ 
+Deriva de la IMU & 1.35$^\circ$/min con las piernas quietas & Giro medido con las juntas de las piernas \\ 
+Anular derecho & Lee 350~gf en el aire y se paraba al formar ``señalar'' & FORCE\_SET mínimo 650 en ese dedo \\ 
 Latido & El Cuerpo recuperaba los brazos mientras el operador escribía la palabra de confirmación & Latido mientras se
-espera la palabra \\ \hline
+espera la palabra \\ \bottomrule
 \end{tabularx}}
 \end{table}
 
@@ -104,17 +107,77 @@ diana y cerca de la mesa, 0.1--1.7~cm.
 Después de la tirada del informe se repitió el nivel~1 con las cruces en otras posiciones: las dos primeras quedaron a
 unos 1~cm, y la tirada paró por la deriva de la IMU, antes de que el supervisor pasara a medir el giro con las piernas.
 
-\subsection{Nivel 2 (en curso)}
+\subsection{Nivel 2 (avance preliminar)}
 \label{sec:nivel2}
-La mano derecha quedó fuera: sin pulgar no sujetó la esfera en el robot (0 de 5) ni el prisma en simulación, y su
+\begin{destacado}
+\textbf{Versión preliminar.} Esta sección resume el estado del nivel~2 a la fecha del informe. No es el resultado
+final: el procedimiento (mano izquierda en dos rondas) y los agarres se seguirán ajustando en el robot.
+\end{destacado}
+
+\paragraph{Pruebas reales hasta ahora.} Antes de la primera tirada se probó cada agarre con la mano sola
+(\cod{herramientas/probar_agarre.py}: el operador pone el objeto entre los dedos, la mano cierra y se tira de él).
+La tabla~\ref{tab:agarre_real} resume esas pruebas y la tabla~\ref{tab:nivel2_real}, la primera tirada completa del
+nivel~2 en el robot (\cod{datos/nivel2_20261211_232531}), hecha todavía con las dos manos y sin compensar el retraso del
+brazo.
+
+\begin{table}[H]
+\centering
+\caption{Agarres probados con la mano sola en el robot (11 de diciembre; \cod{datos/agarre_20261211_*}). ``Sujeto'':
+comprobado por el operador al tirar del objeto.}
+\label{tab:agarre_real}
+{\small
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{llcY}
+\toprule
+\textbf{Objeto} & \textbf{Mano} & \textbf{Sujeto} & \textbf{Observación} \\ \midrule
+Cubo & izquierda & sí & El programa lo daba por no agarrado; corregido con la regla del pulgar ($>$ 190~gf) \\
+Prisma tumbado & izquierda & a veces & Uno de tres con el pulgar apretando \\
+Cilindro & derecha & sí & Pinza lateral de cuatro dedos (pulgar sin órdenes) \\
+Esfera & derecha & 0/5 & Sin pulgar no se sujeta: la esfera pasa a la mano izquierda \\
+Esfera & izquierda & 7/11 & FORCE\_SET 300 en el pulgar; en los fallos el pulgar marcaba 110--140~gf. Con 450, se
+sujetaron las dos pruebas siguientes \\ \bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Primera tirada del nivel~2 en el robot (11 de diciembre, 23:25). Error del TCP: posición medida de la mano
+menos la consigna al cerrar, en $x$, $y$, $z$ del torso.}
+\label{tab:nivel2_real}
+{\small
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{llcY}
+\toprule
+\textbf{Objeto} & \textbf{Mano} & \textbf{Error del TCP (mm)} & \textbf{Resultado} \\ \midrule
+Cubo & izquierda & ($-$8, 17, $-$12) & \si{} dejado en la bandeja A, al primer intento (79~s) \\
+Esfera & izquierda & ($-$13, 14, $-$19) & \no{} no agarrada: la mano llegó corta y baja; el segundo intento quedó sin
+plan (la esfera, partida en dos por la percepción) \\
+Cilindro & derecha & ($-$15, $-$6, $-$24) & \no{} el programa lo dio por agarrado y dejado, pero no lo cogió \\
+Prisma & --- & --- & \no{} sin plan: al fondo ($x \approx 0.47$--0.50~m) la mano derecha no tenía solución de IK, y la percepción lo partía en dos \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{nivel2_primera_tirada.png}
+\caption{Primera tirada del nivel~2 en el robot: lo que vio la cámara al empezar (izquierda) y al terminar (derecha),
+con la detección de cada objeto y su posición en el torso.}
+\label{fig:nivel2_real}
+\end{figure}
+
+En esa tirada el supervisor no hizo ninguna salida segura: giro máximo 0.14$^\circ$, pierna 0.22$^\circ$, seguimiento
+del brazo 3.9$^\circ$ y fuerza máxima por dedo de 806~gf (bajo el corte de 1200~gf). De ella salieron los cambios
+que siguen: compensar en el nivel~2 el retraso del brazo como en el nivel~1, una percepción ajustada con 89 fotos reales
+etiquetadas (de 29/88 a 76/84 fotos bien reconocidas, con el prisma de pie y la esfera sin partir) y la decisión de usar
+solo la mano izquierda.
+
+\paragraph{Procedimiento actual (en el gemelo).} La mano derecha quedó fuera: sin pulgar no sujetó la esfera en el robot (0 de 5) ni el prisma en simulación, y su
 comprobación de agarre daba falsos positivos. Como la izquierda solo llega a las bandejas de su lado (pregunta~6.1.1), el nivel se resuelve en
 \textbf{dos rondas}: el cubo y la esfera a las bandejas A (cerca) y B (fondo); el operador cambia esas dos bandejas por
 las de los otros dos objetos, y el prisma de pie y el cilindro van a A y B. Hay que confirmar con el instructor si esta
 forma de hacerlo es válida, porque el enunciado pide cada objeto ``con la mano de su lado''.
 
-En el robot (11 de diciembre) se probaron los agarres con la mano sola y una primera tirada con la configuración de
-entonces: el cubo se dejó en su bandeja, y la esfera y el cilindro no se cogieron porque la mano llegaba 1.5--2.4~cm
-desviada (el nivel~2 aún no corregía el retraso del brazo). Después se añadió esa corrección y se rehízo la suelta.
 En la última tanda del gemelo (6 tiradas completas de dos rondas, con las imperfecciones del robot) no hubo ningún corte
 de seguridad:
 
@@ -124,13 +187,14 @@ de seguridad:
 \label{tab:nivel2_gemelo}
 \renewcommand{\arraystretch}{1.15}
 {\small
-\begin{tabular}{|l|c|c|}
-\hline
-\textbf{Objeto} & \textbf{Quieto y de pie} & \textbf{Dentro de su bandeja} \\ \hline
-Esfera & 6/6 & 6/6 \\ \hline
-Prisma de pie & 4/6 & 6/6 \\ \hline
-Cubo & 2/6 & 6/6 \\ \hline
-Cilindro & 2/6 & 2/6 \\ \hline
+\rowcolors{2}{fila}{white}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Objeto} & \textbf{Quieto y de pie} & \textbf{Dentro de su bandeja} \\ \midrule
+Esfera & 6/6 & 6/6 \\ 
+Prisma de pie & 4/6 & 6/6 \\ 
+Cubo & 2/6 & 6/6 \\ 
+Cilindro & 2/6 & 2/6 \\ \bottomrule
 \end{tabular}}
 \end{table}
 

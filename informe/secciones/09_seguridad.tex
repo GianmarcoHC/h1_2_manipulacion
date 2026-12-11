@@ -8,33 +8,34 @@
 \label{tab:seguridad}
 \renewcommand{\arraystretch}{1.12}
 {\footnotesize
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|X|>{\raggedright\arraybackslash}p{1.9cm}|}
-\hline
-\textbf{Condición} & \textbf{Cómo se cumple} & \textbf{Estado} \\ \hline
-Operador con el mando y L2\,+\,B listo & En todas las tiradas; el Cuerpo amortigua con L2\,+\,B y congela con L1 & cumple \\ \hline
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.4cm}X>{\raggedright\arraybackslash}p{1.9cm}}
+\toprule
+\textbf{Condición} & \textbf{Cómo se cumple} & \textbf{Estado} \\ \midrule
+Operador con el mando y L2\,+\,B listo & En todas las tiradas; el Cuerpo amortigua con L2\,+\,B y congela con L1 & \cumple{} \\ 
 Nadie al alcance con los brazos activos; objetos solo con el supervisor en espera & Procedimiento; los programas miran
-con los brazos en la pose de espera & cumple \\ \hline
+con los brazos en la pose de espera & \cumple{} \\ 
 Movimiento $\geq$ 8~s; velocidad articular $\leq$ 0.5~rad/s & En la configuración; el Cuerpo rechaza menos de 8~s y
-alarga los caminos que pasan de 0.5~rad/s (nivel~1: 12~s) & cumple \\ \hline
-kp del brazo $\leq$ 150 & El Cuerpo no arranca con más; se usa 120/60 & cumple \\ \hline
+alarga los caminos que pasan de 0.5~rad/s (nivel~1: 12~s) & \cumple{} \\ 
+kp del brazo $\leq$ 150 & El Cuerpo no arranca con más; se usa 120/60 & \cumple{} \\ 
 FORCE\_SET antes de cada cierre, $\leq$ 800~gf; corte a 1200~gf medidos & \cod{Mano.preforma} escribe FORCE\_SET antes
-de los ángulos y lo recorta a 800; el supervisor corta a 1200~gf (3 lecturas) & cumple \\ \hline
+de los ángulos y lo recorta a 800; el supervisor corta a 1200~gf (3 lecturas) & \cumple{} \\ 
 Palabra de confirmación antes de mover & \texttt{MOVER} en el arnés y en los programas; \texttt{SI} en la salida
-final & cumple \\ \hline
+final & \cumple{} \\ 
 Salida segura ante paso, yaw $>$ 5$^\circ$, roll/pitch $>$ 10$^\circ$, choque, fuerza, cámara, mano, excepción o
 Ctrl+C & \cod{reto/supervisor.py} y el vigilante del Cuerpo; probado en el gemelo (7/7 al tapar la cámara o simular un
-giro); en el robot saltó por la deriva de la IMU & cumple \\ \hline
+giro); en el robot saltó por la deriva de la IMU & \cumple{} \\ 
 Salida segura: congelar, abrir, subir y bajar el peso & Congelar, \emph{subir} 10~cm, \emph{abrir}, pose de espera y
 devolver los brazos: abrir junto a la mesa hacía que los dedos golpearan el tablero (sección~\ref{sec:brazo}) &
-orden cambiado \\ \hline
+orden cambiado \\ 
 Solo \cod{rt/arm_sdk} y Modbus; prohibidos \cod{rt/lowcmd} y \texttt{ReleaseMode} & Cuerpo por \cod{rt/lowcmd} en modo
-Debug, en el arnés (sección~\ref{sec:arquitectura}) & autorizado \\ \hline
+Debug, en el arnés (sección~\ref{sec:arquitectura}) & autorizado \\ 
 FSM 201 comprobada antes de cada tirada & Sustituido: \cod{comprobar.py} comprueba que nadie más publica en
-\cod{rt/lowcmd}, el modo, los motores y la temperatura & sustituido \\ \hline
+\cod{rt/lowcmd}, el modo, los motores y la temperatura & sustituido \\ 
 Rampas de peso de 12~s / 5~s & Equivalente: la toma del control sube kp de 0 a 1 en rampa y la salida es gradual & equivalente
-\\ \hline
+\\ 
 No modificar \texttt{\textasciitilde/robotics40}; carpeta propia & Todo en
-\texttt{\textasciitilde/retos\_Pastor\_Humpiri/manipulacion} & cumple \\ \hline
+\texttt{\textasciitilde/retos\_Pastor\_Humpiri/manipulacion} & \cumple{} \\ \bottomrule
 \end{tabularx}}
 \end{table}
 

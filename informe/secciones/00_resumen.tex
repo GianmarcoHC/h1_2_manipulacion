@@ -21,6 +21,26 @@ junta de la pierna que más se movió lo hizo 0.02$^\circ$). Para llegar ahí hu
 robot la discrepancia mano--cámara (3.9~cm en altura), el retraso del brazo respecto de la consigna (1--4~cm) y un
 sensor de fuerza desviado en la mano derecha.
 
-El nivel~2 está en curso: la mano derecha quedó fuera por la avería del pulgar, y el nivel se resuelve con la mano
-izquierda en dos rondas con las dos bandejas de su lado. La percepción de los objetos se ajustó con 89 fotos reales
-etiquetadas (76 de 84 fotos bien reconocidas, frente a 29 de 88 al empezar).
+\begin{table}[H]
+\centering
+\sans\small
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{c Y c c c}
+\toprule
+\textbf{Nivel} & \textbf{Tarea} & \textbf{Error} & \textbf{Fuerza de contacto} & \textbf{Cumple} \\
+\midrule
+1 & Tocar el centro de cuatro dianas con la yema del índice (robot real, 11 dic) & $<$ 1~cm (límite 2) &
+42--91~gf (límite 300) & \si{} 4/4 \\
+2 & Coger y colocar los cuatro objetos & \multicolumn{3}{c}{en curso: versión preliminar (sección~\ref{sec:nivel2})} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{destacado}
+\textbf{Alcance de esta versión.} El informe está completo hasta el \textbf{nivel~1}. Lo que se dice del nivel~2
+(sección~\ref{sec:nivel2}) es un \textbf{avance preliminar}: resume las pruebas hechas hasta ahora y cambiará con las
+próximas sesiones en el robot.
+\end{destacado}
+
+El código, la configuración, el registro de la tirada del informe y este informe están en
+\cod{github.com/GianmarcoHC/h1_2_manipulacion}.

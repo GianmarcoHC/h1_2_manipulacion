@@ -1,8 +1,8 @@
 # Informe del reto R40-RT-H1_2-0002 (equipo Franco Pastor y Gianmarco Humpiri)
 
-Informe en LaTeX con el formato de las guías de laboratorio de UTEC (`informereto.cls`): objetivos, reto y estación,
+Informe en LaTeX con el mismo estilo que el del seguidor de línea (`informereto.cls`, github.com/fpastor-collab/h1_2_seguidor_linea): objetivos, reto y estación,
 equipo, arquitectura (con la decisión del cuerpo por `rt/lowcmd` en el arnés), plan por hitos, **respuestas a las
-preguntas 6.1–6.4**, resultados (**nivel 1 superado en el robot el 11 dic 2026**; nivel 2 en curso), métricas de la
+preguntas 6.1–6.4**, resultados (**nivel 1 superado en el robot el 11 dic 2026**; nivel 2: **avance preliminar, no definitivo**), métricas de la
 sección 9, seguridad (sección 10), conclusiones y cómo repetir la tirada.
 
 ## Compilar
@@ -24,3 +24,5 @@ Sin LaTeX en la laptop: subir la carpeta `informe/` a Overleaf (compilador pdfLa
 
 Las cifras salen de `../datos/informe/nivel1_final_robot_20261211_035709/` (registros de la tirada), de
 `../docs/BITACORA.md` y de los documentos de `../docs/`.
+
+El PDF compilado es `main.pdf`. **Versión definitiva hasta el nivel 1**; la sección del nivel 2 (7.3) es un avance.

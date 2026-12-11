@@ -52,28 +52,29 @@ una diana u objeto por terminado y el único que puede pedir la salida segura.}
 \label{tab:bloques}
 \renewcommand{\arraystretch}{1.15}
 {\footnotesize
-\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}p{4.4cm}|X|}
-\hline
-\textbf{Bloque} & \textbf{Archivos} & \textbf{Entrada $\rightarrow$ salida} \\ \hline
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}p{4.4cm}X}
+\toprule
+\textbf{Bloque} & \textbf{Archivos} & \textbf{Entrada $\rightarrow$ salida} \\ \midrule
 Calibración & \cod{reto/calibracion.py}, \cod{reto/mesa.py}, \cod{herramientas/medir_mesa.py}, \cod{calibrar_camara.py} &
 Juntas medidas + marcador o regla $\rightarrow$ pose de la cámara en el torso con fecha y residuo
-(\cod{datos/camara_provisional.json}, \cod{datos/calibracion.json}). \\ \hline
+(\cod{datos/camara_provisional.json}, \cod{datos/calibracion.json}). \\ 
 Percepción & \cod{reto/dianas.py}, \cod{reto/objetos.py}, \cod{reto/camara.py} & Color y profundidad $\rightarrow$
 dianas u objetos en el torso, con confianza y marca de tiempo. Recibe fotogramas: funciona igual con la cámara en vivo
-(\cod{FuenteServidor}) que con datos grabados (\cod{FuenteDataset}). \\ \hline
+(\cod{FuenteServidor}) que con datos grabados (\cod{FuenteDataset}). \\ 
 Planificación & \cod{reto/cinematica.py}, \cod{reto/tocar.py}, \cod{reto/agarre.py}, \cod{reto/choques.py} & Diana u
 objeto + estado de los brazos $\rightarrow$ mano elegida y puntos de paso en articulares, dentro de los límites del URDF y
-sin pasar bajo la altura de seguridad salvo el descenso final. \\ \hline
+sin pasar bajo la altura de seguridad salvo el descenso final. \\ 
 Brazo & \cod{reto/brazos.py}, \cod{reto/cuerpo.py} & Puntos de paso $\rightarrow$ camino de mínima sacudida a 500~Hz,
-con duración $\geq$ 8~s y velocidad articular $\leq$ 0.5~rad/s. \\ \hline
+con duración $\geq$ 8~s y velocidad articular $\leq$ 0.5~rad/s. \\ 
 Mano & \cod{reto/mano.py} & Preforma / cerrar / abrir $\rightarrow$ Modbus TCP; FORCE\_SET siempre antes de los ángulos;
-estado (ángulos, fuerzas, errores). \\ \hline
+estado (ángulos, fuerzas, errores). \\ 
 Supervisor & \cod{reto/supervisor.py} & Todo lo anterior + IMU y juntas $\rightarrow$ siguiente estado o salida segura.
-\\ \hline
+\\ 
 Registro & cada programa en \cod{datos/<programa>_<fecha>/} & \cod{supervisor.csv} a 50~Hz,
-\cod{supervisor_eventos.csv}, \cod{registro.csv}, imágenes y \cod{resumen.json} por tirada. \\ \hline
+\cod{supervisor_eventos.csv}, \cod{registro.csv}, imágenes y \cod{resumen.json} por tirada. \\ 
 Cuerpo & \cod{herramientas/arnes.py}, \cod{reto/cuerpo.py} & Teclado del operador + \cod{rt/lowstate} $\rightarrow$
-\cod{rt/lowcmd}; presta los brazos por UDP. \\ \hline
+\cod{rt/lowcmd}; presta los brazos por UDP. \\ \bottomrule
 \end{tabularx}}
 \end{table}
 

@@ -22,18 +22,19 @@ robot en la red \cod{UTEC_H1_2}:
 \label{tab:ficheros}
 \renewcommand{\arraystretch}{1.12}
 {\small
-\begin{tabularx}{\textwidth}{|l|X|}
-\hline
-\textbf{Fichero} & \textbf{Contenido} \\ \hline
-\cod{config_reto_usada.yaml} & La configuración exacta de la tirada (correcciones, ganancias, tiempos, umbrales). \\ \hline
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Fichero} & \textbf{Contenido} \\ \midrule
+\cod{config_reto_usada.yaml} & La configuración exacta de la tirada (correcciones, ganancias, tiempos, umbrales). \\ 
 \cod{resumen.json} & Dianas vistas, plan, resultado por diana (contacto, fuerzas, juntas consigna y medidas), máximos del
-supervisor y eventos. \\ \hline
-\cod{supervisor.csv} & 50~Hz: giro, inclinación, piernas, seguimiento, fuerzas, cámara. \\ \hline
-\cod{supervisor_eventos.csv} & Eventos del supervisor. \\ \hline
-\cod{registro.csv} & Bajadas: táctil, fuerza del índice, seguimiento y contacto. \\ \hline
-\cod{dianas.png} & Lo que vio la cámara, con las cruces detectadas. \\ \hline
-\cod{plan.json} & Plan de cada diana en articulares. \\ \hline
-\cod{datos/camara_provisional.json} & Pose de la cámara en el torso (con fecha) que usó la tirada. \\ \hline
+supervisor y eventos. \\ 
+\cod{supervisor.csv} & 50~Hz: giro, inclinación, piernas, seguimiento, fuerzas, cámara. \\ 
+\cod{supervisor_eventos.csv} & Eventos del supervisor. \\ 
+\cod{registro.csv} & Bajadas: táctil, fuerza del índice, seguimiento y contacto. \\ 
+\cod{dianas.png} & Lo que vio la cámara, con las cruces detectadas. \\ 
+\cod{plan.json} & Plan de cada diana en articulares. \\ 
+\cod{datos/camara_provisional.json} & Pose de la cámara en el torso (con fecha) que usó la tirada. \\ \bottomrule
 \end{tabularx}}
 \end{table}
 
