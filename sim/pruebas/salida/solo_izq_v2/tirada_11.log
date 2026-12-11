@@ -1,0 +1,3 @@
+sim/pruebas/tirada.sh: line 64: 17448 Aborted                 timeout 6000 ./pc.sh $PROG < ${ENTRADA:-/dev/null} > $O/programa.log 2>&1
+programa salio 134
+registro: datos/nivel2_20261211_142436_sim_d7

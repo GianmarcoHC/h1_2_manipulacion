@@ -1,0 +1,1 @@
+cil_fuerte semilla 5 cilindro: NO (mano derecha; a (+12.4,+25.1) cm, inclinado 0)

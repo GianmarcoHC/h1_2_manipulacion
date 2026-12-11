@@ -1,0 +1,2 @@
+programa salio 0
+registro: 

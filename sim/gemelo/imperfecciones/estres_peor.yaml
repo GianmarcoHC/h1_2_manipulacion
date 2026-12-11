@@ -1,0 +1,35 @@
+# PRUEBA DE ESTRES (8 dic), sobre robot_real.yaml: Peor caso: 80 % del par, sesgos aplicados en rodillas y tobillos, par medido x1.4 con sesgos desiguales.
+# No son medidas: sirven para ver hasta donde aguanta el control.
+imu:
+  pitch_desfase_deg: -5.4
+  roll_desfase_deg: 0.0
+  deriva_yaw_deg_min: 0.7
+  ruido_deg: 0.02
+juntas:
+  desfase_deg: {}
+tobillo:
+  sesgo_par_pitch_Nm: 13.0
+par_medido:
+  escala_piernas: 1.4
+  sesgo_Nm:
+    1: -6.0
+    3: 10.0
+    7: 6.0
+    9: 6.0
+camara:
+  pose: referencia
+profundidad:
+  ruido_mm_a_1m: 4.0
+  invalidos: 0.05
+manos:
+  averiados:
+    derecha:
+      4: 1000
+      5: 1000
+par_aplicado:
+  escala_piernas: 0.8
+  sesgo_Nm:
+    3: -5.0
+    9: -5.0
+    4: 5.0
+    10: 5.0

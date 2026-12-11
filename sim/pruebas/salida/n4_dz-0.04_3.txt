@@ -1,0 +1,2 @@
+dz -0.04:   un agarre de 90: sin plan (alfa 30 psi 58: sin IK arriba; alfa 30 psi 68: sin IK arriba; alfa 30 psi 48: sin IK arrib); dos de 45
+dz -0.04: semilla 3: SIN PLAN (paso de 45: alfa 30 psi 58: sin IK arriba; alfa 30 psi 68: sin IK arriba; alfa 30 psi 48: sin IK arrib)

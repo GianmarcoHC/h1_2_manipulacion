@@ -1,0 +1,4 @@
+roz0.7 semilla 4 cubo: COLOCADO (mano derecha; a (-1.0,+0.4) cm, inclinado 8)
+roz0.7 semilla 4 esfera: COLOCADO (mano izquierda; a (+1.5,-0.1) cm, inclinado 43)
+roz0.7 semilla 4 cilindro: NO (mano derecha; a (+2.1,+27.3) cm, inclinado 0)
+roz0.7 semilla 4 prisma: COLOCADO (mano izquierda; a (+0.4,-0.1) cm, inclinado 20)

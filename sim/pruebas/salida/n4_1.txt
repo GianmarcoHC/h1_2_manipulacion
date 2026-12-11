@@ -1,0 +1,1 @@
+semilla 1: NO (1 agarre(s); a 1.8 cm de la cruz, giro 117 grados (error +27), inclinado 64; prisma de (0.45,0.18,-64))

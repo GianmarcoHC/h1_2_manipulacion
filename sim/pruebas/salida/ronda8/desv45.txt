@@ -1,0 +1,6 @@
+desv45: semilla 1001 prisma: COLOCADO (mano izquierda; a (-2.4,+1.0) cm, inclinado 11)
+desv45: semilla 1002 prisma: NO (mano izquierda; a (-13.4,-26.9) cm, inclinado 0)
+desv45: semilla 1003 prisma: SIN PLAN (alfa 30 psi 75: sin IK arriba; alfa 30 psi 85: sin IK arriba; alfa 30 psi 65: si)
+desv45: semilla 1004 prisma: SIN PLAN (alfa 30 psi 60: sin IK arriba; alfa 30 psi 70: sin IK arriba; alfa 30 psi 50: si)
+desv45: semilla 1005 prisma: COLOCADO (mano izquierda; a (-1.4,-0.1) cm, inclinado 11)
+desv45: semilla 1006 prisma: COLOCADO (mano izquierda; a (-1.0,+1.2) cm, inclinado 10)

@@ -1,0 +1,8 @@
+sana_cuboC semilla 1 cubo: COLOCADO (mano derecha; a (-0.4,-1.3) cm, inclinado 0)
+sana_cuboC semilla 2 cubo: NO (mano derecha; a (-0.1,-0.7) cm, inclinado 49)
+sana_cuboC semilla 3 cubo: COLOCADO (mano derecha; a (-0.7,-0.8) cm, inclinado 0)
+sana_cuboC semilla 4 cubo: NO (mano derecha; a (+0.6,-0.7) cm, inclinado 36)
+sana_cuboC semilla 5 cubo: NO (mano derecha; a (-1.0,-1.9) cm, inclinado 90)
+sana_cuboC semilla 6 cubo: COLOCADO (mano derecha; a (-0.7,+0.5) cm, inclinado 0)
+sana_cuboC semilla 7 cubo: COLOCADO (mano derecha; a (+1.7,-1.0) cm, inclinado 0)
+sana_cuboC semilla 8 cubo: COLOCADO (mano derecha; a (-0.1,+0.4) cm, inclinado 0)

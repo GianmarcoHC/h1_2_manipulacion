@@ -1,0 +1,8 @@
+cil_medio | semilla 1 cilindro: NO (mano izquierda; a (-20.3,-34.6) cm, inclinado 0; mano -1.2 cm bajo la base del objeto al cerrar)
+cil_medio | semilla 2 cilindro: NO (mano izquierda; a (-23.4,-28.9) cm, inclinado 90; mano -0.5 cm bajo la base del objeto al cerrar)
+cil_medio | semilla 3 cilindro: NO (mano izquierda; a (+18.5,-21.6) cm, inclinado 90; mano -1.3 cm bajo la base del objeto al cerrar)
+cil_medio | semilla 4 cilindro: NO (mano izquierda; a (-9.7,-29.1) cm, inclinado 0; mano -1.1 cm bajo la base del objeto al cerrar)
+cil_medio_dh1 | semilla 2 cilindro: NO (mano izquierda; a (-23.7,-67.0) cm, inclinado 90; mano -1.1 cm bajo la base del objeto al cerrar)
+cil_medio_dh1 | semilla 1 cilindro: NO (mano izquierda; a (-26.2,-32.7) cm, inclinado 90; mano -0.9 cm bajo la base del objeto al cerrar)
+cil_medio_dh1 | semilla 4 cilindro: NO (mano izquierda; a (-9.1,-32.1) cm, inclinado 0; mano -1.3 cm bajo la base del objeto al cerrar)
+cil_medio_dh1 | semilla 3 cilindro: COLOCADO (mano izquierda; a (-2.2,-1.4) cm, inclinado 0; mano -1.4 cm bajo la base del objeto al cerrar)

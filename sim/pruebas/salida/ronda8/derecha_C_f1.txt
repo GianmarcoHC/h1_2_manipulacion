@@ -1,0 +1,6 @@
+semilla 1001 prisma: SIN PLAN (alfa 0 psi 87: sin IK arriba; alfa 0 psi 97: sin IK arriba; alfa 0 psi 77: sin I)
+semilla 1002 prisma: SIN PLAN (alfa 0 psi 58: sin IK arriba; alfa 0 psi 68: sin IK arriba; alfa 0 psi 48: sin I)
+semilla 1003 prisma: SIN PLAN (alfa 0 psi -72: sin IK arriba; alfa 0 psi -62: sin IK arriba; alfa 0 psi -82: si)
+semilla 1004 prisma: SIN PLAN (alfa 0 psi 65: sin IK en la bajada; alfa 0 psi 75: sin IK arriba; alfa 0 psi 55:)
+semilla 1005 prisma: SIN PLAN (alfa 0 psi -34: sin IK arriba; alfa 0 psi -24: el brazo choca consigo; alfa 0 ps)
+semilla 1006 prisma: SIN PLAN (alfa 0 psi 65: sin IK arriba; alfa 0 psi 75: sin IK arriba; alfa 0 psi 55: sin I)

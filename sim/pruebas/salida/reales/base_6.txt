@@ -1,0 +1,4 @@
+semilla 6 cubo: COLOCADO (mano izquierda; a (+0.6,+0.8) cm, inclinado 0)
+semilla 6 esfera: COLOCADO (mano derecha; a (+1.0,+1.1) cm, inclinado 39)
+semilla 6 cilindro: COLOCADO (mano derecha; a (-2.0,-0.4) cm, inclinado 0)
+semilla 6 prisma: SIN PLAN (alfa 30 psi 45: sin IK arriba; alfa 30 psi 55: sin IK arriba; alfa 30 psi 35: si)

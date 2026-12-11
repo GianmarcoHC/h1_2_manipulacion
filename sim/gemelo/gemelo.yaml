@@ -1,0 +1,73 @@
+# Configuracion del gemelo propio (simulacion en la laptop). No es configuracion del robot: la del reto
+# esta en config/reto.yaml. Aqui van los parametros del SIMULADOR.
+
+fisica:
+  dt: 0.002                 # paso de la fisica (s)
+  velocidad: 1.0            # 1 = tiempo real (si la laptop no llega, el gemelo lo avisa)
+
+dds:
+  dominio: 1                # como el robot simulado de Unitree; --dominio lo cambia
+  interfaz: lo
+  hz_lowstate: 250          # el robot publica a 500 Hz; en la laptop Python no llega (~2.5 ms por mensaje)
+  mode_machine: 6           # el que informa el H1-2 real (medido por el equipo anterior)
+
+# Motores del cuerpo (27). Rangos, limites de par y friccion de las juntas: los del modelo de unitree_mujoco
+# (modelo/h1_2_unitree_mujoco/h1_2_handless.xml), que es el simulador oficial de Unitree. La geometria y las
+# manos son las del modelo oficial con manos (modelo/h1_2_manos_oficial/h1_2.xml).
+juntas_cuerpo:
+  damping: 1.0
+  armature: 0.1
+  frictionloss: 0.2
+
+# Dedos (24 juntas): los mueven las manos simuladas (manos, abajo), como un servo de posicion.
+dedos:
+  armature: 0.002           # sin esto la simulacion diverge (dedos muy ligeros con paso de 2 ms)
+  damping: 0.05
+  kp: 2.0
+  kd: 0.05
+  par_max: 1.0              # N m por junta (indice estirado empujado en la punta: ~1 N m / 0.05 m = 20 N)
+
+# Contacto de la mano (dedos, palma) con los objetos: con rozamiento de GIRO (condim 4). Una yema de goma de ~1 cm
+# de radio: momento de giro ~ mu * fuerza * 2/3 r -> coeficiente ~0.007-0.01 m. Sin esto, condim 3 (puntual): la pinza
+# era un eje y el objeto giraba en la mano (8 dic). SIN calibrar contra la mano real.
+contacto_mano:
+  condim: 4
+  deslizamiento: 1.0
+  giro: 0.01
+  cono_eliptico: true
+  impratio: 10
+  noslip: 5
+
+# Arnes: una cuerda (solo tira, no empuja) desde un punto fijo encima del robot (el polipasto) hasta la
+# placa superior del torso.
+arnes:
+  enganche_torso: [0.0, 0.0, 0.45]   # punto de enganche en el marco del torso (m)
+  rigidez: 20000.0                   # N/m (cuerda: se estira ~3 cm con todo el peso)
+  amortiguamiento: 800.0             # N s/m
+  longitud: 0.30                     # m, longitud de la cuerda sin estirar
+  holgura_pies: 0.03                 # m, pies sobre el suelo al empezar (robot colgado)
+  paso_polipasto: 0.01               # m por pulsacion de tecla
+
+# Manivela simulada: puerto UDP local para que una prueba automatica mueva el polipasto (en el robot lo hace una
+# persona). Mensajes JSON: {"polipasto": -0.01} baja 1 cm; {"leer": 1} responde carga de los pies y cuerda.
+control_puerto: 5590
+
+# Manos simuladas (G2, sim/gemelo/manos.py): un servidor Modbus TCP por mano en 127.0.0.1, como las Inspire reales
+# (en el robot: 192.168.124.211 izquierda y .210 derecha, puerto 6000). Con --dominio N se suma N - 1 al puerto.
+manos:
+  puerto_izquierda: 5711   # + 2 x (dominio - 1): cada dominio su par; lejos de los brazos (5620+) y la camara
+  puerto_derecha: 5710
+  unidades_por_s: 1250       # SPEED_SET 1000: de abierto a cerrado en ~0.8 s
+  ruido_fuerza_gf: 5.0
+  tactil_por_gf: 1.0         # unidades del tactil por gf en la yema (SIN calibrar contra la mano real)
+  ruido_tactil: 3.0
+  toque_umbral_gf: 20.0      # para el registro de toques (verdad del gemelo), no lo usa el programa
+
+# Marcadores ArUco del dorso de las manos (calibracion camara-torso del Hito 2), como los del equipo anterior:
+# DICT_4X4_50, 5 cm de cuadrado negro + 20 % de margen blanco; id 0 izquierda, 1 derecha. Pegados en el dorso, en el
+# marco de wrist_yaw_link (la palma va de x 0.054 a 0.196 y su dorso esta en y = +0.027 la izquierda / -0.027 la
+# derecha). La calibracion NO conoce esta posicion: la estima (asi se prueba igual que en el robot).
+marcadores_mano:
+  lado: 0.05
+  izquierda: {id: 0, pos: [0.135, 0.0285, 0.004]}
+  derecha:   {id: 1, pos: [0.128, -0.0285, -0.003]}

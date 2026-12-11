@@ -1,0 +1,6 @@
+desv60: semilla 1001 prisma: COLOCADO (mano izquierda; a (-2.4,+1.0) cm, inclinado 11)
+desv60: semilla 1002 prisma: NO (mano izquierda; a (-14.6,-21.0) cm, inclinado 0)
+desv60: semilla 1003 prisma: NO (mano izquierda; a (-3.0,-25.7) cm, inclinado 0)
+desv60: semilla 1004 prisma: NO (mano izquierda; a (-5.7,+4.4) cm, inclinado 0)
+desv60: semilla 1005 prisma: NO (mano izquierda; a (-1.1,+0.2) cm, inclinado 26)
+desv60: semilla 1006 prisma: COLOCADO (mano izquierda; a (-1.0,+1.2) cm, inclinado 10)

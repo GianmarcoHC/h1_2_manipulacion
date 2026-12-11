@@ -1,0 +1,1 @@
+pri_dz0.02_a40 semilla 1 prisma: SIN PLAN (alfa 40 psi 59: sin IK arriba; alfa 40 psi 69: sin IK arriba; alfa 40 psi 49: si)

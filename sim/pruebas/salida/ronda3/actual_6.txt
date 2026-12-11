@@ -1,0 +1,4 @@
+actual semilla 6 cubo: NO (mano derecha; a (-14.2,+23.0) cm, inclinado 0)
+actual semilla 6 esfera: NO (mano izquierda; a (-7.1,-22.7) cm, inclinado 55)
+actual semilla 6 cilindro: COLOCADO (mano derecha; a (-1.6,+1.6) cm, inclinado 0)
+actual semilla 6 prisma: COLOCADO (mano izquierda; a (+0.3,-0.2) cm, inclinado 9)

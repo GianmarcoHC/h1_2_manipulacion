@@ -1,0 +1,6 @@
+  un agarre de 90: sin plan (alfa 30 psi -64: sin IK en la bajada; alfa 30 psi -54: la bandeja no se alcanza; alfa 30 p); dos de 45
+    levantado: inclinado 6
+    sobre la cruz: inclinado 5
+    bajado: inclinado 6
+    abierto: inclinado 71
+semilla 1: SIN PLAN (paso de 45: alfa 30 psi -0: la bandeja no se alcanza; alfa 30 psi 10: sin IK arriba; alfa 30 psi -10: )

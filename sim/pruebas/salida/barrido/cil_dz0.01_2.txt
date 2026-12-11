@@ -1,0 +1,1 @@
+cil_dz0.01 semilla 2 cilindro: NO (mano derecha; a (+10.0,+16.2) cm, inclinado 0)

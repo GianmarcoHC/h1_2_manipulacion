@@ -1,0 +1,12 @@
+dz_m1    [arriba] objeto z 0.056 inclinado 17  dedos 
+dz_m1 semilla 1 cilindro: NO (mano derecha; a (+6.3,+26.9) cm, inclinado 90)
+dz_m1    [arriba] objeto z 0.057 inclinado 13  dedos 
+dz_m1 semilla 2 cilindro: COLOCADO (mano derecha; a (-0.8,+2.1) cm, inclinado 0)
+dz_m1    [arriba] objeto z 0.052 inclinado 17  dedos 
+dz_m1 semilla 3 cilindro: NO (mano derecha; a (+0.4,-2.5) cm, inclinado 90)
+dz_m1    [arriba] objeto z 0.041 inclinado 14  dedos 
+dz_m1 semilla 4 cilindro: COLOCADO (mano derecha; a (-1.5,+1.2) cm, inclinado 0)
+dz_m1    [arriba] objeto z 0.046 inclinado 15  dedos 
+dz_m1 semilla 5 cilindro: NO (mano derecha; a (+1.0,-2.0) cm, inclinado 55)
+dz_m1    [arriba] objeto z 0.057 inclinado 13  dedos 
+dz_m1 semilla 6 cilindro: NO (mano derecha; a (+1.3,+2.5) cm, inclinado 50)

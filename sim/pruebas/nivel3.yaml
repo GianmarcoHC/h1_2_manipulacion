@@ -1,0 +1,5 @@
+red:
+  manos:
+    conectadas: [izquierda, derecha]
+nivel3:
+  contrarios_sim: 2

@@ -1,0 +1,41 @@
+Camara inicial: nominal. Poses: izquierda 15, derecha 15 (0.4 s).
+1796943673.801210 [7]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[supervisor    3.1s] vigilando desde aqui: yaw +3.51 grados, camara 10 fotogramas, giro por la mesa no (piernas + IMU)
+  izquierda 1/15: marcador en (220, 436) px, a 0.626 m
+  izquierda 2/15: marcador en (192, 311) px, a 0.555 m
+  izquierda 3/15: marcador en (289, 327) px, a 0.561 m
+  izquierda 4/15: marcador en (172, 344) px, a 0.612 m
+  izquierda 5/15: marcador en (290, 315) px, a 0.588 m
+  izquierda 6/15: marcador en (281, 379) px, a 0.601 m
+  izquierda 7/15: marcador en (211, 367) px, a 0.638 m
+  izquierda 8/15: marcador en (296, 328) px, a 0.621 m
+  izquierda 9/15: marcador en (320, 409) px, a 0.587 m
+  izquierda 10/15: marcador en (246, 392) px, a 0.553 m
+  izquierda 11/15: marcador en (250, 385) px, a 0.568 m
+  izquierda 12/15: marcador en (300, 377) px, a 0.544 m
+  izquierda 13/15: marcador en (307, 359) px, a 0.495 m
+  izquierda 14/15: marcador en (251, 358) px, a 0.510 m
+  izquierda 15/15: marcador en (266, 318) px, a 0.596 m
+  derecha 1/15: marcador en (531, 422) px, a 0.501 m
+  derecha 2/15: marcador en (521, 371) px, a 0.562 m
+  derecha 3/15: marcador en (461, 352) px, a 0.552 m
+  derecha 4/15: marcador en (469, 428) px, a 0.573 m
+  derecha 5/15: marcador en (565, 418) px, a 0.622 m
+  derecha 6/15: marcador en (509, 338) px, a 0.618 m
+  derecha 7/15: marcador en (470, 397) px, a 0.623 m
+  derecha 8/15: marcador en (434, 360) px, a 0.680 m
+  derecha 9/15: marcador en (522, 376) px, a 0.620 m
+  derecha 10/15: marcador en (546, 387) px, a 0.647 m
+  derecha 11/15: marcador en (434, 385) px, a 0.611 m
+  derecha 12/15: marcador en (578, 398) px, a 0.620 m
+  derecha 13/15: marcador en (492, 371) px, a 0.543 m
+  derecha 14/15: marcador en (554, 386) px, a 0.511 m
+  derecha 15/15: marcador en (602, 406) px, a 0.625 m
+Brazos devueltos al operador.
+Con las CONSIGNAS (§6.1.4): residuo 4.49 px; la camara saldria 18.8 mm y 1.22 grados distinta; consigna - medida hasta 1.2 grados (media 1.1).
+
+Calibracion con 30 muestras ({'derecha': 15, 'izquierda': 15}): residuo 0.32 px (max 0.61), 0.6 mm (max 1.5).
+Camara en el torso: t = [0.1014, 0.0291, 0.6967]; cambio desde la nominal: 34.6 mm y 4.62 grados.
+Centro de los marcadores en la muneca: {'derecha': [0.1277, -0.0286, -0.0028], 'izquierda': [0.1349, 0.0287, 0.0039]}
+GEMELO: error frente a la camara verdadera 0.8 mm y 0.06 grados.
+Guardada en /home/utec/unitree_scripts/reto_manipulacion/datos/calibracion.json (usar con --camara calibracion).

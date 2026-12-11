@@ -1,0 +1,21 @@
+.deps/
+.venv/
+__pycache__/
+*.pyc
+config/reto.json
+# Datos de las sesiones (1.6 GB: fotogramas, tiradas): fuera del repositorio, salvo lo que hace falta para repetir el
+# nivel 1 (la tirada del informe) y la calibración que usa el programa
+datos/*
+!datos/informe/
+!datos/camara_provisional.json
+!datos/calibracion.json
+!datos/manos_vacio.json
+# LaTeX
+informe/*.aux
+informe/*.log
+informe/*.out
+informe/*.toc
+informe/*.fls
+informe/*.fdb_latexmk
+informe/*.synctex.gz
+MUJOCO_LOG.TXT

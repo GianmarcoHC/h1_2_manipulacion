@@ -1,0 +1,1 @@
+cil_dz0.01 semilla 5 cilindro: NO (mano derecha; a (+13.5,+24.8) cm, inclinado 0)

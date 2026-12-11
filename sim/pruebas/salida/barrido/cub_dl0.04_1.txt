@@ -1,0 +1,1 @@
+cub_dl0.04 semilla 1 cubo: SIN PLAN (alfa 0 psi -35: sin IK arriba; alfa 0 psi -25: el brazo choca consigo; alfa 0 ps)

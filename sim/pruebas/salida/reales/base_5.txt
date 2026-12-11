@@ -1,0 +1,4 @@
+semilla 5 cubo: COLOCADO (mano izquierda; a (+0.3,-2.2) cm, inclinado 14)
+semilla 5 esfera: COLOCADO (mano derecha; a (-2.4,+1.9) cm, inclinado 59)
+semilla 5 cilindro: NO (mano derecha; a (-2.1,+3.7) cm, inclinado 70)
+semilla 5 prisma: SIN PLAN (alfa 30 psi -73: sin IK arriba; alfa 30 psi -63: sin IK en la bajada; alfa 30 ps)

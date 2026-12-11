@@ -1,0 +1,1 @@
+cub_fuerte semilla 2 cubo: NO (mano derecha; a (-12.2,+23.2) cm, inclinado 0)

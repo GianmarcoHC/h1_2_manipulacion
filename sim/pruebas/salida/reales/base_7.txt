@@ -1,0 +1,4 @@
+semilla 7 cubo: COLOCADO (mano izquierda; a (+1.5,+0.3) cm, inclinado 0)
+semilla 7 esfera: NO (mano derecha; a (-15.6,+24.8) cm, inclinado 21)
+semilla 7 cilindro: COLOCADO (mano derecha; a (-1.1,-1.0) cm, inclinado 0)
+semilla 7 prisma: NO (mano izquierda; a (+0.5,+0.1) cm, inclinado 22)

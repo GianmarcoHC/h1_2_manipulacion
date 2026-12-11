@@ -1,0 +1,8 @@
+fijo semilla 1 cubo: NO (mano derecha; a (+0.0,+18.6) cm, inclinado 0)
+fijo semilla 2 cubo: NO (mano derecha; a (-1.4,+0.9) cm, inclinado 47)
+fijo semilla 3 cubo: NO (mano derecha; a (+0.1,+18.4) cm, inclinado 0)
+fijo semilla 4 cubo: NO (mano derecha; a (-1.3,+0.8) cm, inclinado 47)
+fijo semilla 5 cubo: NO (mano derecha; a (+0.5,+25.3) cm, inclinado 0)
+fijo semilla 6 cubo: NO (mano derecha; a (+0.4,+18.8) cm, inclinado 0)
+fijo semilla 7 cubo: NO (mano derecha; a (+9.6,+20.1) cm, inclinado 0)
+fijo semilla 8 cubo: NO (mano derecha; a (+0.2,+18.4) cm, inclinado 0)

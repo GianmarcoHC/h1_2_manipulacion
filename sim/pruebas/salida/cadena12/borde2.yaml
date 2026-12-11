@@ -1,0 +1,5 @@
+escena:
+  bandeja_por_objeto:
+    cilindro: {alto: 0.02, rgba: "0.10 0.30 0.85 1"}
+nivel2:
+  borde_bandeja: 0.045

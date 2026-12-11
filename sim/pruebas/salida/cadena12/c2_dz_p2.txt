@@ -1,0 +1,12 @@
+dz_p2    [arriba] objeto z 0.078 inclinado 17  dedos 
+dz_p2 semilla 1 cilindro: COLOCADO (mano derecha; a (-2.0,+1.9) cm, inclinado 0)
+dz_p2    [arriba] objeto z -0.034 inclinado 0  dedos 
+dz_p2 semilla 2 cilindro: NO (mano derecha; a (+8.8,+17.1) cm, inclinado 0)
+dz_p2    [arriba] objeto z -0.058 inclinado 90  dedos 
+dz_p2 semilla 3 cilindro: NO (mano derecha; a (-0.6,+17.1) cm, inclinado 90)
+dz_p2    [arriba] objeto z -0.059 inclinado 90  dedos 
+dz_p2 semilla 4 cilindro: NO (mano derecha; a (-1.6,+29.6) cm, inclinado 90)
+dz_p2    [arriba] objeto z 0.070 inclinado 16  dedos 
+dz_p2 semilla 5 cilindro: COLOCADO (mano derecha; a (-2.1,+2.0) cm, inclinado 0)
+dz_p2    [arriba] objeto z -0.034 inclinado 0  dedos 
+dz_p2 semilla 6 cilindro: NO (mano derecha; a (+8.6,+17.1) cm, inclinado 0)

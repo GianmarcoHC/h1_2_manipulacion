@@ -1,0 +1,17 @@
+[camara] sirviendo en 127.0.0.1:5572
+[camara] camara virtual: en el torso [0.101 0.029 0.697], eje optico 48.5 grados bajo la horizontal del torso (imperfecciones: {'pose': 'referencia'}); sigue al gemelo; 3.0 fps
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44106)
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.10/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.10/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/home/utec/unitree_scripts/reto_manipulacion/camara_servidor.py", line 286, in handle
+    enviar_json(s, cab, datos)
+  File "/home/utec/unitree_scripts/reto_manipulacion/reto/camara.py", line 63, in enviar_json
+    sock.sendall(struct.pack("!I", len(j)) + j + extra)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------

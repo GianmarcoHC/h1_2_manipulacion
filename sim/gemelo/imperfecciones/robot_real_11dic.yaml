@@ -1,0 +1,63 @@
+# robot_real + lo MEDIDO en el robot el 11 dic 2026 (nivel 1 real; ver docs/BITACORA.md):
+#   deriva del yaw 1.35 grados/min, brazo que se queda 1-4 cm atras de la consigna (par y friccion), pulgar derecho que
+#   no dobla de ~400. Usar: tirada.sh ... con IMP=robot_real_11dic
+# Imperfecciones del robot real para el gemelo (etapa G4). El gemelo sin --imperfecciones es "perfecto"; con
+#   ./sim/gemelo.sh --imperfecciones robot_real
+# aplica las de este archivo. Se pueden crear otros (p. ej. robot_real_v2.yaml) y elegir cual con el mismo parametro.
+# Cada valor dice de donde sale. Los del equipo anterior son de OTRO dia y quiza de otro estado del robot: hay que
+# medirlos en este (bitacora) y cambiarlos aqui. Lo que no se ponga, o este a 0, no se aplica.
+
+imu:
+  # El modelo y el robot difieren ~5.4 grados de inclinacion con la misma postura de piernas (equipo anterior,
+  # RESULTADOS §16 e informe §4.2: con la postura de FSM 201 el URDF deja el torso ~6 adelante y la IMU marca ~0).
+  # Aqui se representa como un desfase de la IMU: lo que publica = inclinacion real + esto.
+  pitch_desfase_deg: -5.4
+  roll_desfase_deg: 0.0
+  # El yaw de la IMU deriva con el robot quieto: de -0.6 a +0.4 grados/min, hasta -3.5 (equipo anterior, §33).
+  # MEDIDO 8 dic 2026 (este robot, quieto): +0.68 colgado y +0.73 de pie (datos/estado_20261208_*); ruido 0.02-0.04.
+  deriva_yaw_deg_min: 1.35       # MEDIDO 11 dic en el nivel 1 (piernas quietas, 0.03 grados): 1.35 grados/min
+  ruido_deg: 0.02                # ruido de cada lectura de roll/pitch/yaw (desviacion tipica)
+
+juntas:
+  # Desfase de encoder por junta (grados, orden DDS): lo que mide y usa el motor = angulo real + esto.
+  # El equipo anterior reprodujo la oscilacion del robot real con un desfase en cadera y rodilla (PLAN, Hito 0);
+  # no dejo los valores: 0 hasta medirlos. Ejemplo: {1: -2.0, 3: 3.0, 7: -2.0, 9: 3.0}
+  desfase_deg: {}
+
+tobillo:
+  # Sesgo del par del tobillo pitch: el motor da esto de mas (N m) (equipo anterior, PLAN Hito 0: +13 N m)
+  sesgo_par_pitch_Nm: 13.0
+
+par_aplicado:
+  # El brazo real se queda 0.9-2.9 grados atras de la consigna (kp 120/60): la compensacion del peso no llega entera
+  escala_brazos: 0.85
+
+brazos:
+  frictionloss_Nm: 1.0          # friccion de cada junta del brazo: avanza a tirones a poca velocidad
+
+par_medido:
+  # El par medido (tau_est) de las piernas es ~22 % mayor que el del modelo (equipo anterior: escala 0.82)
+  escala_piernas: 1.22
+  # Sesgo del par medido (N m, orden DDS). Robot real 8 dic, colgado en la postura de pie: la carga estimada da
+  # -0.18 (debia ser ~0). +8 N m en cada rodilla (3, 9) lo reproduce; el reparto real entre caderas y rodillas esta
+  # POR MEDIR (arnes.py ya registra tau de caderas y rodillas).
+  sesgo_Nm: {3: 8.0, 9: 8.0}
+
+camara:
+  # La camara de verdad del gemelo. "referencia" = la calibrada por el equipo anterior (config camara.
+  # referencia_equipo_anterior): ~10 cm mas atras y ~4 grados menos inclinada que la nominal. Asi el gemelo
+  # reproduce el error que se cometeria midiendo con la pose nominal. Opcional: dx, dy, dz (m), roll/pitch/yaw_deg.
+  pose: referencia
+
+profundidad:
+  # D435i sobre el tablero a ~0.8 m: ruido ~3 mm (equipo anterior, PLAN "Profundidad"), sigma = k z^2
+  ruido_mm_a_1m: 4.0           # MEDIDO 8 dic 2026: residuo del plano 3.1 mm, temporal 2.5 mm a 0.8-1.0 m, 3.8 a 1.0-1.2
+  invalidos: 0.05              # fraccion de pixeles sin dato (92-99 % validos sobre el negro con emisor)
+
+manos:
+  # Dedos que no responden (7 dic 2026: el PULGAR DERECHO del robot real no responde). {lado: {dof: angulo}}, DOF:
+  # 0 menique, 1 anular, 2 medio, 3 indice, 4 flexion del pulgar, 5 rotacion del pulgar; angulo 0 cerrado .. 1000
+  # abierto. El dedo averiado no obedece ANGLE_SET y se queda ahi (ANGLE_ACT lo dice). Donde se quedo de verdad: POR
+  # MEDIR (./manos.sh leer); aqui abierto, el peor caso para tocar la mesa con el indice.
+  averiados:
+    derecha: {5: 986}            # 11 dic: la rotacion se queda en 986; la flexion se mueve (dobla hasta ~400: no modelado)

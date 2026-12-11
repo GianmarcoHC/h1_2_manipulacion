@@ -1,0 +1,4 @@
+actual semilla 1 cubo: SIN PLAN (alfa 0 psi -35: sin IK arriba; alfa 0 psi -25: el brazo choca consigo; alfa 0 ps)
+actual semilla 1 esfera: COLOCADO (mano izquierda; a (+0.9,+1.0) cm, inclinado 26)
+actual semilla 1 cilindro: COLOCADO (mano derecha; a (-2.4,+0.6) cm, inclinado 0)
+actual semilla 1 prisma: SIN PLAN (alfa 30 psi 59: sin IK arriba; alfa 30 psi 69: sin IK arriba; alfa 30 psi 49: si)

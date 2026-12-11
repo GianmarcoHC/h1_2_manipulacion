@@ -1,0 +1,8 @@
+sana_esferaD semilla 1 esfera: COLOCADO (mano derecha; a (+0.6,+1.7) cm, inclinado 46)
+sana_esferaD semilla 2 esfera: COLOCADO (mano derecha; a (+1.4,-0.3) cm, inclinado 70)
+sana_esferaD semilla 3 esfera: COLOCADO (mano derecha; a (+0.1,+1.7) cm, inclinado 42)
+sana_esferaD semilla 4 esfera: COLOCADO (mano derecha; a (+0.7,+1.7) cm, inclinado 42)
+sana_esferaD semilla 5 esfera: COLOCADO (mano derecha; a (+1.3,+1.5) cm, inclinado 51)
+sana_esferaD semilla 6 esfera: COLOCADO (mano derecha; a (+1.4,-1.3) cm, inclinado 67)
+sana_esferaD semilla 7 esfera: COLOCADO (mano derecha; a (+1.4,-0.5) cm, inclinado 60)
+sana_esferaD semilla 8 esfera: COLOCADO (mano derecha; a (+0.8,+1.7) cm, inclinado 44)

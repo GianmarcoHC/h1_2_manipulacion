@@ -1,0 +1,8 @@
+p0 semilla 1 esfera: NO (mano derecha; a (-4.4,+9.5) cm, inclinado 60)
+p0 semilla 2 esfera: NO (mano derecha; a (-9.0,+10.8) cm, inclinado 36)
+p0 semilla 3 esfera: NO (mano derecha; a (-6.1,+9.5) cm, inclinado 67)
+p0 semilla 4 esfera: NO (mano derecha; a (-5.0,+9.5) cm, inclinado 52)
+p0 semilla 5 esfera: NO (mano derecha; a (-1.8,+9.5) cm, inclinado 65)
+p0 semilla 6 esfera: NO (mano derecha; a (-2.4,+9.5) cm, inclinado 53)
+p0 semilla 7 esfera: NO (mano derecha; a (-3.0,+24.4) cm, inclinado 65)
+p0 semilla 8 esfera: NO (mano derecha; a (+4.2,+9.5) cm, inclinado 55)

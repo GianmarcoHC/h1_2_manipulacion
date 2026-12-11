@@ -1,0 +1,4 @@
+semilla 2 cubo: NO (mano izquierda; a (+0.8,-1.5) cm, inclinado 22)
+semilla 2 esfera: COLOCADO (mano derecha; a (+1.7,-1.4) cm, inclinado 35)
+semilla 2 cilindro: COLOCADO (mano derecha; a (-2.1,-0.5) cm, inclinado 0)
+semilla 2 prisma: COLOCADO (mano izquierda; a (-0.2,+1.5) cm, inclinado 11)

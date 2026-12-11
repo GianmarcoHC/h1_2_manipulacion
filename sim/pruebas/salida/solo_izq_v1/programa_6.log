@@ -1,0 +1,189 @@
+[   0.0s] cuerpo: prestados True, de pie True, congelado False
+[   0.0s] manos conectadas: izquierda, derecha
+1797013652.509529 [7]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[   0.2s] -> MIRAR
+/home/utec/unitree_scripts/reto_manipulacion/reto/objetos.py:188: RuntimeWarning: All-NaN slice encountered
+  prof = np.nan_to_num(np.nanmedian(pila, axis=0), nan=0.0)
+[   0.9s] mesa_inicio: 4 objetos: esfera (0.532, -0.042) giro +85 alto 6.8 cm conf 0.68; cubo (0.447, +0.069) giro -21 alto 6.2 cm conf 0.87; prisma (0.405, -0.064) giro -19 alto 10.1 cm conf 0.88; cilindro (0.517, +0.182) giro -1 alto 8.1 cm conf 0.69
+[   1.3s] -> PLANIFICAR
+[   1.4s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi -15 (bandeja B: psi -15); holgura de paso 12.5 cm (0.0 s)
+[   1.4s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -21 (bandeja A: psi -21); holgura de paso 12.2 cm (0.0 s)
+[   1.6s]   prisma: SIN PLAN (alfa 30 psi -19: la mano pasa a -0.3 cm de otro objeto; alfa 30 psi -9: sin IK arriba; alfa 30 psi -29: la mano pasa a 0.2 cm de otro objeto; alfa 30 psi 71: sin IK arriba ...)
+[   1.6s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.2 cm (0.0 s)
+[supervisor    1.4s] vigilando desde aqui: yaw -1.64 grados, camara 5 fotogramas, giro por la mesa SI (ArUco [2])
+[   1.7s] RONDA 1: cubo -> A, esfera -> B (mano izquierda)
+[   1.7s] -> MIRAR (esfera)
+[   2.2s] antes_esfera_1: 4 objetos: esfera (0.532, -0.042) giro +68 alto 6.9 cm conf 0.67; cubo (0.448, +0.068) giro -20 alto 6.2 cm conf 0.86; prisma (0.405, -0.065) giro -18 alto 10.1 cm conf 0.86; cilindro (0.517, +0.181) giro -0 alto 8.1 cm conf 0.71
+[   2.2s] -> PLANIFICAR (esfera)
+[   2.3s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi -15 (bandeja B: psi -15); holgura de paso 12.5 cm (0.1 s)
+[   2.3s] -> PREFORMA (esfera)
+[   3.7s] -> APROXIMAR (esfera)
+[   3.7s] esfera: mano izquierda sobre el objeto (8.0 s)
+[  11.9s] esfera: corrige el retraso del brazo sobre el objeto (+0.0, -0.6, +0.7 cm) (8.0 s)
+[  20.0s] -> BAJAR (esfera)
+[  20.0s] esfera: bajando (8.0 s)
+[  28.1s] esfera: TCP medido - consigna al cerrar: [-1.3, 17.9, -9.8] mm
+[  28.1s] -> CERRAR (esfera)
+[  35.1s] -> COMPROBAR (esfera)
+[  35.2s] esfera: AGARRADO: angulos [0, 0, 550, 586, 709, 0] fuerzas [1, -9, 252, 218, 454, -3] gf -> pulgar si, 2 dedos con algo
+[  35.2s] -> LEVANTAR (esfera)
+[  35.2s] esfera: levantando (16.0 s)
+[  51.4s] -> COMPROBAR_ARRIBA (esfera)
+[  51.5s] esfera: arriba lo sigue sujetando: angulos [0, 0, 556, 586, 679, 0] fuerzas [4, -1, 220, 259, 469, 8] gf -> pulgar si, 2 dedos con algo
+[  51.5s] -> TRANSPORTAR (esfera)
+[  51.5s] esfera: a bandeja B (8.0 s)
+[  59.8s] esfera: corrige el retraso del brazo sobre la bandeja (+0.0, -0.1, +0.7 cm) (8.0 s)
+[  68.0s] -> BAJAR_SUELTA (esfera)
+[  68.1s] esfera: bajando a la bandeja (8.0 s)
+[  76.2s] esfera: (gemelo) al soltar, el objeto esta a (+0.2, -0.3, +4.6) cm del centro del fondo de B, inclinado 19
+[  76.2s] -> ABRIR (esfera)
+[  76.3s] esfera: 2.0 cm arriba antes de abrir (8.0 s)
+[  84.9s]   al abrir, dedo(s) [2, 3, 4] empujaban algo ([610, 674, 782] gf): se quedan donde estan
+[  86.2s] esfera: dedos [2, 3, 4] sin abrir: 1.5 cm arriba y abrir otra vez (8.0 s)
+[  96.0s] -> RETIRAR (esfera)
+[  96.0s] esfera: subiendo (16.0 s)
+[ 112.2s] -> ESPERA (esfera)
+[ 112.2s] brazos a la pose de espera (11.1 s)
+[ 123.4s] -> MIRAR (cubo)
+[ 124.2s] antes_cubo_1: 3 objetos: cubo (0.448, +0.069) giro +69 alto 6.2 cm conf 0.86; prisma (0.405, -0.064) giro -19 alto 10.2 cm conf 0.87; cilindro (0.519, +0.181) giro +9 alto 8.2 cm conf 0.68
+[ 124.2s] -> PLANIFICAR (cubo)
+[ 124.2s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -21 (bandeja A: psi -21); holgura de paso 12.2 cm (0.0 s)
+[ 124.2s] -> PREFORMA (cubo)
+[ 125.6s] -> APROXIMAR (cubo)
+[ 125.6s] cubo: mano izquierda sobre el objeto (8.0 s)
+[ 133.7s] cubo: corrige el retraso del brazo sobre el objeto (+0.4, +0.7, -0.1 cm) (8.0 s)
+[ 141.9s] -> BAJAR (cubo)
+[ 141.9s] cubo: bajando (8.0 s)
+[ 150.0s] cubo: TCP medido - consigna al cerrar: [5.8, 11.6, 2.5] mm
+[ 150.0s] -> CERRAR (cubo)
+[ 157.4s] -> COMPROBAR (cubo)
+[ 157.5s] cubo: AGARRADO: angulos [0, 0, 559, 904, 371, 0] fuerzas [2, 6, 243, 259, 476, 6] gf -> pulgar si, 2 dedos con algo
+[ 157.5s] -> LEVANTAR (cubo)
+[ 157.5s] cubo: levantando (16.0 s)
+[ 173.6s] -> COMPROBAR_ARRIBA (cubo)
+[ 173.7s] cubo: arriba YA NO LO SUJETA: angulos [0, 0, 0, 1000, 260, 0] fuerzas [3, 8, 68, 376, 422, 4] gf -> pulgar si, 1 dedos con algo
+[ 173.7s] -> ABRIR (cubo)
+[ 173.7s] cubo: 1.5 cm arriba antes de abrir (8.0 s)
+[ 183.5s] -> RETIRAR (cubo)
+[ 183.5s] -> ESPERA (cubo)
+[ 183.5s] brazos a la pose de espera (8.0 s)
+[ 191.7s] -> MIRAR (cubo)
+[ 192.2s] antes_cubo_2: 3 objetos: cubo (0.468, +0.030) giro -22 alto 6.2 cm conf 0.87; prisma (0.405, -0.067) giro -19 alto 10.1 cm conf 0.88; cilindro (0.522, +0.180) giro +77 alto 8.1 cm conf 0.74
+[ 192.2s] -> PLANIFICAR (cubo)
+[ 192.3s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -22 (bandeja A: psi -22); holgura de paso 12.1 cm (0.0 s)
+[ 192.3s] -> PREFORMA (cubo)
+[ 193.6s] -> APROXIMAR (cubo)
+[ 193.6s] cubo: mano izquierda sobre el objeto (8.0 s)
+[ 201.8s] cubo: retraso del brazo sobre el objeto 0.4 cm: no se corrige
+[ 201.8s] -> BAJAR (cubo)
+[ 201.9s] cubo: bajando (8.0 s)
+[ 210.1s] cubo: TCP medido - consigna al cerrar: [3.7, 11.6, -0.5] mm
+[ 210.1s] -> CERRAR (cubo)
+[ 216.3s] -> COMPROBAR (cubo)
+[ 216.3s] cubo: AGARRADO: angulos [0, 0, 722, 760, 506, 0] fuerzas [0, -1, 253, 257, 409, -5] gf -> pulgar si, 2 dedos con algo
+[ 216.3s] -> LEVANTAR (cubo)
+[ 216.3s] cubo: levantando (16.0 s)
+[ 232.5s] -> COMPROBAR_ARRIBA (cubo)
+[ 232.6s] cubo: arriba lo sigue sujetando: angulos [0, 0, 818, 857, 439, 0] fuerzas [-4, -1, 266, 252, 396, 5] gf -> pulgar si, 2 dedos con algo
+[ 232.6s] -> TRANSPORTAR (cubo)
+[ 232.6s] cubo: a bandeja A (8.0 s)
+[ 240.9s] cubo: corrige el retraso del brazo sobre la bandeja (-0.2, -0.1, +1.0 cm) (8.0 s)
+[ 249.0s] -> BAJAR_SUELTA (cubo)
+[ 249.1s] cubo: bajando a la bandeja (8.0 s)
+[ 257.3s] cubo: (gemelo) al soltar, el objeto esta a (+0.2, -1.3, +5.3) cm del centro del fondo de A, inclinado 27
+[ 257.3s] -> ABRIR (cubo)
+[ 257.3s] cubo: 0.5 cm arriba antes de abrir (8.0 s)
+[ 267.2s] -> RETIRAR (cubo)
+[ 267.2s] cubo: subiendo (16.0 s)
+[ 283.4s] -> ESPERA (cubo)
+[ 283.4s] brazos a la pose de espera (8.0 s)
+[ 291.5s] -> CAMBIO_BANDEJAS
+[ 291.5s] RONDA 1 terminada. CAMBIA LAS BANDEJAS: quita la de A y la de B (con sus objetos) y pon la naranja (prisma) en A (cerca) y la azul (cilindro) en B (lejos). Sin tocar los otros objetos.
+[ 291.5s] gemelo: el operador cambio las bandejas; quedaron dentro: {'cubo': {'bandeja': 'A', 'inclinado_deg': 90.0, 'dx': 0.0067, 'dy': 0.0158, 'vel': 0.0, 'dentro_alto': True}, 'esfera': {'bandeja': 'B', 'inclinado_deg': 21.4, 'dx': -0.015, 'dy': -0.017, 'vel': 0.0, 'dentro_alto': True}}
+[ 291.6s] RONDA 2
+[ 291.6s] RONDA 2: prisma -> A, cilindro -> B (mano izquierda)
+[ 291.6s] -> MIRAR (cilindro)
+[ 292.3s] antes_cilindro_1: 2 objetos: prisma (0.406, -0.065) giro -19 alto 10.1 cm conf 0.88; cilindro (0.521, +0.181) giro +4 alto 8.2 cm conf 0.68
+[ 292.3s] -> PLANIFICAR (cilindro)
+[ 292.3s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.1 cm (0.0 s)
+[ 292.3s] -> PREFORMA (cilindro)
+[ 293.6s] -> APROXIMAR (cilindro)
+[ 293.7s] cilindro: mano izquierda sobre el objeto (8.0 s)
+[ 301.8s] cilindro: corrige el retraso del brazo sobre el objeto (+0.3, +0.8, +0.2 cm) (8.0 s)
+[ 310.0s] -> BAJAR (cilindro)
+[ 310.0s] cilindro: bajando (8.0 s)
+[ 318.2s] cilindro: TCP medido - consigna al cerrar: [-3.6, 7.8, -3.3] mm
+[ 318.2s] -> CERRAR (cilindro)
+[ 325.9s] -> COMPROBAR (cilindro)
+[ 325.9s] cilindro: AGARRADO: angulos [0, 0, 379, 1000, 597, 0] fuerzas [6, -10, 122, 290, 211, -5] gf -> pulgar si, 2 dedos con algo
+[ 325.9s] -> LEVANTAR (cilindro)
+[ 325.9s] cilindro: levantando (16.0 s)
+[ 342.1s] -> COMPROBAR_ARRIBA (cilindro)
+[ 342.2s] cilindro: arriba YA NO LO SUJETA: angulos [0, 0, 0, 0, 0, 0] fuerzas [5, -9, 5, 1, 6, 0] gf -> pulgar NO, 0 dedos con algo
+[ 342.2s] -> ABRIR (cilindro)
+[ 342.2s] cilindro: 1.5 cm arriba antes de abrir (8.0 s)
+[ 352.1s] -> RETIRAR (cilindro)
+[ 352.1s] -> ESPERA (cilindro)
+[ 352.1s] brazos a la pose de espera (8.0 s)
+[ 360.1s] -> MIRAR (cilindro)
+[ 361.0s] antes_cilindro_2: 2 objetos: prisma (0.404, -0.069) giro -18 alto 10.1 cm conf 0.87; cilindro (0.433, +0.197) giro +2 alto 4.8 cm conf 0.20
+[ 361.0s] -> PLANIFICAR (cilindro)
+[ 361.0s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 8.8 cm (0.0 s)
+[ 361.0s] -> PREFORMA (cilindro)
+[ 362.3s] -> APROXIMAR (cilindro)
+[ 362.4s] cilindro: mano izquierda sobre el objeto (8.0 s)
+[ 370.5s] cilindro: corrige el retraso del brazo sobre el objeto (+0.1, +0.7, -0.1 cm) (8.0 s)
+[ 378.6s] -> BAJAR (cilindro)
+[ 378.6s] cilindro: bajando (8.0 s)
+[ 384.2s] cilindro: la mano toco algo al bajar (fuerza > 600 gf): se cierra ahi
+[ 384.2s] cilindro: TCP medido - consigna al cerrar: [4.8, 7.3, 9.5] mm
+[ 384.2s] -> CERRAR (cilindro)
+[ 394.4s] -> COMPROBAR (cilindro)
+[ 394.4s] cilindro: NO AGARRADO: angulos [943, 889, 786, 564, 0, 0] fuerzas [120, 108, 123, 128, 352, -5] gf -> pulgar NO, 4 dedos con algo
+[ 394.4s] -> ABRIR (cilindro)
+[ 394.4s] cilindro: 1.5 cm arriba antes de abrir (8.0 s)
+[ 404.3s] -> RETIRAR (cilindro)
+[ 404.3s] cilindro: subiendo sin el objeto (16.0 s)
+[ 420.5s] -> ESPERA (cilindro)
+[ 420.5s] brazos a la pose de espera (8.0 s)
+[ 428.5s] -> MIRAR (prisma)
+[ 429.3s] antes_prisma_1: 2 objetos: prisma (0.404, -0.070) giro +70 alto 10.1 cm conf 0.86; cilindro (0.469, +0.186) giro -43 alto 5.0 cm conf 0.29
+[ 429.3s] -> PLANIFICAR (prisma)
+[ 429.4s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -20 (bandeja A: psi -20); holgura de paso 14.1 cm (0.0 s)
+[ 429.4s] -> PREFORMA (prisma)
+[ 430.7s] -> APROXIMAR (prisma)
+[ 430.7s] prisma: mano izquierda sobre el objeto (8.0 s)
+[ 438.9s] prisma: corrige el retraso del brazo sobre el objeto (-0.1, -0.5, +0.5 cm) (8.0 s)
+[ 446.9s] -> BAJAR (prisma)
+[ 447.0s] prisma: bajando (8.0 s)
+[ 455.2s] prisma: TCP medido - consigna al cerrar: [3.0, 8.0, -1.1] mm
+[ 455.2s] -> CERRAR (prisma)
+[ 463.5s] -> COMPROBAR (prisma)
+[ 463.5s] prisma: AGARRADO: angulos [0, 0, 564, 587, 502, 0] fuerzas [5, 45, 208, 228, 483, -2] gf -> pulgar si, 2 dedos con algo
+[ 463.5s] -> LEVANTAR (prisma)
+[ 463.5s] prisma: levantando (16.0 s)
+[ 479.8s] -> COMPROBAR_ARRIBA (prisma)
+[ 479.9s] prisma: arriba lo sigue sujetando: angulos [0, 0, 562, 587, 502, 0] fuerzas [4, 20, 232, 226, 485, 1] gf -> pulgar si, 2 dedos con algo
+[ 479.9s] -> TRANSPORTAR (prisma)
+[ 479.9s] prisma: a bandeja A (8.0 s)
+[ 488.2s] prisma: corrige el retraso del brazo sobre la bandeja (-0.2, -0.1, +1.0 cm) (8.0 s)
+[ 496.3s] -> BAJAR_SUELTA (prisma)
+[ 496.4s] prisma: bajando a la bandeja (8.0 s)
+[ 504.6s] prisma: (gemelo) al soltar, el objeto esta a (-0.4, +0.4, +5.8) cm del centro del fondo de A2, inclinado 7
+[ 504.6s] -> ABRIR (prisma)
+[ 504.6s] prisma: 0.5 cm arriba antes de abrir (8.0 s)
+[ 514.6s] -> RETIRAR (prisma)
+[ 514.6s] prisma: subiendo (16.0 s)
+[ 530.9s] -> ESPERA (prisma)
+[ 530.9s] brazos a la pose de espera (8.0 s)
+[ 539.0s] -> MIRAR
+[ 539.7s] mesa_final: 1 objetos: cilindro (0.669, +0.014) giro +48 alto 5.1 cm conf 0.21
+[ 539.7s] -> FIN
+[ 539.7s] brazos a la pose de espera (8.0 s)
+[ 548.1s] brazos devueltos al operador
+[ 549.1s] gemelo: cubo -> NO colocado (ronda 1): en A a (+0.7, +1.6) cm, inclinado 90 grados
+[ 549.1s] gemelo: esfera -> COLOCADO (ronda 1): en B a (-1.5, -1.7) cm, inclinado 21 grados
+[ 549.1s] gemelo: cilindro -> NO colocado: a (+18.2, -36.7) cm del centro de B2, inclinado 90 grados, velocidad 0.000 m/s
+[ 549.1s] gemelo: prisma -> COLOCADO: a (+2.0, -0.5) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+[ 549.1s] gemelo (arbitro): pie movido 0.2 cm, giro 1.07 grados, fuerza de dedo 882 gf, contactos no previstos 2
+Registro en /home/utec/unitree_scripts/reto_manipulacion/datos/nivel2_20261211_132732_sim_d7

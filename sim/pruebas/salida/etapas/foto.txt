@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/utec/unitree_scripts/reto_manipulacion/herramientas/foto_objetos.py", line 156, in <module>
+    main()
+  File "/home/utec/unitree_scripts/reto_manipulacion/herramientas/foto_objetos.py", line 59, in main
+    meta = dict(fuente.meta())
+  File "/home/utec/unitree_scripts/reto_manipulacion/reto/camara.py", line 96, in meta
+    self._conectar()
+  File "/home/utec/unitree_scripts/reto_manipulacion/reto/camara.py", line 91, in _conectar
+    self.sock = socket.create_connection(self.dir, timeout=self.timeout)
+  File "/usr/lib/python3.10/socket.py", line 845, in create_connection
+    raise err
+  File "/usr/lib/python3.10/socket.py", line 833, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused

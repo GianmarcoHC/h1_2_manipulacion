@@ -1,0 +1,1 @@
+cub_fuerte semilla 5 cubo: COLOCADO (mano derecha; a (-1.2,+1.1) cm, inclinado 17)

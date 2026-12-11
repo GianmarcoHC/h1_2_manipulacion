@@ -1,0 +1,8 @@
+dz0    [arriba] objeto z -0.049 inclinado 0  dedos 
+dz0 semilla 1 prisma: NO (mano derecha; a (-2.0,+27.1) cm, inclinado 0)
+dz0    [arriba] objeto z -0.067 inclinado 0  dedos 
+dz0 semilla 3 prisma: NO (mano derecha; a (-20.2,+18.2) cm, inclinado 0)
+dz0    [arriba] objeto z -0.049 inclinado 0  dedos 
+dz0 semilla 4 prisma: NO (mano derecha; a (-1.8,+20.8) cm, inclinado 0)
+dz0    [arriba] objeto z -0.046 inclinado 0  dedos 
+dz0 semilla 6 prisma: NO (mano derecha; a (+0.6,+14.6) cm, inclinado 0)

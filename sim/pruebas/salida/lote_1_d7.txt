@@ -1,0 +1,4 @@
+1 1 datos/nivel1_20261210_180914_sim_d7
+1 3 datos/nivel1_20261210_181604_sim_d7
+1 4 datos/nivel1_20261210_182225_sim_d7
+FIN

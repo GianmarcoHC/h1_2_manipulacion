@@ -1,0 +1,13 @@
+# Librerias de la laptop (simulacion, IK, percepcion). Se instalan aisladas en .deps/ con
+# ./instalar_entorno_pc.sh, sin tocar el python del sistema. unitree_sdk2py no va aqui: se usa el de
+# ~/unitree_sdk2_python (ya instalado en la laptop).
+# Mismas versiones que el PC del robot donde se pueda, para que el codigo valga en los dos.
+mujoco==3.14.0
+pin==4.1.0
+numpy>=2.2,<2.3
+scipy==1.15.2
+opencv-python==4.11.0.86
+pymodbus==3.6.9
+pyzmq==27.2.0
+pyyaml
+casadi

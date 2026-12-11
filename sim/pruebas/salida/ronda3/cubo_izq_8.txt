@@ -1,0 +1,4 @@
+cubo_izq semilla 8 cubo: NO (mano izquierda; a (+1.2,-2.9) cm, inclinado 24)
+cubo_izq semilla 8 esfera: COLOCADO (mano derecha; a (+0.9,-1.5) cm, inclinado 21)
+cubo_izq semilla 8 cilindro: COLOCADO (mano derecha; a (-2.5,+1.4) cm, inclinado 0)
+cubo_izq semilla 8 prisma: COLOCADO (mano izquierda; a (+0.0,-0.1) cm, inclinado 0)

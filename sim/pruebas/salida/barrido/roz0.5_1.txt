@@ -1,0 +1,4 @@
+roz0.5 semilla 1 cubo: SIN PLAN (alfa 0 psi -35: sin IK arriba; alfa 0 psi -25: el brazo choca consigo; alfa 0 ps)
+roz0.5 semilla 1 esfera: COLOCADO (mano izquierda; a (+0.9,+1.0) cm, inclinado 26)
+roz0.5 semilla 1 cilindro: NO (mano derecha; a (+11.3,+27.5) cm, inclinado 0)
+roz0.5 semilla 1 prisma: SIN PLAN (alfa 30 psi 59: sin IK arriba; alfa 30 psi 69: sin IK arriba; alfa 30 psi 49: si)

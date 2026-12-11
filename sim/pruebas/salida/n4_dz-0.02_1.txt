@@ -1,0 +1,5 @@
+dz -0.02:     levantado: inclinado 5
+dz -0.02:     sobre la cruz: inclinado 7
+dz -0.02:     bajado: inclinado 16
+dz -0.02:     abierto: inclinado 49
+dz -0.02: semilla 1: SIN PLAN (paso de 45: alfa 30 psi -9: la bandeja no se alcanza; alfa 30 psi 1: la bandeja no se alcanza; alfa 30)

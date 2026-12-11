@@ -1,0 +1,4 @@
+semilla 3 cubo: COLOCADO (mano izquierda; a (+0.7,+1.5) cm, inclinado 19)
+semilla 3 esfera: COLOCADO (mano derecha; a (-2.4,+2.0) cm, inclinado 60)
+semilla 3 cilindro: COLOCADO (mano derecha; a (-1.1,+0.9) cm, inclinado 0)
+semilla 3 prisma: NO (mano izquierda; a (+3.2,-0.0) cm, inclinado 62)

@@ -1,0 +1,63 @@
+[   0.0s] cuerpo: prestados True, de pie True, congelado False
+[   0.0s] manos conectadas: izquierda, derecha
+1797017076.312259 [7]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[   0.3s] -> MIRAR
+/home/utec/unitree_scripts/reto_manipulacion/reto/objetos.py:188: RuntimeWarning: All-NaN slice encountered
+  prof = np.nan_to_num(np.nanmedian(pila, axis=0), nan=0.0)
+[   1.0s] mesa_inicio: 4 objetos: cubo (0.505, +0.045) giro -21 alto 6.2 cm conf 0.85; esfera (0.505, +0.169) giro -40 alto 6.8 cm conf 0.69; prisma (0.393, +0.101) giro +34 alto 10.1 cm conf 0.91; cilindro (0.448, -0.065) giro +44 alto 8.2 cm conf 0.76
+[   1.5s] -> PLANIFICAR
+[   1.6s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -21 (bandeja A: psi -21); holgura de paso 12.2 cm (0.0 s)
+[   1.6s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi +15 (bandeja B: psi +15); holgura de paso 12.4 cm (0.0 s)
+[   1.6s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -56 (bandeja A: psi -56); holgura de paso 14.2 cm (0.0 s)
+[   1.7s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi -15 (bandeja B: psi -15); holgura de paso 12.2 cm (0.0 s)
+[supervisor    1.5s] vigilando desde aqui: yaw -2.40 grados, camara 5 fotogramas, giro por la mesa SI (ArUco [2])
+[   1.7s] RONDA 1: cubo -> A, esfera -> B (mano izquierda)
+[   1.7s] -> MIRAR (cubo)
+[   2.4s] antes_cubo_1: 4 objetos: cubo (0.506, +0.044) giro -19 alto 6.2 cm conf 0.85; esfera (0.504, +0.170) giro -71 alto 6.8 cm conf 0.67; prisma (0.393, +0.100) giro +32 alto 10.1 cm conf 0.91; cilindro (0.447, -0.066) giro -46 alto 8.1 cm conf 0.78
+[   2.4s] -> PLANIFICAR (cubo)
+[   2.4s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -19 (bandeja A: psi -19); holgura de paso 12.2 cm (0.0 s)
+[   2.4s] -> PREFORMA (cubo)
+[   3.8s] -> APROXIMAR (cubo)
+[   3.8s] cubo: mano izquierda sobre el objeto (8.0 s)
+[  12.0s] cubo: corrige el retraso del brazo sobre el objeto (+0.5, +0.7, +0.1 cm) (8.0 s)
+[  20.2s] -> BAJAR (cubo)
+[  20.2s] cubo: bajando (8.0 s)
+[  28.4s] cubo: TCP medido - consigna al cerrar: [-0.9, 11.5, -4.8] mm
+[  28.4s] -> CERRAR (cubo)
+[  34.5s] -> COMPROBAR (cubo)
+[  34.6s] cubo: AGARRADO: angulos [0, 0, 741, 770, 546, 0] fuerzas [-1, -6, 237, 209, 501, 5] gf -> pulgar si, 2 dedos con algo
+[  34.6s] -> LEVANTAR (cubo)
+[  34.6s] cubo: levantando (16.0 s)
+[  50.7s] -> COMPROBAR_ARRIBA (cubo)
+[  50.8s] cubo: arriba lo sigue sujetando: angulos [0, 0, 0, 1000, 343, 0] fuerzas [-3, 8, 207, 325, 419, -3] gf -> pulgar si, 2 dedos con algo
+[  50.8s] -> TRANSPORTAR (cubo)
+[  50.8s] cubo: a bandeja A (8.0 s)
+[  59.0s] cubo: corrige el retraso del brazo sobre la bandeja (-0.2, -0.1, +1.0 cm) (8.0 s)
+[  67.1s] -> BAJAR_SUELTA (cubo)
+[  67.2s] cubo: bajando a la bandeja (8.0 s)
+[  75.3s] cubo: sin tocar todavia: sigue bajando despacio hasta tocar (8.0 s)
+[  79.8s] cubo: apoyado en la bandeja al seguir bajando: se suelta ahi
+[  79.8s] cubo: (gemelo) al soltar, el objeto esta a (+2.2, -1.7, +6.2) cm del centro del fondo de A, inclinado 21
+[  79.8s] -> ABRIR (cubo)
+[  79.8s] cubo: 0.5 cm arriba antes de abrir (8.0 s)
+[  88.6s]   al abrir, dedo(s) [3] empujaban algo ([956] gf): se quedan donde estan
+[  89.5s]   al abrir, dedo(s) [2] empujaban algo ([682] gf): se quedan donde estan
+[  90.0s] cubo: dedos [2, 3] sin abrir: 1.5 cm arriba y abrir otra vez (8.0 s)
+[  93.9s] SUPERVISOR: fuerza 1324 gf en izquierda 3 (corte 1200, 3 lecturas seguidas)
+[  93.9s] -> SALIDA_SEGURA (cubo)
+[supervisor   93.6s] SALIDA SEGURA: fuerza 1324 gf en izquierda 3 (corte 1200, 3 lecturas seguidas)
+[supervisor   93.6s] 1. brazos congelados donde estan
+[supervisor   93.6s] 2. brazos subidos a la altura de seguridad (16.0 s)
+[supervisor  109.8s] 3. mano izquierda abierta
+[supervisor  109.9s] 3. mano derecha abierta
+[supervisor  110.9s] 4. brazos en la pose de espera (16.0 s)
+[supervisor  126.9s] 5. brazos devueltos al operador (arnes.py los sostiene)
+[ 127.2s] salida segura hecha (fuerza 1324 gf en izquierda 3 (corte 1200, 3 lecturas seguidas))
+[ 128.2s] gemelo: cubo -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[ 128.2s] gemelo: esfera -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[ 128.2s] gemelo: cilindro -> NO colocado: a (-5.9, -164.7) cm del centro de B2, inclinado 0 grados, velocidad 0.000 m/s
+[ 128.2s] gemelo: prisma -> NO colocado: a (-12.8, -123.1) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+[ 128.2s] gemelo (arbitro): pie movido 0.1 cm, giro 1.24 grados, fuerza de dedo 1681 gf, contactos no previstos 0
+Registro en /home/utec/unitree_scripts/reto_manipulacion/datos/nivel2_20261211_142436_sim_d7
+FATAL: exception not rethrown
+timeout: the monitored command dumped core

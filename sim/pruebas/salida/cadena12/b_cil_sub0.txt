@@ -1,0 +1,8 @@
+cil_sub0 semilla 1 cilindro: NO (mano derecha; a (+0.8,+0.4) cm, inclinado 55)
+cil_sub0 semilla 2 cilindro: NO (mano derecha; a (+0.9,+0.2) cm, inclinado 54)
+cil_sub0 semilla 3 cilindro: COLOCADO (mano derecha; a (-3.1,+1.4) cm, inclinado 0)
+cil_sub0 semilla 4 cilindro: NO (mano derecha; a (-1.0,+2.5) cm, inclinado 90)
+cil_sub0 semilla 5 cilindro: NO (mano derecha; a (+2.3,+32.5) cm, inclinado 90)
+cil_sub0 semilla 6 cilindro: COLOCADO (mano derecha; a (-2.8,+1.1) cm, inclinado 0)
+cil_sub0 semilla 7 cilindro: COLOCADO (mano derecha; a (-2.0,+2.0) cm, inclinado 0)
+cil_sub0 semilla 8 cilindro: NO (mano derecha; a (-0.1,+2.7) cm, inclinado 90)

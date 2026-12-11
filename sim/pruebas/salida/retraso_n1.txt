@@ -1,0 +1,2 @@
+programa salio 0
+registro: datos/nivel1_20261210_141935_sim_d7

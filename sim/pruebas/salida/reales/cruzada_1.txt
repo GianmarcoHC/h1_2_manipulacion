@@ -1,0 +1,2 @@
+semilla 1 cubo: COLOCADO (mano derecha; a (-0.9,+0.4) cm, inclinado 0)
+semilla 1 esfera: COLOCADO (mano izquierda; a (-2.2,-1.4) cm, inclinado 37)

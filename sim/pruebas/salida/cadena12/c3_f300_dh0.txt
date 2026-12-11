@@ -1,0 +1,16 @@
+f300_dh0    [arriba] objeto z -0.052 inclinado 90  dedos 
+f300_dh0 semilla 1 cilindro: NO (mano derecha; a (+2.9,+24.0) cm, inclinado 90)
+f300_dh0    [arriba] objeto z -0.056 inclinado 90  dedos 
+f300_dh0 semilla 2 cilindro: NO (mano derecha; a (+1.4,+10.1) cm, inclinado 90)
+f300_dh0    [arriba] objeto z -0.034 inclinado 0  dedos 
+f300_dh0 semilla 3 cilindro: NO (mano derecha; a (+8.3,+29.4) cm, inclinado 0)
+f300_dh0    [arriba] objeto z -0.060 inclinado 90  dedos 
+f300_dh0 semilla 4 cilindro: NO (mano derecha; a (-4.6,+25.5) cm, inclinado 90)
+f300_dh0    [arriba] objeto z -0.060 inclinado 90  dedos 
+f300_dh0 semilla 5 cilindro: NO (mano derecha; a (-4.5,+26.0) cm, inclinado 90)
+f300_dh0    [arriba] objeto z -0.034 inclinado 0  dedos 
+f300_dh0 semilla 6 cilindro: NO (mano derecha; a (+8.7,+16.5) cm, inclinado 0)
+f300_dh0    [arriba] objeto z -0.040 inclinado 0  dedos 
+f300_dh0 semilla 7 cilindro: NO (mano derecha; a (+2.3,+16.9) cm, inclinado 0)
+f300_dh0    [arriba] objeto z -0.056 inclinado 90  dedos 
+f300_dh0 semilla 8 cilindro: NO (mano derecha; a (+0.6,+28.0) cm, inclinado 90)

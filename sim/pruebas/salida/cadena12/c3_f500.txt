@@ -1,0 +1,16 @@
+f500    [arriba] objeto z 0.077 inclinado 21  dedos 
+f500 semilla 1 cilindro: COLOCADO (mano derecha; a (-1.2,+2.6) cm, inclinado 0)
+f500    [arriba] objeto z -0.034 inclinado 0  dedos 
+f500 semilla 2 cilindro: NO (mano derecha; a (+9.0,+16.2) cm, inclinado 0)
+f500    [arriba] objeto z 0.077 inclinado 40  dedos 
+f500 semilla 3 cilindro: NO (mano derecha; a (-6.9,+18.9) cm, inclinado 90)
+f500    [arriba] objeto z -0.046 inclinado 90  dedos 
+f500 semilla 4 cilindro: NO (mano derecha; a (+15.9,+9.9) cm, inclinado 90)
+f500    [arriba] objeto z -0.042 inclinado 0  dedos 
+f500 semilla 5 cilindro: NO (mano derecha; a (+0.5,+29.6) cm, inclinado 0)
+f500    [arriba] objeto z -0.034 inclinado 0  dedos 
+f500 semilla 6 cilindro: NO (mano derecha; a (+9.0,+15.9) cm, inclinado 0)
+f500    [arriba] objeto z -0.040 inclinado 0  dedos 
+f500 semilla 7 cilindro: NO (mano derecha; a (+2.5,+16.5) cm, inclinado 0)
+f500    [arriba] objeto z 0.075 inclinado 21  dedos 
+f500 semilla 8 cilindro: COLOCADO (mano derecha; a (-1.7,+2.6) cm, inclinado 0)

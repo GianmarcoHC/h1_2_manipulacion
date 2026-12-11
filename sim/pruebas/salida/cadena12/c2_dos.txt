@@ -1,0 +1,12 @@
+dos    [arriba] objeto z 0.060 inclinado 14  dedos 
+dos semilla 1 cilindro: NO (mano derecha; a (+0.9,-2.7) cm, inclinado 90)
+dos    [arriba] objeto z 0.065 inclinado 17  dedos 
+dos semilla 2 cilindro: COLOCADO (mano derecha; a (-2.5,+2.2) cm, inclinado 0)
+dos    [arriba] objeto z 0.059 inclinado 20  dedos 
+dos semilla 3 cilindro: NO (mano derecha; a (+0.6,+0.8) cm, inclinado 90)
+dos    [arriba] objeto z 0.051 inclinado 18  dedos 
+dos semilla 4 cilindro: NO (mano derecha; a (+0.3,+2.1) cm, inclinado 77)
+dos    [arriba] objeto z 0.050 inclinado 19  dedos 
+dos semilla 5 cilindro: NO (mano derecha; a (+0.5,+2.1) cm, inclinado 85)
+dos    [arriba] objeto z 0.064 inclinado 15  dedos 
+dos semilla 6 cilindro: COLOCADO (mano derecha; a (-2.2,+2.0) cm, inclinado 0)

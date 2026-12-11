@@ -1,0 +1,4 @@
+roz0.7 semilla 7 cubo: COLOCADO (mano derecha; a (-1.2,-0.1) cm, inclinado 10)
+roz0.7 semilla 7 esfera: COLOCADO (mano izquierda; a (+1.6,+0.9) cm, inclinado 41)
+roz0.7 semilla 7 cilindro: NO (mano derecha; a (+10.3,+15.2) cm, inclinado 0)
+roz0.7 semilla 7 prisma: COLOCADO (mano izquierda; a (+0.1,+0.1) cm, inclinado 17)

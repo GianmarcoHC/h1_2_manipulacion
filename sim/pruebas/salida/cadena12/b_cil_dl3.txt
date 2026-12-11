@@ -1,0 +1,8 @@
+cil_dl3 semilla 1 cilindro: NO (mano derecha; a (+10.8,+25.7) cm, inclinado 0)
+cil_dl3 semilla 2 cilindro: NO (mano derecha; a (+10.6,+15.5) cm, inclinado 0)
+cil_dl3 semilla 3 cilindro: NO (mano derecha; a (+12.1,+27.2) cm, inclinado 0)
+cil_dl3 semilla 4 cilindro: NO (mano derecha; a (+2.8,+26.2) cm, inclinado 0)
+cil_dl3 semilla 5 cilindro: NO (mano derecha; a (+2.1,+27.1) cm, inclinado 0)
+cil_dl3 semilla 6 cilindro: NO (mano derecha; a (+10.4,+15.1) cm, inclinado 0)
+cil_dl3 semilla 7 cilindro: NO (mano derecha; a (+4.2,+15.7) cm, inclinado 0)
+cil_dl3 semilla 8 cilindro: NO (mano derecha; a (+6.6,+27.0) cm, inclinado 0)

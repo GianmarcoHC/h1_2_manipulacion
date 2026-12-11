@@ -1,0 +1,4 @@
+actual semilla 2 cubo: NO (mano derecha; a (-12.0,+23.3) cm, inclinado 0)
+actual semilla 2 esfera: COLOCADO (mano izquierda; a (+0.7,-0.4) cm, inclinado 30)
+actual semilla 2 cilindro: COLOCADO (mano derecha; a (-1.6,+1.4) cm, inclinado 0)
+actual semilla 2 prisma: COLOCADO (mano izquierda; a (+0.3,-0.1) cm, inclinado 9)

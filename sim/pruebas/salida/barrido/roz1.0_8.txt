@@ -1,0 +1,4 @@
+roz1.0 semilla 8 cubo: COLOCADO (mano derecha; a (-0.2,+1.0) cm, inclinado 0)
+roz1.0 semilla 8 esfera: COLOCADO (mano izquierda; a (-2.0,-0.0) cm, inclinado 22)
+roz1.0 semilla 8 cilindro: NO (mano derecha; a (+3.7,+20.6) cm, inclinado 90)
+roz1.0 semilla 8 prisma: NO (mano izquierda; a (+11.8,-1.2) cm, inclinado 0)

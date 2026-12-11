@@ -1,0 +1,4 @@
+roz0.5 semilla 5 cubo: NO (mano derecha; a (-4.1,+0.4) cm, inclinado 22)
+roz0.5 semilla 5 esfera: COLOCADO (mano izquierda; a (+0.8,-0.1) cm, inclinado 32)
+roz0.5 semilla 5 cilindro: NO (mano derecha; a (+12.0,+25.4) cm, inclinado 0)
+roz0.5 semilla 5 prisma: COLOCADO (mano izquierda; a (-1.0,+4.0) cm, inclinado 16)

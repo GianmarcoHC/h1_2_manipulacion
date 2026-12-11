@@ -1,0 +1,4 @@
+actual semilla 7 cubo: COLOCADO (mano derecha; a (-3.6,+0.8) cm, inclinado 19)
+actual semilla 7 esfera: COLOCADO (mano izquierda; a (+1.0,+0.9) cm, inclinado 27)
+actual semilla 7 cilindro: COLOCADO (mano derecha; a (-1.5,+1.9) cm, inclinado 0)
+actual semilla 7 prisma: COLOCADO (mano izquierda; a (-0.2,-0.5) cm, inclinado 10)

@@ -1,0 +1,8 @@
+sana_cilindroD semilla 1 cilindro: NO (mano derecha; a (+17.6,+11.1) cm, inclinado 90)
+sana_cilindroD semilla 2 cilindro: NO (mano derecha; a (+0.9,+26.9) cm, inclinado 90)
+sana_cilindroD semilla 3 cilindro: NO (mano derecha; a (+0.1,+0.8) cm, inclinado 79)
+sana_cilindroD semilla 4 cilindro: NO (mano derecha; a (+0.8,+1.1) cm, inclinado 56)
+sana_cilindroD semilla 5 cilindro: NO (mano derecha; a (+1.4,+0.8) cm, inclinado 58)
+sana_cilindroD semilla 6 cilindro: COLOCADO (mano derecha; a (-2.2,+2.2) cm, inclinado 0)
+sana_cilindroD semilla 7 cilindro: COLOCADO (mano derecha; a (-1.2,+2.4) cm, inclinado 0)
+sana_cilindroD semilla 8 cilindro: NO (mano derecha; a (+2.3,+0.2) cm, inclinado 90)

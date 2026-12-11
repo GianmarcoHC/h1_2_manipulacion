@@ -1,0 +1,145 @@
+[   0.0s] cuerpo: prestados True, de pie True, congelado False
+[   0.0s] manos conectadas: izquierda, derecha
+1796883114.026965 [9]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[   0.3s] -> MIRAR
+/home/utec/unitree_scripts/reto_manipulacion/reto/objetos.py:127: RuntimeWarning: All-NaN slice encountered
+  prof = np.nan_to_num(np.nanmedian(pila, axis=0), nan=0.0)
+[   0.9s] mesa_inicio: 4 objetos: cubo (0.548, -0.089) giro -30 alto 6.2 cm conf 0.71; esfera (0.501, +0.050) giro +88 alto 6.9 cm conf 0.53; prisma (0.481, +0.147) giro -61 alto 4.2 cm conf 0.68; cilindro (0.459, -0.139) giro -44 alto 8.2 cm conf 0.91
+[   1.4s] -> PLANIFICAR
+[   1.6s]   cubo: SIN PLAN (alfa 30 psi -30: sin IK en la bajada; alfa 30 psi -20: sin IK en la bajada; alfa 30 psi -40: sin IK en la bajada; alfa 30 psi 60: sin IK arriba ...)
+[   1.8s]   esfera: SIN PLAN (alfa 0 psi 0: sin IK arriba; alfa 0 psi 15: sin IK en la bajada; alfa 0 psi -15: sin IK arriba; alfa 0 psi 30: sin IK en la bajada ...)
+[   1.8s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi +19 (bandeja B: psi +19); holgura de paso 11.2 cm (0.0 s)
+[   1.8s]   plan cilindro: mano derecha, dedos 0 grados abajo, psi +0 (bandeja C: psi +0); holgura de paso 16.3 cm (0.0 s)
+[supervisor    4.6s] vigilando desde aqui: yaw +0.64 grados, camara 15 fotogramas, giro por la mesa no (solo IMU)
+[   4.9s] -> MIRAR
+[   5.6s] vuelta_1: 4 objetos: cubo (0.549, -0.089) giro -30 alto 6.2 cm conf 0.55; esfera (0.502, +0.049) giro -88 alto 6.8 cm conf 0.76; prisma (0.481, +0.147) giro -61 alto 4.2 cm conf 0.80; cilindro (0.460, -0.139) giro +86 alto 8.1 cm conf 0.92
+[   5.6s] -> PLANIFICAR
+[   6.4s]   cubo: ni directo (alfa 30 psi -30: sin IK en la bajada; alfa 30 psi -20: sin IK en la bajada; alfa 30 psi -40: sin IK en la bajada; alfa 30 psi 60: sin IK arriba ...) ni relevo
+[   6.7s]   plan esfera: mano izquierda, dedos 30 grados abajo, psi -15 (relevo: psi -15); holgura de paso 11.8 cm (0.0 s)
+[   6.8s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi +19 (bandeja B: psi +19); holgura de paso 11.2 cm (0.0 s)
+[   6.8s]   plan cilindro: mano derecha, dedos 0 grados abajo, psi +0 (bandeja C: psi +0); holgura de paso 16.3 cm (0.0 s)
+[   6.8s] vuelta 1: cilindro con la mano derecha -> bandeja C (4 pendientes, 3 con plan)
+[   6.8s] -> PREFORMA (cilindro)
+[   8.1s] -> APROXIMAR (cilindro)
+[   8.1s] cilindro: mano derecha sobre el objeto (8.0 s)
+[  16.3s] -> BAJAR (cilindro)
+[  16.3s] cilindro: bajando (8.0 s)
+[  24.4s] cilindro: TCP medido - consigna al cerrar: [4.9, 0.1, 5.3] mm
+[  24.4s] -> CERRAR (cilindro)
+[  30.4s] -> COMPROBAR (cilindro)
+[  30.4s] cilindro: AGARRADO: angulos [1000, 1000, 0, 617, 1000, 1000] fuerzas [-7, 3, 12, 164, 1, -3] gf -> pulgar NO, 1 dedos con algo
+[  30.4s] -> LEVANTAR (cilindro)
+[  30.4s] cilindro: levantando (8.0 s)
+[  38.5s] -> COMPROBAR_ARRIBA (cilindro)
+[  38.6s] cilindro: arriba YA NO LO SUJETA: angulos [1000, 1000, 0, 0, 1000, 1000] fuerzas [-5, 2, -2, -6, -6, -1] gf -> pulgar NO, 0 dedos con algo
+[  38.6s] -> ABRIR (cilindro)
+[  38.6s] cilindro: 1.5 cm arriba antes de abrir (8.0 s)
+[  48.4s] -> RETIRAR (cilindro)
+[  48.4s] -> ESPERA (cilindro)
+[  48.4s] brazos a la pose de espera (8.0 s)
+[  56.5s] -> MIRAR
+[  57.2s] vuelta_2: 4 objetos: cubo (0.550, -0.086) giro -29 alto 6.2 cm conf 0.60; esfera (0.502, +0.053) giro -90 alto 6.9 cm conf 0.68; prisma (0.482, +0.149) giro -62 alto 4.2 cm conf 0.76; cilindro (0.385, -0.146) giro -35 alto 5.0 cm conf 0.33
+[  57.2s] -> PLANIFICAR
+[  58.1s]   cubo: ni directo (alfa 30 psi -29: sin IK en la bajada; alfa 30 psi -19: sin IK en la bajada; alfa 30 psi -39: sin IK en la bajada; alfa 30 psi 61: sin IK arriba ...) ni relevo
+[  58.4s]   plan esfera: mano izquierda, dedos 30 grados abajo, psi -15 (relevo: psi -15); holgura de paso 11.8 cm (0.0 s)
+[  58.4s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi +18 (bandeja B: psi +18); holgura de paso 11.1 cm (0.0 s)
+[  58.4s]   plan cilindro: mano derecha, dedos 0 grados abajo, psi +0 (bandeja C: psi +0); holgura de paso 13.1 cm (0.0 s)
+[  58.4s] vuelta 2: cilindro con la mano derecha -> bandeja C (4 pendientes, 3 con plan)
+[  58.4s] -> PREFORMA (cilindro)
+[  59.8s] -> APROXIMAR (cilindro)
+[  59.8s] cilindro: mano derecha sobre el objeto (8.0 s)
+[  67.9s] -> BAJAR (cilindro)
+[  67.9s] cilindro: bajando (8.0 s)
+[  76.0s] cilindro: TCP medido - consigna al cerrar: [11.4, 4.7, 13.7] mm
+[  76.0s] -> CERRAR (cilindro)
+[  81.0s] -> COMPROBAR (cilindro)
+[  81.0s] cilindro: AGARRADO: angulos [1000, 1000, 327, 177, 1000, 1000] fuerzas [3, 2, 171, 171, 376, -5] gf -> pulgar si, 2 dedos con algo
+[  81.0s] -> LEVANTAR (cilindro)
+[  81.0s] cilindro: levantando (8.0 s)
+[  89.2s] -> COMPROBAR_ARRIBA (cilindro)
+[  89.2s] cilindro: arriba lo sigue sujetando: angulos [1000, 1000, 289, 164, 1000, 1000] fuerzas [5, -8, 145, 181, 152, 9] gf -> pulgar si, 2 dedos con algo
+[  89.2s] -> TRANSPORTAR (cilindro)
+[  89.2s] cilindro: a bandeja C (8.0 s)
+[  97.4s] -> BAJAR_SUELTA (cilindro)
+[  97.4s] cilindro: bajando a la bandeja (8.0 s)
+[ 105.7s] -> ABRIR (cilindro)
+[ 105.7s] cilindro: 1.5 cm arriba antes de abrir (8.0 s)
+[ 115.7s] -> RETIRAR (cilindro)
+[ 115.7s] cilindro: subiendo (8.0 s)
+[ 123.8s] -> ESPERA (cilindro)
+[ 123.8s] brazos a la pose de espera (8.0 s)
+[ 131.9s] -> MIRAR
+[ 132.6s] vuelta_3: 3 objetos: cubo (0.550, -0.082) giro -29 alto 6.2 cm conf 0.59; esfera (0.482, -0.183) giro +2 alto 6.8 cm conf 0.34; prisma (0.480, +0.152) giro -63 alto 4.2 cm conf 0.66
+[ 132.6s] -> PLANIFICAR
+[ 133.4s]   cubo: ni directo (alfa 30 psi -29: sin IK en la bajada; alfa 30 psi -19: sin IK en la bajada; alfa 30 psi -39: sin IK en la bajada; alfa 30 psi 61: sin IK arriba ...) ni relevo
+[ 133.5s]   plan esfera: mano derecha, dedos 0 grados abajo, psi +0 (bandeja D: psi +0); holgura de paso 14.9 cm (0.0 s)
+[ 133.5s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi +27 (bandeja B: psi +27); holgura de paso 11.1 cm (0.1 s)
+[ 133.5s] vuelta 3: prisma con la mano izquierda -> bandeja B (3 pendientes, 2 con plan)
+[ 133.5s] -> PREFORMA (prisma)
+[ 134.8s] -> APROXIMAR (prisma)
+[ 134.8s] prisma: mano izquierda sobre el objeto (8.0 s)
+[ 143.0s] -> BAJAR (prisma)
+[ 143.0s] prisma: bajando (8.0 s)
+[ 151.1s] prisma: TCP medido - consigna al cerrar: [5.6, -2.4, 7.1] mm
+[ 151.1s] -> CERRAR (prisma)
+[ 161.4s] -> COMPROBAR (prisma)
+[ 161.4s] prisma: AGARRADO: angulos [0, 264, 459, 494, 897, 0] fuerzas [-5, 150, 173, 147, 433, -4] gf -> pulgar si, 3 dedos con algo
+[ 161.4s] -> LEVANTAR (prisma)
+[ 161.4s] prisma: levantando (8.0 s)
+[ 169.6s] -> COMPROBAR_ARRIBA (prisma)
+[ 169.6s] prisma: arriba lo sigue sujetando: angulos [0, 0, 441, 465, 899, 0] fuerzas [-6, -3, 161, 161, 417, 0] gf -> pulgar si, 2 dedos con algo
+[ 169.6s] -> TRANSPORTAR (prisma)
+[ 169.6s] prisma: a bandeja B (8.0 s)
+[ 177.8s] -> BAJAR_SUELTA (prisma)
+[ 177.8s] prisma: bajando a la bandeja (8.0 s)
+[ 185.9s] -> ABRIR (prisma)
+[ 185.9s] prisma: 1.5 cm arriba antes de abrir (8.0 s)
+[ 195.7s] -> RETIRAR (prisma)
+[ 195.7s] prisma: subiendo (8.0 s)
+[ 203.7s] -> ESPERA (prisma)
+[ 203.7s] brazos a la pose de espera (8.0 s)
+[ 211.8s] -> MIRAR
+[ 212.6s] vuelta_4: 2 objetos: cubo (0.550, -0.084) giro -29 alto 6.2 cm conf 0.80; esfera (0.475, -0.174) giro -87 alto 6.8 cm conf 0.61
+[ 212.6s] -> PLANIFICAR
+[ 213.5s]   cubo: ni directo (alfa 30 psi -29: sin IK en la bajada; alfa 30 psi -19: sin IK en la bajada; alfa 30 psi -39: sin IK en la bajada; alfa 30 psi 61: sin IK arriba ...) ni relevo
+[ 213.5s]   plan esfera: mano derecha, dedos 0 grados abajo, psi +0 (bandeja D: psi +0); holgura de paso 14.8 cm (0.0 s)
+[ 213.5s] vuelta 4: esfera con la mano derecha -> bandeja D (2 pendientes, 1 con plan)
+[ 213.5s] -> PREFORMA (esfera)
+[ 214.8s] -> APROXIMAR (esfera)
+[ 214.8s] esfera: mano derecha sobre el objeto (8.0 s)
+[ 222.9s] -> BAJAR (esfera)
+[ 222.9s] esfera: bajando (8.0 s)
+[ 231.0s] esfera: TCP medido - consigna al cerrar: [5.4, 0.3, 5.6] mm
+[ 231.0s] -> CERRAR (esfera)
+[ 237.2s] -> COMPROBAR (esfera)
+[ 237.2s] esfera: AGARRADO: angulos [1000, 1000, 0, 460, 1000, 1000] fuerzas [7, 2, 5, 161, 147, -5] gf -> pulgar si, 1 dedos con algo
+[ 237.2s] -> LEVANTAR (esfera)
+[ 237.2s] esfera: levantando (8.0 s)
+[ 245.4s] -> COMPROBAR_ARRIBA (esfera)
+[ 245.4s] esfera: arriba lo sigue sujetando: angulos [1000, 1000, 0, 458, 1000, 1000] fuerzas [2, 4, -3, 165, 144, 1] gf -> pulgar si, 1 dedos con algo
+[ 245.4s] -> TRANSPORTAR (esfera)
+[ 245.4s] esfera: a bandeja D (8.0 s)
+[ 253.6s] -> BAJAR_SUELTA (esfera)
+[ 253.7s] esfera: bajando a la bandeja (8.0 s)
+[ 261.8s] -> ABRIR (esfera)
+[ 261.8s] esfera: 3.0 cm arriba antes de abrir (8.0 s)
+[ 271.7s] -> RETIRAR (esfera)
+[ 271.7s] esfera: subiendo (8.0 s)
+[ 279.8s] -> ESPERA (esfera)
+[ 279.8s] brazos a la pose de espera (8.0 s)
+[ 287.9s] -> MIRAR
+[ 288.7s] vuelta_5: 1 objetos: cubo (0.550, -0.082) giro -29 alto 6.2 cm conf 0.77
+[ 288.7s] -> PLANIFICAR
+[ 289.6s]   cubo: ni directo (alfa 30 psi -29: sin IK en la bajada; alfa 30 psi -19: sin IK en la bajada; alfa 30 psi -39: sin IK en la bajada; alfa 30 psi 61: sin IK arriba ...) ni relevo
+[ 289.6s] nivel 3: todos bloqueados; se acepta rozar un vecino (-1.5 cm)
+[ 290.5s]   cubo: ni directo (alfa 30 psi -29: sin IK en la bajada; alfa 30 psi -19: sin IK en la bajada; alfa 30 psi -39: sin IK en la bajada; alfa 30 psi 61: sin IK arriba ...) ni relevo
+[ 290.5s] nivel 3: ningun objeto pendiente tiene plan: fin
+[ 290.5s] -> FIN
+[ 290.5s] brazos a la pose de espera (8.0 s)
+[ 298.7s] brazos devueltos al operador
+[ 299.7s] gemelo: cubo -> NO colocado: a (+22.4, -38.8) cm del centro de A, inclinado 0 grados, velocidad 0.000 m/s
+[ 299.7s] gemelo: esfera -> COLOCADO: a (-1.8, +1.1) cm del centro de D, inclinado 44 grados, velocidad 0.001 m/s
+[ 299.7s] gemelo: cilindro -> NO colocado: a (-7.7, -7.5) cm del centro de C, inclinado 71 grados, velocidad 0.000 m/s
+[ 299.7s] gemelo: prisma -> NO colocado: a (+0.6, +1.3) cm del centro de B, inclinado 57 grados, velocidad 0.000 m/s
+[ 299.7s] gemelo (arbitro): pie movido 0.2 cm, giro 1.01 grados, fuerza de dedo 877 gf, contactos no previstos 2
+Registro en /home/utec/unitree_scripts/reto_manipulacion/datos/nivel2_20261210_011153_sim_d9

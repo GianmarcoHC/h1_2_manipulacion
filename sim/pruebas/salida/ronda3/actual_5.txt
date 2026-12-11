@@ -1,0 +1,4 @@
+actual semilla 5 cubo: NO (mano derecha; a (-4.1,+0.4) cm, inclinado 22)
+actual semilla 5 esfera: COLOCADO (mano izquierda; a (+0.8,-0.1) cm, inclinado 32)
+actual semilla 5 cilindro: COLOCADO (mano derecha; a (-2.2,+0.8) cm, inclinado 0)
+actual semilla 5 prisma: COLOCADO (mano izquierda; a (-0.0,+0.8) cm, inclinado 10)

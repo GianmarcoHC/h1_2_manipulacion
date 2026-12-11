@@ -1,0 +1,4 @@
+cubo_izq_fuerte semilla 5 cubo: COLOCADO (mano izquierda; a (-1.4,-0.6) cm, inclinado 17)
+cubo_izq_fuerte semilla 5 esfera: COLOCADO (mano derecha; a (+1.0,+2.1) cm, inclinado 42)
+cubo_izq_fuerte semilla 5 cilindro: COLOCADO (mano derecha; a (-2.7,+0.6) cm, inclinado 0)
+cubo_izq_fuerte semilla 5 prisma: NO (mano izquierda; a (+0.7,-0.1) cm, inclinado 21)

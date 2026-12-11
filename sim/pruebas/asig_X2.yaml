@@ -1,0 +1,5 @@
+red:
+  manos:
+    conectadas: [izquierda, derecha]
+nivel2:
+  bandejas: {esfera: A, prisma: B, cilindro: C, cubo: D}

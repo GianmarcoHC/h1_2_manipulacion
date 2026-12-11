@@ -1,0 +1,1 @@
+cil_dl0.02 semilla 5 cilindro: COLOCADO (mano derecha; a (-1.8,+0.8) cm, inclinado 0)

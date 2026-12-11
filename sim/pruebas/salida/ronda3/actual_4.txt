@@ -1,0 +1,4 @@
+actual semilla 4 cubo: NO (mano derecha; a (-9.8,+17.1) cm, inclinado 0)
+actual semilla 4 esfera: COLOCADO (mano izquierda; a (+1.1,-1.3) cm, inclinado 43)
+actual semilla 4 cilindro: NO (mano derecha; a (-2.9,+36.4) cm, inclinado 90)
+actual semilla 4 prisma: COLOCADO (mano izquierda; a (+0.7,-0.1) cm, inclinado 0)

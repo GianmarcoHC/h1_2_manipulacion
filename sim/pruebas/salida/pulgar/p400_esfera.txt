@@ -1,0 +1,8 @@
+p400 semilla 1 esfera: NO (mano derecha; a (-0.2,+9.5) cm, inclinado 65)
+p400 semilla 2 esfera: NO (mano derecha; a (-5.6,+9.5) cm, inclinado 85)
+p400 semilla 3 esfera: NO (mano derecha; a (-5.4,+9.5) cm, inclinado 70)
+p400 semilla 4 esfera: NO (mano derecha; a (-1.2,+9.5) cm, inclinado 65)
+p400 semilla 5 esfera: NO (mano derecha; a (+2.5,+9.5) cm, inclinado 68)
+p400 semilla 6 esfera: NO (mano derecha; a (+23.0,+22.1) cm, inclinado 78)
+p400 semilla 7 esfera: NO (mano derecha; a (-6.4,+22.5) cm, inclinado 68)
+p400 semilla 8 esfera: NO (mano derecha; a (+6.5,+9.4) cm, inclinado 65)

@@ -1,0 +1,4 @@
+nivel2:
+  objetos:
+    prisma:
+      agarre: {dz: 0.03}

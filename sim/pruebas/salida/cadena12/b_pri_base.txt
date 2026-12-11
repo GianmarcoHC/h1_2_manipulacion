@@ -1,0 +1,8 @@
+pri_base semilla 1 prisma: SIN PLAN (alfa 0 psi 12: sin IK en la bajada; alfa 0 psi 22: sin IK en la bajada; alfa 0 p)
+pri_base semilla 2 prisma: SIN PLAN (alfa 0 psi -67: sin IK arriba; alfa 0 psi -57: sin IK arriba; alfa 0 psi -77: si)
+pri_base semilla 3 prisma: NO (mano derecha; a (-12.3,+16.3) cm, inclinado 0)
+pri_base semilla 4 prisma: SIN PLAN (alfa 0 psi 36: sin IK en la bajada; alfa 0 psi 46: sin IK en la bajada; alfa 0 p)
+pri_base semilla 5 prisma: SIN PLAN (alfa 0 psi -75: sin IK arriba; alfa 0 psi -65: sin IK arriba; alfa 0 psi -85: si)
+pri_base semilla 6 prisma: NO (mano derecha; a (-7.9,+17.4) cm, inclinado 0)
+pri_base semilla 7 prisma: SIN PLAN (alfa 0 psi 25: sin IK en la bajada; alfa 0 psi 35: sin IK en la bajada; alfa 0 p)
+pri_base semilla 8 prisma: NO (mano derecha; a (-19.2,+16.0) cm, inclinado 0)

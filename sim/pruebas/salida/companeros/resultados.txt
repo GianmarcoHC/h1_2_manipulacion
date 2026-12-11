@@ -1,0 +1,64 @@
+esfera_actual | semilla 2 esfera: COLOCADO (mano izquierda; a (+1.1,-1.1) cm, inclinado 40; mano -3.1 cm bajo la base del objeto al cerrar)
+esfera_actual | semilla 1 esfera: COLOCADO (mano izquierda; a (+1.2,-1.7) cm, inclinado 52; mano -3.1 cm bajo la base del objeto al cerrar)
+esfera_actual | semilla 3 esfera: COLOCADO (mano izquierda; a (+1.3,-0.5) cm, inclinado 43; mano -3.1 cm bajo la base del objeto al cerrar)
+esfera_actual | semilla 4 esfera: COLOCADO (mano izquierda; a (+0.4,-1.6) cm, inclinado 29; mano -3.1 cm bajo la base del objeto al cerrar)
+esfera_actual | semilla 6 esfera: NO (mano izquierda; a (-0.6,-29.1) cm, inclinado 51; mano -3.1 cm bajo la base del objeto al cerrar)
+esfera_actual | semilla 8 esfera: NO (mano izquierda; a (-8.2,-9.4) cm, inclinado 51; mano -6.3 cm bajo la base del objeto al cerrar)
+esfera_actual | semilla 5 esfera: COLOCADO (mano izquierda; a (+0.4,-0.1) cm, inclinado 24; mano -3.0 cm bajo la base del objeto al cerrar)
+esfera_actual | semilla 7 esfera: COLOCADO (mano izquierda; a (+1.2,+0.2) cm, inclinado 36; mano -3.0 cm bajo la base del objeto al cerrar)
+esfera_envolver_menique | semilla 1 esfera: COLOCADO (mano izquierda; a (+0.8,-1.6) cm, inclinado 47; mano -3.0 cm bajo la base del objeto al cerrar)
+esfera_envolver_menique | semilla 3 esfera: COLOCADO (mano izquierda; a (-1.8,+1.7) cm, inclinado 56; mano -3.0 cm bajo la base del objeto al cerrar)
+esfera_envolver_menique | semilla 4 esfera: COLOCADO (mano izquierda; a (-2.1,+0.2) cm, inclinado 29; mano -3.0 cm bajo la base del objeto al cerrar)
+esfera_envolver_menique | semilla 2 esfera: COLOCADO (mano izquierda; a (+0.8,-0.9) cm, inclinado 21; mano -3.0 cm bajo la base del objeto al cerrar)
+esfera_envolver_menique | semilla 8 esfera: NO (mano izquierda; a (-9.7,-9.5) cm, inclinado 68; mano -5.1 cm bajo la base del objeto al cerrar)
+esfera_envolver_menique | semilla 5 esfera: COLOCADO (mano izquierda; a (-1.0,+1.7) cm, inclinado 24; mano -1.0 cm bajo la base del objeto al cerrar)
+esfera_envolver_menique | semilla 7 esfera: COLOCADO (mano izquierda; a (+0.3,-1.5) cm, inclinado 41; mano -1.0 cm bajo la base del objeto al cerrar)
+esfera_envolver_menique | semilla 6 esfera: COLOCADO (mano izquierda; a (+0.9,-1.3) cm, inclinado 52; mano -1.0 cm bajo la base del objeto al cerrar)
+cubo_actual | semilla 3 cubo: NO (mano izquierda; a (-1.2,-33.5) cm, inclinado 90; mano -3.6 cm bajo la base del objeto al cerrar)
+cubo_actual | semilla 2 cubo: NO (mano izquierda; a (-0.3,-0.9) cm, inclinado 52; mano -0.5 cm bajo la base del objeto al cerrar)
+cubo_actual | semilla 4 cubo: COLOCADO (mano izquierda; a (-0.8,+0.1) cm, inclinado 0; mano -0.4 cm bajo la base del objeto al cerrar)
+cubo_actual | semilla 1 cubo: COLOCADO (mano izquierda; a (-0.3,+0.1) cm, inclinado 0; mano -0.4 cm bajo la base del objeto al cerrar)
+cubo_actual | semilla 8 cubo: NO (mano izquierda; a (-1.3,-0.3) cm, inclinado 24; mano -0.5 cm bajo la base del objeto al cerrar)
+cubo_actual | semilla 7 cubo: COLOCADO (mano izquierda; a (-1.1,+0.7) cm, inclinado 0; mano -0.5 cm bajo la base del objeto al cerrar)
+cubo_actual | semilla 6 cubo: NO (mano izquierda; a (-1.4,-1.0) cm, inclinado 51; mano -0.5 cm bajo la base del objeto al cerrar)
+cubo_actual | semilla 5 cubo: NO (mano izquierda; a (+0.7,-1.0) cm, inclinado 77; mano -0.4 cm bajo la base del objeto al cerrar)
+cubo_pinza | semilla 3 cubo: NO (mano izquierda; a (+1.4,-34.3) cm, inclinado 90; mano -5.2 cm bajo la base del objeto al cerrar)
+cubo_pinza | semilla 4 cubo: COLOCADO (mano izquierda; a (+0.3,-0.3) cm, inclinado 14; mano -0.7 cm bajo la base del objeto al cerrar)
+cubo_pinza | semilla 2 cubo: NO (mano izquierda; a (-1.1,-1.1) cm, inclinado 57; mano -0.7 cm bajo la base del objeto al cerrar)
+cubo_pinza | semilla 1 cubo: COLOCADO (mano izquierda; a (-0.0,+0.3) cm, inclinado 0; mano -0.7 cm bajo la base del objeto al cerrar)
+cubo_pinza | semilla 8 cubo: NO (mano izquierda; a (-1.3,-0.7) cm, inclinado 23; mano -0.8 cm bajo la base del objeto al cerrar)
+cubo_pinza | semilla 6 cubo: COLOCADO (mano izquierda; a (-0.2,-1.1) cm, inclinado 0; mano -0.8 cm bajo la base del objeto al cerrar)
+cubo_pinza | semilla 7 cubo: COLOCADO (mano izquierda; a (+0.4,+0.9) cm, inclinado 0; mano -0.8 cm bajo la base del objeto al cerrar)
+cubo_pinza | semilla 5 cubo: NO (mano izquierda; a (-1.7,-0.6) cm, inclinado 30; mano -0.8 cm bajo la base del objeto al cerrar)
+prisma_actual | 
+prisma_actual | 
+prisma_actual | 
+prisma_actual | 
+prisma_actual | 
+prisma_actual | 
+prisma_actual | 
+prisma_actual | 
+prisma_pinza | 
+prisma_pinza | 
+prisma_pinza | 
+prisma_pinza | 
+prisma_pinza | 
+prisma_pinza | 
+prisma_pinza | 
+prisma_pinza | 
+cilindro_actual | 
+cilindro_actual | 
+cilindro_actual | 
+cilindro_actual | 
+cilindro_actual | 
+cilindro_actual | 
+cilindro_actual | 
+cilindro_actual | 
+cilindro_pinza | 
+cilindro_pinza | 
+cilindro_pinza | 
+cilindro_pinza | 
+cilindro_pinza | 
+cilindro_pinza | 
+cilindro_pinza | 
+cilindro_pinza | 

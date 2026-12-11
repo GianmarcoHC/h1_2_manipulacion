@@ -1,0 +1,646 @@
+[gemelo] construyendo el modelo...
+[gemelo] IMPERFECCION: mano derecha, DOF [4, 5] averiados (no obedecen; quietos en [1000.0, 1000.0])
+[gemelo] IMPERFECCIONES de /home/utec/unitree_scripts/reto_manipulacion/sim/gemelo/imperfecciones/robot_real.yaml: IMU pitch -5.4°, deriva yaw 0.7°/min, sesgo tobillo +13 N m, par medido x1.22
+[gemelo] DDS: dominio 8, interfaz lo, rt/lowstate a 100 Hz. Robot 67.4 kg, colgado. Ctrl+C para salir.
+t=   0.0s  x149.28 tiempo real  lowstate    0 Hz  lowcmd    0 Hz  cuerda   661 N  pies    0 %  roll   0.0  pitch   0.0
+1796930235.903349 [8]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+1796930235.911068 [8]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+t=   1.0s  x1.00 tiempo real  lowstate  190 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch   0.3
+t=   2.0s  x1.00 tiempo real  lowstate  500 Hz  lowcmd    0 Hz  cuerda   643 N  pies    0 %  roll  -0.1  pitch   0.1
+t=   3.0s  x1.00 tiempo real  lowstate  500 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch   0.0
+t=   4.0s  x1.00 tiempo real  lowstate  500 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=   5.0s  x1.00 tiempo real  lowstate  500 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=   6.0s  x1.00 tiempo real  lowstate  500 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=   7.0s  x1.00 tiempo real  lowstate  501 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=   8.0s  x1.00 tiempo real  lowstate  500 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=   9.0s  x1.00 tiempo real  lowstate  500 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=  10.0s  x1.00 tiempo real  lowstate  478 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=  11.0s  x1.00 tiempo real  lowstate  500 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=  12.0s  x1.00 tiempo real  lowstate  494 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=  13.0s  x1.00 tiempo real  lowstate  453 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=  14.0s  x1.00 tiempo real  lowstate  499 Hz  lowcmd    0 Hz  cuerda   644 N  pies    0 %  roll  -0.1  pitch  -0.0
+t=  15.0s  x0.99 tiempo real  lowstate  176 Hz  lowcmd   84 Hz  cuerda   551 N  pies   15 %  roll  -0.1  pitch   2.6
+t=  16.0s  x1.01 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda   617 N  pies    2 %  roll  -0.1  pitch   0.6
+t=  17.0s  x1.00 tiempo real  lowstate  145 Hz  lowcmd   83 Hz  cuerda   639 N  pies    0 %  roll  -0.1  pitch   1.7
+t=  18.0s  x1.00 tiempo real  lowstate  130 Hz  lowcmd   84 Hz  cuerda   635 N  pies    0 %  roll  -0.1  pitch   1.1
+t=  19.0s  x1.00 tiempo real  lowstate  143 Hz  lowcmd   83 Hz  cuerda   651 N  pies    0 %  roll  -0.1  pitch   1.7
+t=  20.0s  x1.00 tiempo real  lowstate  141 Hz  lowcmd   84 Hz  cuerda   661 N  pies    0 %  roll  -0.1  pitch   0.2
+t=  21.0s  x1.01 tiempo real  lowstate  134 Hz  lowcmd   83 Hz  cuerda   661 N  pies    0 %  roll  -0.1  pitch   2.8
+t=  22.0s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   83 Hz  cuerda   661 N  pies    0 %  roll  -0.1  pitch   1.4
+t=  23.0s  x1.00 tiempo real  lowstate  136 Hz  lowcmd   84 Hz  cuerda   661 N  pies    0 %  roll  -0.1  pitch   4.3
+t=  24.0s  x1.00 tiempo real  lowstate  142 Hz  lowcmd   83 Hz  cuerda   661 N  pies    0 %  roll  -0.1  pitch   2.6
+t=  25.0s  x1.00 tiempo real  lowstate  137 Hz  lowcmd   84 Hz  cuerda   705 N  pies    0 %  roll  -0.1  pitch   5.2
+t=  26.0s  x1.00 tiempo real  lowstate  141 Hz  lowcmd   83 Hz  cuerda   462 N  pies    0 %  roll  -0.1  pitch   3.2
+t=  27.0s  x1.00 tiempo real  lowstate  130 Hz  lowcmd   84 Hz  cuerda   626 N  pies   13 %  roll  -0.1  pitch   4.5
+t=  28.0s  x1.01 tiempo real  lowstate  125 Hz  lowcmd   83 Hz  cuerda   248 N  pies   62 %  roll  -0.1  pitch   4.6
+t=  29.0s  x1.00 tiempo real  lowstate  153 Hz  lowcmd   84 Hz  cuerda   249 N  pies   63 %  roll  -0.1  pitch   4.6
+t=  30.0s  x1.00 tiempo real  lowstate  143 Hz  lowcmd   83 Hz  cuerda   249 N  pies   63 %  roll  -0.1  pitch   4.7
+t=  31.0s  x1.01 tiempo real  lowstate  127 Hz  lowcmd   83 Hz  cuerda   249 N  pies   63 %  roll  -0.1  pitch   4.7
+t=  32.0s  x1.00 tiempo real  lowstate  129 Hz  lowcmd   84 Hz  cuerda   249 N  pies   62 %  roll  -0.1  pitch   4.7
+t=  33.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda   244 N  pies   63 %  roll  -0.0  pitch   4.6
+t=  34.0s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda   196 N  pies   70 %  roll  -0.1  pitch   4.8
+t=  35.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  101 Hz  cuerda   141 N  pies   79 %  roll  -0.1  pitch   5.2
+t=  36.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda   115 N  pies   83 %  roll  -0.1  pitch   5.6
+t=  37.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda   110 N  pies   83 %  roll  -0.1  pitch   5.6
+t=  38.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda   110 N  pies   83 %  roll  -0.1  pitch   5.6
+t=  39.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd   99 Hz  cuerda   110 N  pies   83 %  roll  -0.1  pitch   5.6
+t=  40.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   9.4
+t=  41.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   7.5
+t=  42.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   8.4
+t=  43.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   7.4
+t=  44.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   7.8
+t=  45.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   7.2
+t=  46.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll  -0.1  pitch   7.3
+t=  47.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   7.0
+t=  48.0s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll  -0.1  pitch   6.9
+t=  49.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   6.8
+t=  50.0s  x1.01 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll  -0.0  pitch   6.7
+t=  51.0s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll  -0.0  pitch   6.6
+t=  52.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll  -0.0  pitch   6.5
+t=  53.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   6.4
+t=  54.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   6.4
+t=  55.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   6.3
+t=  56.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   6.3
+t=  57.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  101 Hz  cuerda     0 N  pies   99 %  roll  -0.0  pitch   6.2
+t=  58.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd   99 Hz  cuerda     0 N  pies   99 %  roll  -0.1  pitch   6.2
+t=  59.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   6.1
+t=  60.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   6.1
+t=  61.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   6.1
+t=  62.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd   99 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   6.1
+t=  63.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   6.0
+t=  64.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   6.0
+t=  65.0s  x1.00 tiempo real  lowstate  130 Hz  lowcmd   84 Hz  cuerda     0 N  pies   98 %  roll  -0.0  pitch   6.0
+t=  66.0s  x1.01 tiempo real  lowstate  126 Hz  lowcmd   83 Hz  cuerda     0 N  pies   98 %  roll  -0.0  pitch   6.0
+t=  67.0s  x1.00 tiempo real  lowstate  132 Hz  lowcmd   83 Hz  cuerda     0 N  pies   97 %  roll  -0.1  pitch   6.0
+t=  68.0s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   84 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   6.0
+t=  69.0s  x1.01 tiempo real  lowstate  138 Hz  lowcmd   83 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.9
+t=  70.0s  x1.00 tiempo real  lowstate  141 Hz  lowcmd   83 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.9
+t=  71.1s  x1.01 tiempo real  lowstate  126 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t=  72.0s  x1.00 tiempo real  lowstate  122 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.9
+t=  73.0s  x1.00 tiempo real  lowstate  155 Hz  lowcmd   83 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.9
+t=  74.1s  x1.01 tiempo real  lowstate  149 Hz  lowcmd   83 Hz  cuerda     0 N  pies   98 %  roll  -0.0  pitch   5.9
+t=  75.0s  x1.00 tiempo real  lowstate  137 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t=  76.0s  x1.00 tiempo real  lowstate  138 Hz  lowcmd   83 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.9
+t=  77.1s  x1.01 tiempo real  lowstate  139 Hz  lowcmd   83 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.9
+t=  78.0s  x1.00 tiempo real  lowstate  135 Hz  lowcmd   84 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.9
+t=  79.1s  x1.01 tiempo real  lowstate  136 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t=  80.0s  x1.00 tiempo real  lowstate  137 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t=  81.0s  x0.98 tiempo real  lowstate  130 Hz  lowcmd   81 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.9
+t=  82.0s  x0.97 tiempo real  lowstate  108 Hz  lowcmd   81 Hz  cuerda     0 N  pies   98 %  roll  -0.3  pitch   5.8
+t=  83.0s  x1.04 tiempo real  lowstate  118 Hz  lowcmd   88 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t=  84.0s  x1.00 tiempo real  lowstate  126 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t=  85.1s  x1.01 tiempo real  lowstate  117 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t=  86.0s  x1.00 tiempo real  lowstate  119 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t=  87.1s  x1.01 tiempo real  lowstate  133 Hz  lowcmd   83 Hz  cuerda     0 N  pies  100 %  roll  -0.3  pitch   5.8
+t=  88.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   84 Hz  cuerda     0 N  pies  100 %  roll  -0.3  pitch   5.8
+t=  89.1s  x1.01 tiempo real  lowstate  133 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t=  90.1s  x1.00 tiempo real  lowstate  129 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t=  91.1s  x1.00 tiempo real  lowstate  127 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t=  92.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t=  93.1s  x1.00 tiempo real  lowstate  132 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+
+[gemelo] TOQUE derecha: fuerza max 80 gf
+t=  94.1s  x1.00 tiempo real  lowstate  133 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.9
+t=  95.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t=  96.1s  x1.00 tiempo real  lowstate  131 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.9
+t=  97.1s  x1.01 tiempo real  lowstate  135 Hz  lowcmd   83 Hz  cuerda     0 N  pies   98 %  roll  -0.3  pitch   5.8
+t=  98.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.9
+t=  99.1s  x1.01 tiempo real  lowstate  135 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.9
+t= 100.1s  x1.00 tiempo real  lowstate  129 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.9
+t= 101.1s  x1.01 tiempo real  lowstate  132 Hz  lowcmd   83 Hz  cuerda     0 N  pies  100 %  roll  -0.3  pitch   5.9
+t= 102.1s  x1.00 tiempo real  lowstate  128 Hz  lowcmd   83 Hz  cuerda     0 N  pies   98 %  roll  -0.3  pitch   5.8
+t= 103.1s  x1.00 tiempo real  lowstate  129 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.9
+t= 104.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   83 Hz  cuerda     0 N  pies   98 %  roll  -0.3  pitch   5.8
+t= 105.1s  x1.00 tiempo real  lowstate  137 Hz  lowcmd   84 Hz  cuerda     0 N  pies   98 %  roll  -0.3  pitch   5.9
+t= 106.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t= 107.1s  x1.00 tiempo real  lowstate  136 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t= 108.1s  x1.01 tiempo real  lowstate  138 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t= 109.1s  x1.00 tiempo real  lowstate  135 Hz  lowcmd   83 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 110.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   84 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 111.1s  x1.01 tiempo real  lowstate  138 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.9
+t= 112.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.9
+t= 113.1s  x1.01 tiempo real  lowstate  135 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 114.1s  x1.00 tiempo real  lowstate  136 Hz  lowcmd   83 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 115.1s  x1.00 tiempo real  lowstate  137 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.9
+t= 116.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   83 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.8
+t= 117.1s  x1.00 tiempo real  lowstate  135 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 118.1s  x1.01 tiempo real  lowstate  138 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.8
+t= 119.1s  x1.00 tiempo real  lowstate  137 Hz  lowcmd   83 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+t= 120.1s  x1.00 tiempo real  lowstate  137 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 121.1s  x1.01 tiempo real  lowstate  130 Hz  lowcmd   83 Hz  cuerda     0 N  pies   99 %  roll   0.3  pitch   5.9
+t= 122.1s  x1.00 tiempo real  lowstate  129 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 123.1s  x1.01 tiempo real  lowstate  130 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.9
+t= 124.1s  x1.00 tiempo real  lowstate  133 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 125.1s  x1.00 tiempo real  lowstate  132 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 126.1s  x1.01 tiempo real  lowstate  134 Hz  lowcmd   83 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.9
+t= 127.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   84 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+t= 128.1s  x1.00 tiempo real  lowstate  132 Hz  lowcmd   84 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 129.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 130.1s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll   0.2  pitch   5.8
+t= 131.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 132.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 133.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+t= 134.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.9
+t= 135.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 136.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.9
+t= 137.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+t= 138.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+
+[gemelo] TOQUE derecha: fuerza max 164 gf
+t= 139.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+t= 140.1s  x1.00 tiempo real  lowstate  109 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 141.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 142.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 143.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 144.1s  x1.01 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 145.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+t= 146.1s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+t= 147.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+t= 148.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 149.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.9
+t= 150.0s  x0.90 tiempo real  lowstate  100 Hz  lowcmd   91 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 151.0s  x1.00 tiempo real  lowstate  109 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+t= 152.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.9
+t= 153.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+t= 154.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 155.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.9
+t= 156.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 157.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll   0.2  pitch   5.9
+t= 158.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+t= 159.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.9
+t= 160.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.8
+t= 161.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.0  pitch   5.9
+t= 162.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.9
+t= 163.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.9
+t= 164.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 165.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.9
+t= 166.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 167.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 168.0s  x1.01 tiempo real  lowstate  106 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 169.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 170.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 171.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.8
+t= 172.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.8
+t= 173.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll   0.1  pitch   5.8
+t= 174.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.8
+t= 175.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.8
+t= 176.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.8
+t= 177.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.8
+t= 178.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll   0.1  pitch   5.8
+t= 179.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll   0.1  pitch   5.8
+t= 180.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.8
+t= 181.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll   0.2  pitch   5.8
+t= 182.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.7
+t= 183.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.1  pitch   5.7
+t= 184.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.1  pitch   5.6
+t= 185.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.9
+t= 186.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.8
+t= 187.0s  x1.00 tiempo real  lowstate  115 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.8
+t= 188.0s  x1.01 tiempo real  lowstate  109 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.9
+t= 189.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.0  pitch   5.9
+t= 190.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.9
+t= 191.0s  x1.00 tiempo real  lowstate  111 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.0  pitch   5.9
+t= 192.0s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.9
+t= 193.0s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.9
+t= 194.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.9
+t= 195.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.9
+t= 196.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.1  pitch   5.9
+
+[gemelo] TOQUE izquierda: fuerza max 193 gf
+t= 197.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+t= 198.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll   0.1  pitch   5.9
+t= 199.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.9
+t= 200.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+
+[gemelo] TOQUE izquierda: fuerza max 256 gf
+
+[gemelo] TOQUE izquierda: fuerza max 268 gf
+
+[gemelo] TOQUE izquierda: fuerza max 277 gf
+
+[gemelo] TOQUE izquierda: fuerza max 404 gf
+
+[gemelo] TOQUE izquierda: fuerza max 367 gf
+t= 201.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+
+[gemelo] TOQUE izquierda: fuerza max 334 gf
+
+[gemelo] TOQUE izquierda: fuerza max 364 gf
+
+[gemelo] TOQUE izquierda: fuerza max 353 gf
+
+[gemelo] TOQUE izquierda: fuerza max 313 gf
+
+[gemelo] TOQUE izquierda: fuerza max 320 gf
+
+[gemelo] TOQUE izquierda: fuerza max 313 gf
+
+[gemelo] TOQUE izquierda: fuerza max 328 gf
+
+[gemelo] TOQUE izquierda: fuerza max 334 gf
+
+[gemelo] TOQUE izquierda: fuerza max 337 gf
+
+[gemelo] TOQUE izquierda: fuerza max 338 gf
+t= 202.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll   0.1  pitch   5.9
+
+[gemelo] TOQUE izquierda: fuerza max 339 gf
+
+[gemelo] TOQUE izquierda: fuerza max 334 gf
+
+[gemelo] TOQUE izquierda: fuerza max 350 gf
+
+[gemelo] TOQUE izquierda: fuerza max 353 gf
+
+[gemelo] TOQUE izquierda: fuerza max 363 gf
+
+[gemelo] TOQUE izquierda: fuerza max 352 gf
+
+[gemelo] TOQUE izquierda: fuerza max 362 gf
+
+[gemelo] TOQUE izquierda: fuerza max 371 gf
+
+[gemelo] TOQUE izquierda: fuerza max 375 gf
+
+[gemelo] TOQUE izquierda: fuerza max 348 gf
+
+[gemelo] TOQUE izquierda: fuerza max 368 gf
+
+[gemelo] TOQUE izquierda: fuerza max 369 gf
+t= 203.0s  x1.01 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+
+[gemelo] TOQUE izquierda: fuerza max 382 gf
+
+[gemelo] TOQUE izquierda: fuerza max 381 gf
+
+[gemelo] TOQUE izquierda: fuerza max 374 gf
+
+[gemelo] TOQUE izquierda: fuerza max 376 gf
+
+[gemelo] TOQUE izquierda: fuerza max 383 gf
+
+[gemelo] TOQUE izquierda: fuerza max 384 gf
+t= 204.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+
+[gemelo] TOQUE izquierda: fuerza max 407 gf
+t= 205.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+
+[gemelo] TOQUE izquierda: fuerza max 340 gf
+t= 206.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.8
+t= 207.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+t= 208.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll  -0.0  pitch   5.9
+t= 209.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.9
+t= 210.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.9
+t= 211.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.9
+t= 212.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.5  pitch   5.9
+t= 213.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.9
+t= 214.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.9
+t= 215.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.9
+t= 216.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.9
+t= 217.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.9
+t= 218.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   97 %  roll  -0.5  pitch   5.9
+t= 219.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.9
+t= 220.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.5  pitch   5.9
+t= 221.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.5  pitch   5.9
+t= 222.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+
+[gemelo] TOQUE izquierda: fuerza max 528 gf
+t= 223.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 224.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 225.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.5  pitch   5.8
+t= 226.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 227.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 228.0s  x1.01 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 229.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 230.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.5  pitch   5.9
+t= 231.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 232.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 233.0s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.5  pitch   5.9
+t= 234.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.5  pitch   5.8
+t= 235.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.6  pitch   5.8
+t= 236.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.6  pitch   5.8
+t= 237.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.6  pitch   5.8
+t= 238.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.6  pitch   5.9
+t= 239.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.5  pitch   5.8
+t= 240.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.6  pitch   5.9
+t= 241.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.6  pitch   5.8
+t= 242.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.5  pitch   5.8
+t= 243.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.4  pitch   5.8
+t= 244.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t= 245.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 246.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 247.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 248.0s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 249.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.9
+t= 250.1s  x1.01 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 251.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 252.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 253.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 254.1s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.9
+t= 255.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t= 256.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 257.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 258.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.8
+t= 259.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.4  pitch   5.8
+t= 260.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 261.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 262.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.4  pitch   5.8
+t= 263.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 264.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.8
+t= 265.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 266.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 267.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 268.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 269.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+
+[gemelo] TOQUE derecha: fuerza max 39 gf
+t= 270.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 271.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 272.1s  x1.01 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.9
+t= 273.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.4  pitch   5.8
+t= 274.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.9
+t= 275.1s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 276.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+
+[gemelo] TOQUE derecha: fuerza max 230 gf
+t= 277.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 278.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.5  pitch   5.8
+t= 279.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.5  pitch   5.8
+t= 280.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 281.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 282.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 283.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 284.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.8
+t= 285.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 286.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.8
+t= 287.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.8
+t= 288.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 289.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 290.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 291.1s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.8
+t= 292.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 293.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 294.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.9
+t= 295.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.9
+t= 296.1s  x1.01 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.9
+t= 297.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+t= 298.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.9
+t= 299.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+t= 300.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+t= 301.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+t= 302.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.8
+t= 303.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.7
+t= 304.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll   0.2  pitch   5.7
+t= 305.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.7
+t= 306.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.7
+
+[gemelo] TOQUE derecha: fuerza max 261 gf
+t= 307.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+
+[gemelo] TOQUE derecha: fuerza max 251 gf
+t= 308.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.9
+t= 309.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   6.0
+t= 310.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.8
+t= 311.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+t= 312.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.1  pitch   5.9
+t= 313.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+
+[gemelo] TOQUE derecha: fuerza max 271 gf
+t= 314.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.9
+t= 315.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+t= 316.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.9
+t= 317.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.8
+t= 318.1s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.9
+t= 319.1s  x1.01 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+t= 320.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.8
+t= 321.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.9
+t= 322.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+t= 323.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.9
+t= 324.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.1  pitch   5.9
+t= 325.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.1  pitch   5.9
+t= 326.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.9
+t= 327.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  101 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.9
+t= 328.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+t= 329.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.9
+t= 330.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.2  pitch   5.8
+t= 331.1s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.9
+t= 332.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.2  pitch   5.8
+t= 333.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.2  pitch   5.8
+t= 334.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.9
+t= 335.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.1  pitch   5.8
+t= 336.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 337.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 338.1s  x1.01 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 339.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 340.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 341.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.8
+t= 342.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 343.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  101 Hz  cuerda     0 N  pies   97 %  roll  -0.1  pitch   5.8
+t= 344.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 345.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 346.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 347.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 348.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 349.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 350.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 351.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 352.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.8
+t= 353.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 354.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.8
+t= 355.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 356.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 357.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 358.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+
+[gemelo] TOQUE izquierda: fuerza max 41 gf
+t= 359.1s  x1.01 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 360.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   6.0
+t= 361.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.9
+t= 362.1s  x1.00 tiempo real  lowstate  111 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.9
+t= 363.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.9
+t= 364.1s  x1.00 tiempo real  lowstate  111 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.9
+t= 365.1s  x1.00 tiempo real  lowstate  113 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.9
+t= 366.1s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.9
+t= 367.1s  x1.00 tiempo real  lowstate  113 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 368.1s  x1.00 tiempo real  lowstate  113 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 369.1s  x1.01 tiempo real  lowstate  111 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 370.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 371.1s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.8
+t= 372.1s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.8
+t= 373.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 374.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 375.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 376.1s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 377.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 378.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 379.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 380.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 381.1s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 382.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 383.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.8
+t= 384.1s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 385.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.8
+t= 386.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+
+[gemelo] TOQUE izquierda: fuerza max 229 gf
+t= 387.1s  x1.01 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 388.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 389.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 390.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 391.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 392.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 393.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 394.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 395.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 396.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 397.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.9
+t= 398.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.8
+t= 399.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 400.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 401.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.9
+t= 402.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.8
+t= 403.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 404.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 405.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.8
+t= 406.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.2  pitch   5.8
+t= 407.1s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t= 408.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 409.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 410.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 411.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.8
+t= 412.1s  x1.01 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.9
+t= 413.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 414.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t= 415.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t= 416.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 417.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.0  pitch   5.8
+t= 418.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 419.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.0  pitch   5.8
+t= 420.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 421.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 422.1s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 423.1s  x1.00 tiempo real  lowstate  100 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 424.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 425.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 426.0s  x0.90 tiempo real  lowstate  105 Hz  lowcmd   90 Hz  cuerda     0 N  pies   98 %  roll   0.0  pitch   5.8
+t= 427.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.0  pitch   5.8
+t= 428.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.8
+t= 429.0s  x1.00 tiempo real  lowstate  102 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll   0.0  pitch   5.8
+t= 430.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.8
+t= 431.0s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.8
+
+[gemelo] TOQUE izquierda: fuerza max 38 gf
+t= 432.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.8
+t= 433.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   6.0
+t= 434.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.9
+t= 435.0s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t= 436.0s  x1.01 tiempo real  lowstate  111 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t= 437.0s  x1.00 tiempo real  lowstate  111 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.9
+t= 438.0s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.9
+t= 439.0s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.9
+t= 440.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t= 441.0s  x1.00 tiempo real  lowstate  112 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll   0.0  pitch   5.8
+t= 442.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll   0.0  pitch   5.8
+t= 443.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 444.0s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 445.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.0  pitch   5.8
+t= 446.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 447.0s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 448.0s  x1.00 tiempo real  lowstate  114 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 449.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.0  pitch   5.8
+t= 450.0s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 451.0s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.0  pitch   5.8
+t= 452.0s  x1.00 tiempo real  lowstate  111 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 453.0s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 454.0s  x1.00 tiempo real  lowstate  114 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.8
+t= 455.0s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.0  pitch   5.8
+t= 456.0s  x1.00 tiempo real  lowstate  101 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.9
+t= 457.0s  x1.00 tiempo real  lowstate  110 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.2  pitch   5.9
+t= 458.0s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.3  pitch   5.9
+t= 459.0s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.9
+t= 460.1s  x1.01 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 461.1s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 462.1s  x1.00 tiempo real  lowstate  117 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 463.1s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.9
+t= 464.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.9
+t= 465.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 466.1s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 467.1s  x1.00 tiempo real  lowstate  111 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.3  pitch   5.8
+t= 468.1s  x1.00 tiempo real  lowstate  110 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll  -0.3  pitch   5.7
+t= 469.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies   99 %  roll  -0.2  pitch   5.7
+
+[gemelo] TOQUE izquierda: fuerza max 226 gf
+
+[gemelo] TOQUE izquierda: fuerza max 31 gf
+t= 470.1s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.5
+t= 471.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.3  pitch   4.9
+t= 472.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   6.0
+t= 473.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.7
+t= 474.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.8
+t= 475.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.8
+t= 476.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 477.1s  x1.00 tiempo real  lowstate  110 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   6.1
+t= 478.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.8
+t= 479.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.3  pitch   6.0
+t= 480.1s  x1.01 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.9
+t= 481.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   6.0
+t= 482.1s  x1.00 tiempo real  lowstate  103 Hz  lowcmd  100 Hz  cuerda     0 N  pies   98 %  roll  -0.4  pitch   5.9
+t= 483.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.4  pitch   5.9
+t= 484.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd  101 Hz  cuerda     0 N  pies   97 %  roll  -0.4  pitch   5.9
+t= 485.1s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 486.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 487.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  101 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 488.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 489.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd   99 Hz  cuerda     0 N  pies  100 %  roll  -0.4  pitch   5.9
+t= 490.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.3  pitch   5.9
+t= 491.1s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.8
+t= 492.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.2  pitch   5.8
+t= 493.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 494.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.0  pitch   5.9
+t= 495.1s  x1.01 tiempo real  lowstate  105 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 496.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 497.1s  x1.00 tiempo real  lowstate  108 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 498.1s  x1.00 tiempo real  lowstate  109 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 499.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.9
+t= 500.1s  x1.00 tiempo real  lowstate  111 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 501.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 502.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 503.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 504.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd   99 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.8
+t= 505.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 506.1s  x1.00 tiempo real  lowstate  102 Hz  lowcmd   99 Hz  cuerda     0 N  pies   98 %  roll  -0.1  pitch   5.8
+t= 507.1s  x1.00 tiempo real  lowstate  104 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 508.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 509.1s  x1.00 tiempo real  lowstate  105 Hz  lowcmd   99 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 510.1s  x1.00 tiempo real  lowstate  107 Hz  lowcmd  101 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 511.1s  x1.00 tiempo real  lowstate  106 Hz  lowcmd  100 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 512.1s  x1.00 tiempo real  lowstate  109 Hz  lowcmd   98 Hz  cuerda     0 N  pies  101 %  roll  -0.1  pitch   5.8
+t= 513.1s  x1.00 tiempo real  lowstate  124 Hz  lowcmd   84 Hz  cuerda     0 N  pies  100 %  roll  -0.1  pitch   5.8
+t= 514.1s  x1.01 tiempo real  lowstate  126 Hz  lowcmd   83 Hz  cuerda   198 N  pies   71 %  roll  -0.1  pitch   4.8
+t= 515.1s  x1.00 tiempo real  lowstate  126 Hz  lowcmd   84 Hz  cuerda   193 N  pies   71 %  roll  -0.1  pitch   5.1
+t= 516.1s  x1.01 tiempo real  lowstate  132 Hz  lowcmd   83 Hz  cuerda   206 N  pies   69 %  roll  -0.1  pitch   4.4
+t= 517.1s  x1.00 tiempo real  lowstate  130 Hz  lowcmd   83 Hz  cuerda   218 N  pies   67 %  roll  -0.1  pitch   4.5
+t= 518.1s  x1.00 tiempo real  lowstate  134 Hz  lowcmd   84 Hz  cuerda   270 N  pies   59 %  roll  -0.1  pitch   4.5
+t= 519.1s  x1.01 tiempo real  lowstate  129 Hz  lowcmd   83 Hz  cuerda   337 N  pies   49 %  roll  -0.1  pitch   4.6
+t= 520.1s  x1.00 tiempo real  lowstate  128 Hz  lowcmd   83 Hz  cuerda   379 N  pies   42 %  roll  -0.1  pitch   4.7
+t= 521.1s  x1.00 tiempo real  lowstate  132 Hz  lowcmd   84 Hz  cuerda   386 N  pies   42 %  roll  -0.1  pitch   4.7
+t= 522.1s  x1.00 tiempo real  lowstate  137 Hz  lowcmd   83 Hz  cuerda   386 N  pies   42 %  roll  -0.1  pitch   4.7
+t= 523.1s  x1.00 tiempo real  lowstate  123 Hz  lowcmd   84 Hz  cuerda   624 N  pies    6 %  roll  -0.1  pitch   4.2
+t= 524.1s  x1.00 tiempo real  lowstate  122 Hz  lowcmd   84 Hz  cuerda   660 N  pies    0 %  roll   0.0  pitch   4.5
+t= 525.1s  x1.01 tiempo real  lowstate  129 Hz  lowcmd   83 Hz  cuerda   660 N  pies    0 %  roll  -0.0  pitch   4.6
+t= 526.1s  x1.00 tiempo real  lowstate  130 Hz  lowcmd   83 Hz  cuerda   661 N  pies    0 %  roll  -0.1  pitch   4.2
+t= 527.1s  x1.01 tiempo real  lowstate  147 Hz  lowcmd   84 Hz  cuerda   661 N  pies    0 %  roll  -0.0  pitch   4.6
+t= 528.1s  x0.99 tiempo real  lowstate  123 Hz  lowcmd   83 Hz  cuerda   661 N  pies    0 %  roll  -0.1  pitch   4.3
+t= 529.1s  x1.00 tiempo real  lowstate  124 Hz  lowcmd   84 Hz  cuerda   661 N  pies    0 %  roll  -0.1  pitch   4.5
+t= 530.1s  x1.01 tiempo real  lowstate  125 Hz  lowcmd   83 Hz  cuerda   654 N  pies    0 %  roll  -0.1  pitch   4.0
+t= 531.1s  x1.00 tiempo real  lowstate  140 Hz  lowcmd   84 Hz  cuerda   597 N  pies    0 %  roll  -0.9  pitch   2.2
+t= 532.1s  x1.00 tiempo real  lowstate  150 Hz  lowcmd   83 Hz  cuerda   519 N  pies    0 %  roll  -0.1  pitch   0.8
+t= 533.1s  x1.00 tiempo real  lowstate  149 Hz  lowcmd   84 Hz  cuerda   496 N  pies    0 %  roll  -0.1  pitch  -0.0
+t= 534.1s  x1.01 tiempo real  lowstate  149 Hz  lowcmd   83 Hz  cuerda   563 N  pies   11 %  roll  -0.2  pitch   2.8
+t= 535.1s  x1.00 tiempo real  lowstate  148 Hz  lowcmd   83 Hz  cuerda   549 N  pies   14 %  roll  -0.2  pitch   2.8
+t= 536.1s  x1.00 tiempo real  lowstate  145 Hz  lowcmd   83 Hz  cuerda   530 N  pies   17 %  roll  -0.2  pitch   3.0
+t= 537.1s  x1.01 tiempo real  lowstate  151 Hz  lowcmd   84 Hz  cuerda   506 N  pies   22 %  roll  -0.3  pitch   3.3
+t= 538.1s  x1.00 tiempo real  lowstate  146 Hz  lowcmd   84 Hz  cuerda   477 N  pies   27 %  roll  -0.3  pitch   4.5
+t= 538.6s  x0.51 tiempo real  lowstate  261 Hz  lowcmd    7 Hz  cuerda   479 N  pies   27 %  roll  -0.2  pitch   6.6
+t= 539.6s  x1.00 tiempo real  lowstate  501 Hz  lowcmd    0 Hz  cuerda   485 N  pies   25 %  roll  -0.1  pitch  10.5
+[gemelo] terminado

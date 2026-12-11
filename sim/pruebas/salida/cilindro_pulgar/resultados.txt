@@ -1,0 +1,8 @@
+rot400 | semilla 2 cilindro: NO (mano izquierda; a (-17.0,-33.4) cm, inclinado 90; mano -6.5 cm bajo la base del objeto al cerrar)
+rot400 | semilla 1 cilindro: NO (mano izquierda; a (-21.5,-30.4) cm, inclinado 90; mano -6.3 cm bajo la base del objeto al cerrar)
+rot400 | semilla 4 cilindro: NO (mano izquierda; a (-14.2,-29.6) cm, inclinado 90; mano -6.6 cm bajo la base del objeto al cerrar)
+rot400 | semilla 3 cilindro: NO (mano izquierda; a (-8.7,-29.3) cm, inclinado 0; mano -4.7 cm bajo la base del objeto al cerrar)
+rot400_alfa45 | semilla 2 cilindro: NO (mano izquierda; a (-22.3,-37.9) cm, inclinado 90; mano -6.7 cm bajo la base del objeto al cerrar)
+rot400_alfa45 | semilla 1 cilindro: NO (mano izquierda; a (-19.5,-58.2) cm, inclinado 90; mano -6.9 cm bajo la base del objeto al cerrar)
+rot400_alfa45 | semilla 4 cilindro: NO (mano izquierda; a (-15.9,-29.0) cm, inclinado 90; mano -6.8 cm bajo la base del objeto al cerrar)
+rot400_alfa45 | semilla 3 cilindro: NO (mano izquierda; a (-11.0,-29.8) cm, inclinado 0; mano -5.3 cm bajo la base del objeto al cerrar)

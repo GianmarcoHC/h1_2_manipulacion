@@ -1,0 +1,4 @@
+semilla 4 cubo: COLOCADO (mano derecha; a (-0.6,+0.3) cm, inclinado 0)
+semilla 4 esfera: COLOCADO (mano izquierda; a (-2.2,+1.4) cm, inclinado 19)
+semilla 4 cilindro: COLOCADO (mano izquierda; a (-1.9,+2.4) cm, inclinado 0)
+semilla 4 prisma: SIN PLAN (alfa 0 psi 38: sin IK en la bajada; alfa 0 psi 48: sin IK arriba; alfa 0 psi 28:)

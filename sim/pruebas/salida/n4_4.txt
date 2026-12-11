@@ -1,0 +1,2 @@
+  un agarre de 90: sin plan (alfa 30 psi 83: sin IK arriba; alfa 30 psi 93: sin IK arriba; alfa 30 psi 73: sin IK arrib); dos de 45
+semilla 4: SIN PLAN (paso de 45: alfa 30 psi 83: sin IK arriba; alfa 30 psi 93: sin IK arriba; alfa 30 psi 73: sin IK arrib)

@@ -1,0 +1,1 @@
+cub_dl0.02 semilla 3 cubo: SIN PLAN (alfa 0 psi -28: sin IK arriba; alfa 0 psi -18: sin IK arriba; alfa 0 psi -38: si)

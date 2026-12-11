@@ -1,0 +1,191 @@
+== semilla 13
+[   2.1s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.5 cm (0.1 s)
+[   2.1s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja A: psi +0); holgura de paso 12.2 cm (0.0 s)
+[   2.2s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi +3 (bandeja A: psi +3); holgura de paso 14.2 cm (0.1 s)
+[   2.2s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi -15 (bandeja B: psi -15); holgura de paso 12.2 cm (0.1 s)
+[   2.3s] RONDA 1: cubo -> A, esfera -> B (mano izquierda)
+[   3.3s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.5 cm (0.1 s)
+[  13.0s] esfera: corrige el retraso del brazo sobre el objeto (+0.0, -0.7, +0.6 cm) (8.0 s)
+[  36.3s] esfera: AGARRADO: angulos [0, 0, 559, 579, 711, 0] fuerzas [3, -1, 243, 228, 458, -7] gf -> pulgar si, 2 dedos con algo
+[  60.8s] esfera: corrige el retraso del brazo sobre la bandeja (+0.3, +0.6, +1.2 cm) (8.0 s)
+[ 125.7s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -26 (bandeja A: psi -26); holgura de paso 12.2 cm (0.1 s)
+[ 135.9s] cubo: corrige el retraso del brazo sobre el objeto (+0.4, +1.2, -0.1 cm) (8.0 s)
+[ 158.5s] cubo: AGARRADO: angulos [0, 686, 679, 691, 551, 0] fuerzas [-2, 208, 248, 246, 447, 8] gf -> pulgar si, 3 dedos con algo
+[ 186.4s] cubo: corrige el retraso del brazo sobre la bandeja (-0.2, -0.1, +1.0 cm) (8.0 s)
+[ 238.7s] RONDA 1 terminada. CAMBIA LAS BANDEJAS: quita la de A y la de B (con sus objetos) y pon la naranja (prisma) en A (cerca) y la azul (cilindro) en B (lejos). Sin tocar los otros objetos.
+[ 238.7s] gemelo: el operador cambio las bandejas; quedaron dentro: {'cubo': {'bandeja': 'A', 'inclinado_deg': 28.0, 'dx': 0.0125, 'dy': 0.0048, 'vel': 0.0, 'dentro_alto': True}, 'esfera': {'bandeja':
+[ 238.9s] RONDA 2
+[ 238.9s] RONDA 2: prisma -> A, cilindro -> B (mano izquierda)
+[ 239.8s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi +3 (bandeja A: psi +3); holgura de paso 14.1 cm (0.1 s)
+[ 249.7s] prisma: corrige el retraso del brazo sobre el objeto (-0.0, -0.4, +0.8 cm) (8.0 s)
+[ 272.8s] prisma: AGARRADO: angulos [0, 0, 537, 552, 554, 0] fuerzas [6, 45, 209, 205, 467, 0] gf -> pulgar si, 2 dedos con algo
+[ 299.1s] prisma: corrige el retraso del brazo sobre la bandeja (-0.1, +0.2, +0.8 cm) (8.0 s)
+[ 364.1s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi -15 (bandeja B: psi -15); holgura de paso 12.1 cm (0.1 s)
+[ 373.9s] cilindro: corrige el retraso del brazo sobre el objeto (-0.0, -0.6, +0.5 cm) (8.0 s)
+[ 400.9s] cilindro: NO AGARRADO: angulos [0, 0, 74, 289, 359, 0] fuerzas [-2, -5, 1, 6, -3, 5] gf -> pulgar NO, 0 dedos con algo
+[ 436.5s] cilindro: SIN PLAN (alfa 30 psi 0: sin IK arriba; alfa 30 psi 15: sin IK arriba; alfa 30 psi -15: sin IK arriba; alfa 30 psi 30: sin IK arriba ...)
+[ 447.5s] gemelo: cubo -> NO colocado (ronda 1): en A a (+1.2, +0.5) cm, inclinado 28 grados
+[ 447.5s] gemelo: esfera -> COLOCADO (ronda 1): en B a (-1.2, -1.7) cm, inclinado 60 grados
+[ 447.5s] gemelo: cilindro -> NO colocado: a (-14.4, -54.7) cm del centro de B2, inclinado 90 grados, velocidad 0.008 m/s
+[ 447.5s] gemelo: prisma -> COLOCADO: a (-2.0, +1.1) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+== semilla 14
+[   2.1s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -3 (bandeja A: psi -3); holgura de paso 12.2 cm (0.0 s)
+[   2.3s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi +15 (bandeja B: psi +15); holgura de paso 12.5 cm (0.1 s)
+[   2.3s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -15 (bandeja A: psi -15); holgura de paso 14.2 cm (0.1 s)
+[   2.3s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.2 cm (0.0 s)
+[   2.4s] RONDA 1: cubo -> A, esfera -> B (mano izquierda)
+[   3.3s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -3 (bandeja A: psi -3); holgura de paso 12.2 cm (0.1 s)
+[  13.2s] cubo: corrige el retraso del brazo sobre el objeto (-0.1, -0.8, +0.7 cm) (8.0 s)
+[  35.8s] cubo: AGARRADO: angulos [0, 582, 598, 606, 653, 0] fuerzas [-5, 215, 199, 214, 480, -9] gf -> pulgar si, 3 dedos con algo
+[  83.0s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -6 (bandeja A: psi -6); holgura de paso 12.2 cm (0.1 s)
+[  93.4s] cubo: corrige el retraso del brazo sobre el objeto (-0.1, -0.8, +0.6 cm) (8.0 s)
+[ 120.1s] cubo: AGARRADO: angulos [0, 281, 541, 564, 940, 0] fuerzas [3, 159, 207, 204, 626, 3] gf -> pulgar si, 3 dedos con algo
+[ 144.5s] cubo: corrige el retraso del brazo sobre la bandeja (-0.1, +0.1, +0.9 cm) (8.0 s)
+[ 210.2s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi +15 (bandeja B: psi +15); holgura de paso 12.4 cm (0.1 s)
+[ 219.8s] esfera: corrige el retraso del brazo sobre el objeto (+0.1, -0.7, +0.5 cm) (8.0 s)
+[ 245.6s] esfera: AGARRADO: angulos [0, 532, 590, 599, 639, 0] fuerzas [-5, 229, 259, 243, 456, 7] gf -> pulgar si, 3 dedos con algo
+[ 270.2s] esfera: corrige el retraso del brazo sobre la bandeja (+0.3, +0.2, +1.0 cm) (8.0 s)
+[ 331.9s] RONDA 1 terminada. CAMBIA LAS BANDEJAS: quita la de A y la de B (con sus objetos) y pon la naranja (prisma) en A (cerca) y la azul (cilindro) en B (lejos). Sin tocar los otros objetos.
+[ 331.9s] gemelo: el operador cambio las bandejas; quedaron dentro: {'cubo': {'bandeja': 'A', 'inclinado_deg': 0.0, 'dx': -0.0028, 'dy': -0.0052, 'vel': 0.0, 'dentro_alto': True}, 'esfera': {'bandeja'
+[ 332.0s] RONDA 2
+[ 332.0s] RONDA 2: prisma -> A, cilindro -> B (mano izquierda)
+[ 332.9s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -16 (bandeja A: psi -16); holgura de paso 14.2 cm (0.0 s)
+[ 342.5s] prisma: corrige el retraso del brazo sobre el objeto (-0.0, -0.5, +0.3 cm) (8.0 s)
+[ 365.1s] prisma: AGARRADO: angulos [0, 0, 559, 580, 518, 0] fuerzas [11, 41, 203, 225, 483, -10] gf -> pulgar si, 2 dedos con algo
+[ 389.6s] prisma: corrige el retraso del brazo sobre la bandeja (-0.2, -0.0, +0.9 cm) (8.0 s)
+[ 449.3s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.0 cm (0.0 s)
+[ 458.9s] cilindro: corrige el retraso del brazo sobre el objeto (+0.1, +0.4, +0.6 cm) (8.0 s)
+[ 484.9s] cilindro: NO AGARRADO: angulos [0, 0, 0, 0, 0, 0] fuerzas [7, -1, 6, 0, -2, 0] gf -> pulgar NO, 0 dedos con algo
+[ 519.9s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 8.7 cm (0.0 s)
+[ 529.6s] cilindro: corrige el retraso del brazo sobre el objeto (+0.1, +0.4, +0.5 cm) (8.0 s)
+[ 590.4s] gemelo: cubo -> COLOCADO (ronda 1): en A a (-0.3, -0.5) cm, inclinado 0 grados
+[ 590.4s] gemelo: esfera -> COLOCADO (ronda 1): en B a (-1.1, +1.7) cm, inclinado 42 grados
+[ 590.4s] gemelo: cilindro -> NO colocado: a (-13.2, -10.7) cm del centro de B2, inclinado 90 grados, velocidad 0.000 m/s
+[ 590.4s] gemelo: prisma -> COLOCADO: a (-0.9, +0.8) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+== semilla 15
+[   1.5s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -61 (bandeja A: psi -61); holgura de paso 12.2 cm (0.1 s)
+[   1.6s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi -45 (bandeja B: psi -15); holgura de paso 12.5 cm (0.1 s)
+[   1.6s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -32 (bandeja A: psi -32); holgura de paso 14.1 cm (0.0 s)
+[   1.6s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.1 cm (0.0 s)
+[   1.6s] RONDA 1: cubo -> A, esfera -> B (mano izquierda)
+[   2.3s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -61 (bandeja A: psi -61); holgura de paso 12.2 cm (0.1 s)
+[  12.0s] cubo: corrige el retraso del brazo sobre el objeto (+0.2, +0.8, -0.3 cm) (8.0 s)
+[  32.9s] cubo: AGARRADO: angulos [0, 0, 535, 540, 1000, 0] fuerzas [8, 7, 273, 308, 529, -2] gf -> pulgar si, 2 dedos con algo
+[  57.3s] cubo: corrige el retraso del brazo sobre la bandeja (+0.3, +0.8, +1.2 cm) (8.0 s)
+[ 110.0s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi -45 (bandeja B: psi -15); holgura de paso 12.4 cm (0.1 s)
+[ 119.6s] esfera: corrige el retraso del brazo sobre el objeto (+0.2, -0.4, +0.4 cm) (8.0 s)
+[ 142.4s] esfera: AGARRADO: angulos [0, 0, 565, 579, 705, 0] fuerzas [1, 0, 251, 251, 452, -3] gf -> pulgar si, 2 dedos con algo
+[ 166.9s] esfera: corrige el retraso del brazo sobre la bandeja (+0.3, +0.7, +1.0 cm) (8.0 s)
+[ 217.6s] RONDA 1 terminada. CAMBIA LAS BANDEJAS: quita la de A y la de B (con sus objetos) y pon la naranja (prisma) en A (cerca) y la azul (cilindro) en B (lejos). Sin tocar los otros objetos.
+[ 217.6s] gemelo: el operador cambio las bandejas; quedaron dentro: {'cubo': {'bandeja': 'A', 'inclinado_deg': 90.0, 'dx': 0.0027, 'dy': 0.0054, 'vel': 0.0, 'dentro_alto': True}, 'esfera': {'bandeja':
+[ 217.7s] RONDA 2
+[ 217.7s] RONDA 2: prisma -> A, cilindro -> B (mano izquierda)
+[ 218.3s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -35 (bandeja A: psi -35); holgura de paso 14.1 cm (0.0 s)
+[ 227.9s] prisma: corrige el retraso del brazo sobre el objeto (+0.2, +0.8, +0.1 cm) (8.0 s)
+[ 250.6s] prisma: AGARRADO: angulos [0, 0, 677, 689, 428, 0] fuerzas [1, 6, 380, 306, 442, -6] gf -> pulgar si, 2 dedos con algo
+[ 275.2s] prisma: corrige el retraso del brazo sobre la bandeja (-0.2, -0.1, +1.1 cm) (8.0 s)
+[ 336.0s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.1 cm (0.0 s)
+[ 345.6s] cilindro: corrige el retraso del brazo sobre el objeto (-0.0, -0.8, +0.6 cm) (8.0 s)
+[ 400.7s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.1 cm (0.0 s)
+[ 410.3s] cilindro: corrige el retraso del brazo sobre el objeto (-0.0, -0.8, +0.6 cm) (8.0 s)
+[ 435.3s] cilindro: AGARRADO: angulos [0, 0, 465, 440, 722, 0] fuerzas [3, 1, 335, 335, 504, -4] gf -> pulgar si, 2 dedos con algo
+[ 460.0s] cilindro: corrige el retraso del brazo sobre la bandeja (-0.1, +0.5, +0.9 cm) (8.0 s)
+[ 518.8s] gemelo: cubo -> NO colocado (ronda 1): en A a (+0.3, +0.5) cm, inclinado 90 grados
+[ 518.8s] gemelo: esfera -> COLOCADO (ronda 1): en B a (+0.0, -1.7) cm, inclinado 43 grados
+[ 518.8s] gemelo: cilindro -> COLOCADO: a (-2.4, +1.3) cm del centro de B2, inclinado 0 grados, velocidad 0.000 m/s
+[ 518.8s] gemelo: prisma -> COLOCADO: a (-0.4, -0.2) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+== semilla 16
+[   1.4s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi -15 (bandeja B: psi -15); holgura de paso 12.5 cm (0.0 s)
+[   1.5s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -8 (bandeja A: psi -8); holgura de paso 12.2 cm (0.0 s)
+[   1.5s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -27 (bandeja A: psi -27); holgura de paso 14.2 cm (0.0 s)
+[   1.5s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.2 cm (0.0 s)
+[   1.5s] RONDA 1: cubo -> A, esfera -> B (mano izquierda)
+[   2.3s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.5 cm (0.0 s)
+[  11.9s] esfera: corrige el retraso del brazo sobre el objeto (+0.1, -0.5, +0.4 cm) (8.0 s)
+[  35.2s] esfera: AGARRADO: angulos [0, 0, 558, 571, 716, 0] fuerzas [-4, 5, 249, 244, 491, -4] gf -> pulgar si, 2 dedos con algo
+[  59.8s] esfera: corrige el retraso del brazo sobre la bandeja (+0.2, +0.4, +1.1 cm) (8.0 s)
+[ 111.3s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -7 (bandeja A: psi -7); holgura de paso 12.2 cm (0.0 s)
+[ 120.9s] cubo: corrige el retraso del brazo sobre el objeto (-0.0, -0.5, +0.4 cm) (8.0 s)
+[ 164.0s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -13 (bandeja A: psi -13); holgura de paso 12.2 cm (0.0 s)
+[ 173.6s] cubo: corrige el retraso del brazo sobre el objeto (-0.0, -0.5, +0.3 cm) (8.0 s)
+[ 194.3s] cubo: AGARRADO: angulos [0, 529, 539, 532, 1000, 0] fuerzas [-10, 228, 204, 258, 677, -2] gf -> pulgar si, 3 dedos con algo
+[ 218.9s] cubo: corrige el retraso del brazo sobre la bandeja (-0.2, +0.0, +0.9 cm) (8.0 s)
+[ 267.2s] RONDA 1 terminada. CAMBIA LAS BANDEJAS: quita la de A y la de B (con sus objetos) y pon la naranja (prisma) en A (cerca) y la azul (cilindro) en B (lejos). Sin tocar los otros objetos.
+[ 267.3s] gemelo: el operador cambio las bandejas; quedaron dentro: {'cubo': {'bandeja': 'A', 'inclinado_deg': 0.0, 'dx': -0.0104, 'dy': 0.0044, 'vel': 0.0, 'dentro_alto': True}, 'esfera': {'bandeja':
+[ 267.3s] RONDA 2
+[ 267.3s] RONDA 2: prisma -> A, cilindro -> B (mano izquierda)
+[ 268.0s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -27 (bandeja A: psi -27); holgura de paso 14.1 cm (0.0 s)
+[ 277.6s] prisma: corrige el retraso del brazo sobre el objeto (+0.1, -0.5, +0.6 cm) (8.0 s)
+[ 300.3s] prisma: AGARRADO: angulos [0, 0, 584, 535, 557, 0] fuerzas [8, 276, 235, 361, 441, -4] gf -> pulgar si, 3 dedos con algo
+[ 324.8s] prisma: corrige el retraso del brazo sobre la bandeja (-0.2, -0.1, +1.0 cm) (8.0 s)
+[ 383.3s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.1 cm (0.0 s)
+[ 392.9s] cilindro: corrige el retraso del brazo sobre el objeto (+0.0, -0.3, +0.6 cm) (8.0 s)
+[ 416.1s] cilindro: AGARRADO: angulos [0, 0, 579, 624, 490, 0] fuerzas [-4, 116, 336, 312, 455, 0] gf -> pulgar si, 2 dedos con algo
+[ 461.1s] gemelo: cubo -> COLOCADO (ronda 1): en A a (-1.0, +0.4) cm, inclinado 0 grados
+[ 461.1s] gemelo: esfera -> COLOCADO (ronda 1): en B a (-1.7, +1.7) cm, inclinado 61 grados
+[ 461.1s] gemelo: cilindro -> NO colocado: a (-21.8, -44.1) cm del centro de B2, inclinado 90 grados, velocidad 0.000 m/s
+[ 461.1s] gemelo: prisma -> NO colocado: a (+2.3, +0.2) cm del centro de A2, inclinado 80 grados, velocidad 0.000 m/s
+== semilla 17
+[   1.4s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -2 (bandeja A: psi -2); holgura de paso 12.2 cm (0.0 s)
+[   1.4s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi -15 (bandeja B: psi -15); holgura de paso 12.4 cm (0.0 s)
+[   1.4s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -40 (bandeja A: psi -40); holgura de paso 14.2 cm (0.0 s)
+[   1.4s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.1 cm (0.0 s)
+[   1.5s] RONDA 1: cubo -> A, esfera -> B (mano izquierda)
+[   2.3s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -2 (bandeja A: psi -2); holgura de paso 12.2 cm (0.0 s)
+[  11.8s] cubo: corrige el retraso del brazo sobre el objeto (+0.3, +0.7, +0.2 cm) (8.0 s)
+[  34.5s] cubo: AGARRADO: angulos [0, 0, 732, 759, 502, 0] fuerzas [-7, 2, 231, 255, 419, -3] gf -> pulgar si, 2 dedos con algo
+[  59.0s] cubo: corrige el retraso del brazo sobre la bandeja (-0.1, +0.1, +0.9 cm) (8.0 s)
+[ 112.9s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi -15 (bandeja B: psi -15); holgura de paso 12.4 cm (0.0 s)
+[ 122.5s] esfera: corrige el retraso del brazo sobre el objeto (-0.0, -0.7, +0.6 cm) (8.0 s)
+[ 145.4s] esfera: AGARRADO: angulos [0, 0, 554, 586, 695, 0] fuerzas [0, -10, 247, 229, 455, 1] gf -> pulgar si, 2 dedos con algo
+[ 169.9s] esfera: corrige el retraso del brazo sobre la bandeja (+0.3, +0.7, +0.9 cm) (8.0 s)
+[ 220.6s] RONDA 1 terminada. CAMBIA LAS BANDEJAS: quita la de A y la de B (con sus objetos) y pon la naranja (prisma) en A (cerca) y la azul (cilindro) en B (lejos). Sin tocar los otros objetos.
+[ 220.6s] gemelo: el operador cambio las bandejas; quedaron dentro: {'cubo': {'bandeja': 'A', 'inclinado_deg': 90.0, 'dx': -0.0213, 'dy': -0.0202, 'vel': 0.0, 'dentro_alto': True}, 'esfera': {'bandeja
+[ 220.7s] RONDA 2
+[ 220.7s] RONDA 2: prisma -> A, cilindro -> B (mano izquierda)
+[ 221.3s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -38 (bandeja A: psi -38); holgura de paso 14.1 cm (0.0 s)
+[ 230.8s] prisma: retraso del brazo sobre el objeto 0.4 cm: no se corrige
+[ 249.5s] prisma: AGARRADO: angulos [0, 0, 967, 958, 418, 0] fuerzas [4, 3, 258, 320, 403, -4] gf -> pulgar si, 2 dedos con algo
+[ 274.0s] prisma: corrige el retraso del brazo sobre la bandeja (-0.1, +0.5, +0.7 cm) (8.0 s)
+[ 315.0s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.1 cm (0.0 s)
+[ 324.5s] cilindro: corrige el retraso del brazo sobre el objeto (+0.0, -0.4, +0.9 cm) (8.0 s)
+[ 372.0s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.1 cm (0.0 s)
+[ 381.5s] cilindro: corrige el retraso del brazo sobre el objeto (+0.0, -0.4, +0.5 cm) (8.0 s)
+[ 404.2s] cilindro: AGARRADO: angulos [0, 0, 510, 479, 616, 0] fuerzas [0, 15, 264, 253, 457, 4] gf -> pulgar si, 2 dedos con algo
+[ 428.7s] cilindro: corrige el retraso del brazo sobre la bandeja (+0.6, +0.4, +1.4 cm) (8.0 s)
+[ 488.1s] gemelo: cubo -> NO colocado (ronda 1): en A a (-2.1, -2.0) cm, inclinado 90 grados
+[ 488.1s] gemelo: esfera -> COLOCADO (ronda 1): en B a (-0.4, -1.7) cm, inclinado 48 grados
+[ 488.1s] gemelo: cilindro -> COLOCADO: a (-0.0, +0.7) cm del centro de B2, inclinado 0 grados, velocidad 0.000 m/s
+[ 488.1s] gemelo: prisma -> NO colocado: a (-2.4, -4.0) cm del centro de A2, inclinado 73 grados, velocidad 0.000 m/s
+== semilla 18
+[   1.5s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi +15 (bandeja B: psi +15); holgura de paso 12.5 cm (0.0 s)
+[   1.5s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -50 (bandeja A: psi -50); holgura de paso 12.2 cm (0.0 s)
+[   1.6s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -51 (bandeja A: psi -51); holgura de paso 14.2 cm (0.0 s)
+[   1.6s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.2 cm (0.0 s)
+[   1.6s] RONDA 1: cubo -> A, esfera -> B (mano izquierda)
+[   2.3s]   plan esfera: mano izquierda, dedos 45 grados abajo, psi +15 (bandeja B: psi +15); holgura de paso 12.6 cm (0.0 s)
+[  12.0s] esfera: corrige el retraso del brazo sobre el objeto (+0.1, -0.5, +0.4 cm) (8.0 s)
+[  40.3s] esfera: AGARRADO: angulos [0, 260, 564, 574, 648, 0] fuerzas [-4, 10, 269, 266, 542, 14] gf -> pulgar si, 3 dedos con algo
+[  65.0s] esfera: corrige el retraso del brazo sobre la bandeja (+0.3, +0.2, +1.0 cm) (8.0 s)
+[ 127.6s]   plan cubo: mano izquierda, dedos 30 grados abajo, psi -50 (bandeja A: psi -50); holgura de paso 12.3 cm (0.0 s)
+[ 137.3s] cubo: corrige el retraso del brazo sobre el objeto (+0.2, +0.6, -0.2 cm) (8.0 s)
+[ 159.8s] cubo: AGARRADO: angulos [0, 0, 792, 808, 467, 0] fuerzas [1, 212, 244, 243, 430, -5] gf -> pulgar si, 3 dedos con algo
+[ 184.3s] cubo: corrige el retraso del brazo sobre la bandeja (-0.7, -0.1, +0.6 cm) (8.0 s)
+[ 233.8s] RONDA 1 terminada. CAMBIA LAS BANDEJAS: quita la de A y la de B (con sus objetos) y pon la naranja (prisma) en A (cerca) y la azul (cilindro) en B (lejos). Sin tocar los otros objetos.
+[ 233.8s] gemelo: el operador cambio las bandejas; quedaron dentro: {'cubo': {'bandeja': 'A', 'inclinado_deg': 47.9, 'dx': -0.0079, 'dy': -0.0074, 'vel': 0.0, 'dentro_alto': True}, 'esfera': {'bandeja
+[ 233.8s] RONDA 2
+[ 233.8s] RONDA 2: prisma -> A, cilindro -> B (mano izquierda)
+[ 234.7s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -48 (bandeja A: psi -48); holgura de paso 14.1 cm (0.0 s)
+[ 244.2s] prisma: corrige el retraso del brazo sobre el objeto (+0.2, -0.3, +0.2 cm) (8.0 s)
+[ 266.8s] prisma: AGARRADO: angulos [0, 0, 567, 565, 559, 0] fuerzas [4, -3, 232, 216, 452, 5] gf -> pulgar si, 2 dedos con algo
+[ 291.4s] prisma: corrige el retraso del brazo sobre la bandeja (-0.5, +0.5, +0.3 cm) (8.0 s)
+[ 357.3s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 12.1 cm (0.0 s)
+[ 366.9s] cilindro: corrige el retraso del brazo sobre el objeto (+0.0, -0.3, +0.7 cm) (8.0 s)
+[ 390.3s] cilindro: AGARRADO: angulos [0, 0, 527, 568, 537, 0] fuerzas [6, -5, 242, 285, 416, -1] gf -> pulgar si, 2 dedos con algo
+[ 425.4s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (bandeja B: psi +0); holgura de paso 9.0 cm (0.0 s)
+[ 434.9s] cilindro: corrige el retraso del brazo sobre el objeto (+0.0, -0.5, +0.2 cm) (8.0 s)
+[ 455.1s] cilindro: NO AGARRADO: angulos [0, 0, 0, 0, 0, 0] fuerzas [-11, 7, 0, 1, 5, 6] gf -> pulgar NO, 0 dedos con algo
+[ 499.1s] gemelo: cubo -> NO colocado (ronda 1): en A a (-0.8, -0.7) cm, inclinado 48 grados
+[ 499.1s] gemelo: esfera -> COLOCADO (ronda 1): en B a (+1.7, -0.0) cm, inclinado 34 grados
+[ 499.1s] gemelo: cilindro -> NO colocado: a (+17.8, -10.1) cm del centro de B2, inclinado 90 grados, velocidad 0.000 m/s
+[ 499.1s] gemelo: prisma -> COLOCADO: a (-0.1, +0.5) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s

@@ -1,0 +1,4 @@
+roz1.0 semilla 6 cubo: COLOCADO (mano derecha; a (-1.4,+0.6) cm, inclinado 0)
+roz1.0 semilla 6 esfera: COLOCADO (mano izquierda; a (+0.8,+1.1) cm, inclinado 86)
+roz1.0 semilla 6 cilindro: COLOCADO (mano derecha; a (-1.0,-0.8) cm, inclinado 0)
+roz1.0 semilla 6 prisma: COLOCADO (mano izquierda; a (+0.6,+0.1) cm, inclinado 11)

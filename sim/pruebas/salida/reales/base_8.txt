@@ -1,0 +1,4 @@
+semilla 8 cubo: COLOCADO (mano izquierda; a (+0.5,-2.7) cm, inclinado 16)
+semilla 8 esfera: COLOCADO (mano derecha; a (-2.4,+1.4) cm, inclinado 54)
+semilla 8 cilindro: NO (mano derecha; a (+34.5,+27.7) cm, inclinado 90)
+semilla 8 prisma: SIN PLAN (alfa 30 psi -66: sin IK en la bajada; alfa 30 psi -56: sin IK en la bajada; alfa)

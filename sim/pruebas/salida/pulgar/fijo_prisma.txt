@@ -1,0 +1,2 @@
+fijo semilla 1 prisma: SIN PLAN (alfa 0 psi 12: sin IK en la bajada; alfa 0 psi 22: sin IK en la bajada; alfa 0 p)
+fijo semilla 2 prisma: SIN PLAN (alfa 0 psi -67: sin IK arriba; alfa 0 psi -57: sin IK arriba; alfa 0 psi -77: si)

@@ -1,0 +1,8 @@
+cil_alto2 | semilla 1 cilindro: NO (mano izquierda; a (-24.2,-51.2) cm, inclinado 90; mano -8.0 cm bajo la base del objeto al cerrar)
+cil_alto2 | semilla 2 cilindro: NO (mano izquierda; a (-18.8,-67.5) cm, inclinado 90; mano -8.1 cm bajo la base del objeto al cerrar)
+cil_alto2 | semilla 3 cilindro: NO (mano izquierda; a (-5.6,-27.1) cm, inclinado 0; mano -2.5 cm bajo la base del objeto al cerrar)
+cil_alto2 | semilla 4 cilindro: NO (mano izquierda; a (-6.9,-29.0) cm, inclinado 0; mano -6.6 cm bajo la base del objeto al cerrar)
+cil_alto3 | semilla 2 cilindro: NO (mano izquierda; a (-25.0,-38.2) cm, inclinado 90; mano -9.1 cm bajo la base del objeto al cerrar)
+cil_alto3 | semilla 1 cilindro: NO (mano izquierda; a (-18.2,-33.2) cm, inclinado 90; mano -7.6 cm bajo la base del objeto al cerrar)
+cil_alto3 | semilla 3 cilindro: NO (mano izquierda; a (-11.5,-40.0) cm, inclinado 90; mano -9.0 cm bajo la base del objeto al cerrar)
+cil_alto3 | semilla 4 cilindro: NO (mano izquierda; a (-11.0,-26.6) cm, inclinado 90; mano -9.0 cm bajo la base del objeto al cerrar)

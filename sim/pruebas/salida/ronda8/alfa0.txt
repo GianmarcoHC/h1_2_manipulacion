@@ -1,0 +1,4 @@
+alfa 0: semilla 1002 prisma: SIN PLAN (alfa 0 psi 61: sin IK arriba; alfa 0 psi 71: sin IK arriba; alfa 0 psi 51: sin I)
+alfa 0: semilla 1003 prisma: SIN PLAN (alfa 0 psi 75: sin IK arriba; alfa 0 psi 85: sin IK arriba; alfa 0 psi 65: sin I)
+alfa 0: semilla 1004 prisma: SIN PLAN (alfa 0 psi 60: sin IK arriba; alfa 0 psi 70: sin IK arriba; alfa 0 psi 50: sin I)
+alfa 0: semilla 1005 prisma: SIN PLAN (alfa 0 psi 72: sin IK arriba; alfa 0 psi 82: sin IK arriba; alfa 0 psi 62: sin I)

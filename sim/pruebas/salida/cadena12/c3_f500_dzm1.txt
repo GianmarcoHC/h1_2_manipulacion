@@ -1,0 +1,16 @@
+f500_dzm1    [arriba] objeto z 0.065 inclinado 19  dedos 
+f500_dzm1 semilla 1 cilindro: COLOCADO (mano derecha; a (-1.8,+2.6) cm, inclinado 0)
+f500_dzm1    [arriba] objeto z -0.033 inclinado 0  dedos 
+f500_dzm1 semilla 2 cilindro: NO (mano derecha; a (+9.1,+16.7) cm, inclinado 0)
+f500_dzm1    [arriba] objeto z -0.044 inclinado 90  dedos 
+f500_dzm1 semilla 3 cilindro: NO (mano derecha; a (+13.3,+38.6) cm, inclinado 90)
+f500_dzm1    [arriba] objeto z -0.042 inclinado 0  dedos 
+f500_dzm1 semilla 4 cilindro: NO (mano derecha; a (+0.7,+28.6) cm, inclinado 0)
+f500_dzm1    [arriba] objeto z -0.036 inclinado 58  dedos 
+f500_dzm1 semilla 5 cilindro: NO (mano derecha; a (+4.4,+36.1) cm, inclinado 90)
+f500_dzm1    [arriba] objeto z -0.034 inclinado 0  dedos 
+f500_dzm1 semilla 6 cilindro: NO (mano derecha; a (+8.6,+17.0) cm, inclinado 0)
+f500_dzm1    [arriba] objeto z -0.039 inclinado 0  dedos 
+f500_dzm1 semilla 7 cilindro: NO (mano derecha; a (+4.0,+16.6) cm, inclinado 0)
+f500_dzm1    [arriba] objeto z -0.029 inclinado 43  dedos 
+f500_dzm1 semilla 8 cilindro: NO (mano derecha; a (+7.6,+31.3) cm, inclinado 43)
