@@ -1,0 +1,87 @@
+\subsection{Brazo, cuerpo y trayectorias (6.3)}
+\label{sec:brazo}
+
+\begin{Pregunta}{6.3.1}
+¿Cuántos pasos y cuánto giro provoca un mismo movimiento del brazo hecho en 5, 10, 20 y 30~s?
+\end{Pregunta}
+\begin{Respuesta}
+Con nuestra arquitectura la curva del enunciado no se aplica: las piernas no las mueve la política de marcha, sino el
+Cuerpo, que las mantiene en una postura fija. En la tirada del informe, con movimientos de 12~s, la junta de la pierna
+que más se movió lo hizo 0.02$^\circ$: ningún paso. La curva con \cod{rt/arm_sdk} y la política no se midió.
+\end{Respuesta}
+El riesgo que mide esa curva (que la política reaccione al brazo dando pasos) desaparece al sostener el cuerpo con
+\cod{rt/lowcmd}. Aun así se respetaron los límites del enunciado: ningún movimiento de menos de 8~s (los del nivel~1
+duraron 12~s) y velocidad articular máxima de 0.5~rad/s. El Cuerpo rechaza o alarga cualquier orden que los incumpla.
+La herramienta para medir la curva existe (\cod{herramientas/curva_pasos.py}), pero no se usó en el robot.
+
+\begin{Pregunta}{6.3.2}
+Con esa curva y cuatro objetos por tirada, ¿cuál es el tiempo mínimo por objeto?
+\end{Pregunta}
+\begin{Respuesta}
+Nivel 1: unos 60~s por diana (ir encima, corregir el retraso, bajar, subir, cada movimiento de 8--12~s); las cuatro, en
+245~s. Nivel 2: unos 100--150~s por objeto en el gemelo (aproximar, corregir el retraso, bajar, cerrar, levantar,
+transportar, bajar a la bandeja, abrir, subir y volver); una tirada de dos rondas con los cuatro objetos duró 7--10
+minutos.
+\end{Respuesta}
+
+\begin{Pregunta}{6.3.3}
+¿Qué hace el brazo que no trabaja?
+\end{Pregunta}
+\begin{Respuesta}
+Se queda quieto en la pose de espera (brazos en L, por encima de la mesa). No hace falta contrapeso: el cuerpo no
+está equilibrado por una política que reaccione al brazo, sino sostenido por el Cuerpo con el par calculado con el
+modelo.
+\end{Respuesta}
+
+\begin{Pregunta}{6.3.4}
+¿Se corrige el error de 5$^\circ$ subiendo kp, con un modelo del error o cerrando el lazo con el marcador visible?
+\end{Pregunta}
+\begin{Respuesta}
+Con las dos primeras. Se subió kp de 80/40 a 120/60 (por debajo del máximo de 150) y se corrige el error \emph{en
+vivo} con las juntas medidas: quieto sobre la diana, se mide consigna menos medida en la yema, se pasa a juntas con la
+jacobiana y se corrige cada punto de la bajada. Tras corregir, la yema quedó a (+0.8, +0.1, +1.3) y (+1.1, +0.5,
++1.8)~cm del objetivo en las dianas 3 y 2.
+\end{Respuesta}
+El brazo real se queda atrás de la consigna 1--4~cm en la yema (0.9--2.9$^\circ$ por junta), sobre todo hacia abajo por
+el peso, y avanzaba a tirones (error de seguimiento de hasta 5$^\circ$). Con kp más alto el seguimiento máximo de la
+tirada del informe fue de 3.7$^\circ$. La corrección se calcula con mínimos cuadrados amortiguados sobre la jacobiana
+numérica, \emph{en cada punto} de la bajada: con un mismo $\Delta q$ para todos, la mano bajaba en diagonal. Se corrige
+dos veces, sobre la diana y a 2~cm de la mesa. En el gemelo, con el brazo que se queda atrás como el real, corregir
+solo arriba dejaba 1.8--2.2~cm de error; corregir arriba y cerca, 0.1--1.7~cm. El nivel~2 usa la misma corrección
+sobre el objeto y sobre la bandeja. Subir kp no afectó al equilibrio, porque los brazos no los ve ninguna política.
+
+\begin{Pregunta}{6.3.5}
+¿Trayectoria en articulares o en cartesianas? ¿Qué altura de seguridad y cómo se garantiza que el antebrazo no golpea
+la mesa?
+\end{Pregunta}
+\begin{Respuesta}
+Las dos: los traslados en articulares, con perfil de mínima sacudida a través de varios puntos de paso, y los
+descensos y subidas finales en recta cartesiana por IK (12 tramos en el nivel~1). La aproximación termina 6~cm sobre la
+diana, y cada punto de paso se comprueba con el modelo de colisiones contra la mesa, su labio y las asas.
+\end{Respuesta}
+El modelo de colisiones (\cod{reto/choques.py}) pone el robot en la postura de cada punto de paso con los dedos en su
+apertura de ese momento y mide la holgura con la mesa medida por la cámara. Un plan se rechaza si algún punto de paso
+que no sea el descenso final queda por debajo de la altura de seguridad (6~cm en el nivel~1, con holgura de 2~cm para
+el resto de la mano), si el brazo choca consigo mismo o si una junta sale de sus límites del URDF menos 0.05~rad.
+
+\begin{Pregunta}{6.3.6}
+¿Qué consigna recibe la cintura y por qué?
+\end{Pregunta}
+\begin{Respuesta}
+Cero, fija, con kp 300: la cintura forma parte de la postura de pie que sostiene el Cuerpo. Girarla movería la cámara
+respecto de las piernas y de la mesa.
+\end{Respuesta}
+
+\begin{Pregunta}{6.3.7}
+Al acabar o al abortar, ¿desde qué pose es seguro soltar el brazo y qué hace el supervisor si se aborta con la mano
+sobre la mesa?
+\end{Pregunta}
+\begin{Respuesta}
+El supervisor congela el brazo, lo \emph{sube} 10~cm, abre la mano, lo lleva a la pose de espera y lo devuelve al
+Cuerpo. Soltar del todo, con los motores sin par, solo se hace desde la pose de soltar (brazos abajo, codos a
+60$^\circ$), con el robot colgado y la mesa retirada.
+\end{Respuesta}
+El orden \emph{subir y luego abrir} se cambió a propósito respecto del enunciado (abrir y luego subir). Con la yema a
+1~cm de la mesa, al abrir la mano los dedos barrían hacia abajo y golpeaban el tablero: en el gemelo, 653 y 1152~gf y
+tres contactos no previstos; con el orden nuevo, 39~gf y ninguno. Si el brazo no se puede subir porque el cuerpo está
+congelado, una mano a menos de 5~cm de la mesa no se abre, y se anota en el registro.

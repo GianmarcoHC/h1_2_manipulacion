@@ -1,0 +1,29 @@
+% Informe del reto R40-RT-H1_2-0002 (equipo Pastor-Humpiri): el Unitree H1-2 clasificando objetos con brazos, manos
+% y cámara. Compilar con ./compilar.sh (pdflatex, dos pasadas). Las gráficas de figuras/fig_*.pdf se rehacen con
+% ../pc.sh informe/graficas/generar_graficas.py a partir de los registros de ../datos/informe/.
+\documentclass{informereto}
+\graphicspath{{figuras/}}
+
+\begin{document}
+\makefrontpage
+\maketitle
+\input{secciones/00_resumen}
+\newpage
+\tableofcontents
+\newpage
+\input{secciones/01_objetivos}
+\input{secciones/02_reto}
+\input{secciones/03_equipo}
+\input{secciones/04_arquitectura}
+\input{secciones/05_plan}
+\input{secciones/06_1_espacio}
+\input{secciones/06_2_percepcion}
+\input{secciones/06_3_brazo}
+\input{secciones/06_4_mano}
+\input{secciones/07_resultados}
+\input{secciones/08_metricas}
+\input{secciones/09_seguridad}
+\input{secciones/10_conclusiones}
+\appendix
+\input{secciones/A_reproducir}
+\end{document}

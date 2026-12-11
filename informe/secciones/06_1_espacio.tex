@@ -1,0 +1,114 @@
+\section{Respuestas a las preguntas de la sección 6}
+\label{sec:respuestas}
+
+Cada respuesta da la cifra y cómo se obtuvo. Las que se midieron en el robot lo dicen; las que solo se midieron en el
+gemelo también.
+
+\subsection{Espacio de trabajo y calibración (6.1)}
+\label{sec:espacio}
+
+\begin{Pregunta}{6.1.1}
+Con el URDF y la cinemática inversa, ¿qué parte de un plano a 86~cm alcanza cada mano con la palma hacia abajo y de
+lado? ¿Cómo cambia con la distancia $d$?
+\end{Pregunta}
+\begin{Respuesta}
+Con la palma abajo, la franja útil va de $x \approx 0.40$ a $0.55$~m del torso. La zona útil (zona de recogida que se
+ve en color y alcanza alguna mano) es del 68~\% para $d$ entre 12 y 20~cm y cae a partir de 22~cm (48~\% con 25~cm,
+8~\% con 35~cm). Se eligió $d = 17$~cm.
+\end{Respuesta}
+\cod{herramientas/mapa_alcance.py} recorre una rejilla de 2.5~cm sobre el tablero con el punto de agarre a 5~cm de la
+mesa. En cada punto prueba la cinemática inversa (propia, con Pinocchio, \cod{reto/cinematica.py}) con dos familias de
+orientación: palma abajo (0, 20 y 35$^\circ$ de inclinación, 12 giros) y de lado (dedos 15 o 45$^\circ$ hacia abajo).
+Cada solución se comprueba en MuJoCo contra la mesa, el labio, las asas, las bandejas y el propio robot (holgura de
+1~cm). La muñeca solo cabecea $\pm$27$^\circ$: lo que está más lejos de $x \approx 0.55$ solo se alcanza de lado.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{mapa_alcance_d20.png}
+\caption{Mapa de alcance con $d$ = 20~cm. Verde: se ve y se coge con la palma abajo (oscuro: con las dos manos);
+amarillo: no se ve; marrón: solo de lado. El punto negro es el robot.}
+\label{fig:mapa}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{curva_d.png}
+\caption{Zona útil frente a la distancia $d$.}
+\label{fig:curva_d}
+\end{figure}
+
+La distancia la limita por abajo el \textbf{muslo contra el carrito}: con el robot de pie, el muslo choca con el carrito
+por debajo de $d \approx 17$~cm (el modelo, con un tablero liso, no lo ve). Por eso $d = 17$~cm: el máximo alcance sin
+tocar el muslo. En la línea de las bandejas ($y = \pm 0.30$) la mano de su lado llega hasta $x = 0.55$; la mano
+contraria \textbf{no llega} a las bandejas del otro lado con ninguna $d$, lo que responde la pregunta del enunciado sobre
+el lado contrario.
+
+Para el nivel~2 se rehízo el mapa con el \emph{plan completo} de la mano izquierda: llegar, bajar, coger con el agarre
+de cada objeto y llevarlo a su bandeja (\cod{herramientas/mapa_plan.py}). La mano izquierda tiene plan para los cuatro
+objetos en $x$ = 0.34--0.52~m e $y$ de $-0.12$ a $+0.26$~m, es decir, hasta 12~cm a la derecha de la línea media.
+
+\begin{Pregunta}{6.1.2}
+¿Qué parte de la mesa ve la cámara y a qué distancia está? ¿Es fiable la profundidad de la D435i a esa distancia y cuánto
+error tiene sobre el tablero vacío?
+\end{Pregunta}
+\begin{Respuesta}
+En el robot: la cámara ve el tablero desde $x \approx 0.35$~m del torso, a 0.8--1.0~m de distancia. Profundidad válida
+95--96~\%; ruido del plano 3.1~mm y temporal 2.6~mm a 0.8--1.0~m (3.8~mm a 1.0--1.2~m).
+\end{Respuesta}
+Medido el 8 de diciembre con \cod{herramientas/medir_quieto.py} y el robot quieto (\cod{datos/quieto_20261208_104345}
+y \cod{_112913}). Como el borde cercano de la mesa está en $x = 0.244$, la cámara \textbf{no ve los primeros
+${\sim}11$~cm} del tablero, ni los ArUco de las esquinas cercanas. La profundidad es fiable sobre el tablero, que es
+negro mate, pero no sobre superficies blancas en ángulo: el cubo blanco se ve a veces 2--3~cm más bajo de lo que mide.
+Por eso la percepción usa la altura y el color, y no solo la planta.
+
+\begin{Pregunta}{6.1.3}
+¿Cómo se obtiene la transformación cámara--torso? ¿Cuántas poses hacen falta y qué error residual queda?
+\end{Pregunta}
+\begin{Respuesta}
+En el robot se usó una pose \textbf{provisional} (plano de la mesa + regla) más una \textbf{corrección mano--cámara}
+medida tocando la mesa y con regla: [+1.5, +3.3, +3.9]~cm. Con ella el nivel~1 tocó las cuatro cruces a menos de 1~cm.
+El método con los ArUco del dorso de las manos está programado y validado en el gemelo (30 poses: 1.4~mm y 0.07$^\circ$
+de error frente a la verdad), y queda pendiente en el robot.
+\end{Respuesta}
+\textbf{Pose provisional} (\cod{medir_mesa.py --ajustar-plano --regla}): la mesa debe salir horizontal y a 86~cm, lo
+que fija la inclinación y la altura de la cámara; la distancia $d$, el desplazamiento lateral y el giro medidos con
+regla fijan $x$, $y$ y el giro. Resultado: cámara en (0.108, 0.044, 0.696)~m del torso con 51.3$^\circ$ de
+inclinación, y residuo de los ArUco de la mesa de 5.7~mm (\cod{datos/camara_provisional.json}).
+
+\textbf{Corrección mano--cámara}: en la primera tirada del nivel~1 el robot tocaba la mesa antes de empezar a bajar.
+Al tocar, la yema \emph{medida} (ángulos medidos y modelo) estaba 3.5--4.3~cm por encima de la mesa que veía la
+cámara (7 contactos, media 3.9~cm). Corregida la altura, los toques caían 1--4~cm hacia el robot y a la derecha, y dos
+iteraciones con regla dieron $x$ +1.5 e $y$ +3.3~cm. La mano derecha tocaba además unos 3~cm a la izquierda de su modelo,
+por lo que lleva su propia corrección de $(-0.6, +2.8, 0)$~cm. Las tres correcciones están en la configuración y
+solo se aplican en el robot.
+
+\textbf{Método con las manos} (\cod{reto/calibracion.py}, \cod{herramientas/calibrar_camara.py}): ArUco de 5~cm en el
+dorso de cada mano; unas 15 poses por mano, generadas en el momento (dorso hacia la cámara, alcanzables y sin choques);
+en cada una se guardan las juntas \emph{medidas} y el centro y la profundidad del marcador. Las incógnitas son la pose
+de la cámara (6) y el centro de cada marcador en su muñeca (3+3), y se resuelven por mínimos cuadrados robustos con el
+residuo de píxel y el de profundidad. En el gemelo, con las imperfecciones del robot: residuo 0.6~mm y error de 0.8~mm
+y 0.06$^\circ$; con esa calibración, el nivel~1 en el gemelo dio 11/11 dianas con error máximo de 1.64~cm.
+
+\begin{Pregunta}{6.1.4}
+El marcador mide dónde está la mano y las juntas dónde cree el modelo que está. Con el brazo 5$^\circ$ corto, ¿qué se
+calibra en realidad si se usan las consignas en lugar de las juntas medidas?
+\end{Pregunta}
+\begin{Respuesta}
+Se calibraría la cámara \emph{más} el error del brazo. En el gemelo con el brazo que se queda atrás como el del robot,
+usar las consignas da 18.8~mm de error en la cámara; usar las juntas medidas, 0.8~mm.
+\end{Respuesta}
+En el robot el brazo se quedó 1--4~cm detrás de la consigna en la yema (0.9--2.9$^\circ$ por junta), sobre todo hacia
+abajo por el peso. Si se calibra con las consignas, ese retraso, que cambia con la postura, se mete en la pose de la
+cámara y deja de ser corregible. Por eso la calibración usa las juntas medidas, y el retraso se corrige aparte, en vivo
+(pregunta~6.3.4).
+
+\begin{Pregunta}{6.1.5}
+¿Cuánto se mueve la cámara con el robot quieto, solo por el equilibrio? Medirlo con un marcador fijo en la mesa.
+\end{Pregunta}
+\begin{Respuesta}
+0.03--0.06~píxeles de vibración en los ArUco de la mesa (0.05--0.09~mm; máximo 0.7~mm) en 60~s con el robot de pie y
+nadie cerca. El giro del cuerpo por la cámara fue de 0.003$^\circ$/min, mientras el yaw de la IMU derivaba
+0.32--0.73$^\circ$/min (y 1.35$^\circ$/min el 11 de diciembre).
+\end{Respuesta}
+La cámara apenas se mueve; la IMU sí deriva, y ese dato decidió cómo vigila el supervisor el giro del cuerpo
+(sección~\ref{sec:supervisor}).

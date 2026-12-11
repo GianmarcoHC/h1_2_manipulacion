@@ -1,0 +1,143 @@
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Nivel 1 en el robot real}
+\label{sec:nivel1}
+
+\textbf{Tirada del informe}: 11 de diciembre de 2026, carpeta \cod{datos/informe/nivel1_final_robot_20261211_035709/}
+(copia intacta del registro, la configuración usada y un \cod{LEEME.md}). Cuatro cruces de cinta al azar en la zona de
+recogida, robot de pie en el arnés con $d$ = 17~cm, cámara con la pose provisional y su corrección mano--cámara.
+
+\begin{table}[H]
+\centering
+\caption{Nivel 1 en el robot: tirada del informe. Error medido con regla por el operador sobre cada cruz.}
+\label{tab:nivel1}
+\renewcommand{\arraystretch}{1.15}
+{\small
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Diana} & \textbf{Posición vista (m)} & \textbf{Mano} & \textbf{Error (regla)} & \textbf{Fuerza máx.} &
+\textbf{Contacto} \\ \hline
+0 & (0.442, +0.125) & izquierda & $<$ 1~cm & 44~gf & por fuerza \\ \hline
+1 & (0.399, +0.006) & izquierda & $<$ 1~cm & 42~gf & por fuerza \\ \hline
+3 & (0.440, $-$0.143) & derecha & $<$ 1~cm & 91~gf & por fuerza \\ \hline
+2 & (0.508, $-$0.010) & derecha & $<$ 1~cm & 54~gf & por fuerza \\ \hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Criterios del nivel 1 (enunciado, sección 4) y resultado.}
+\label{tab:nivel1_criterios}
+\renewcommand{\arraystretch}{1.15}
+{\small
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Criterio} & \textbf{Límite} & \textbf{Resultado} & \\ \hline
+Error de la yema al centro de la diana & $\leq$ 2~cm & $<$ 1~cm en las 4 & cumple \\ \hline
+Fuerza de contacto & $\leq$ 300~gf & 42--91~gf & cumple \\ \hline
+Pasos & 0 & 0 (pierna: 0.02$^\circ$ máx.) & cumple \\ \hline
+Contacto detectado por el robot & sí & por la fuerza del índice, 4/4 & cumple \\ \hline
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_fuerzas.pdf}
+\caption{Fuerza máxima del índice en cada toque frente al límite del enunciado.}
+\label{fig:fuerzas}
+\end{figure}
+
+Las cuatro dianas se tocaron en 245~s. Cada diana: ir por arriba (12~s), colocarse sobre ella (12~s), corregir el
+retraso del brazo (8~s), bajar en recta hasta el contacto (hasta 12~s) y subir (12~s). Las dianas de la izquierda
+($y > 0$) las tocó la mano izquierda y las de la derecha, la derecha. La salida segura del supervisor saltó \emph{al
+terminar}, ya con los brazos volviendo a la pose de espera, por ``giro del cuerpo $-$5.1$^\circ$'': era la deriva del
+yaw de la IMU (figura~\ref{fig:yaw}), no un giro real. Las piernas no se movieron (0.02$^\circ$) y no se perdió
+ninguna diana.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_yaw.pdf}
+\caption{Robot real, tirada del informe: el yaw de la IMU deriva de forma continua (1.35$^\circ$/min) hasta el límite de
+5$^\circ$ mientras ninguna junta de la pierna se mueve. Tras esta tirada, el supervisor mide el giro del cuerpo con las
+juntas de las piernas.}
+\label{fig:yaw}
+\end{figure}
+
+\subsection{Cómo se llegó: del gemelo al robot}
+En el gemelo el nivel~1 daba 4/4 con menos de 1~cm desde el principio (80/80 dianas en 20 escenas, error máximo
+0.89~cm). En el robot, la primera tirada \textbf{tocó la mesa antes de empezar a bajar} y a unos 5~cm de la cruz. La
+tabla recoge cada diferencia encontrada, el dato con que se vio y su arreglo.
+
+\begin{table}[H]
+\centering
+\caption{Diferencias entre el robot y el gemelo en el nivel 1, y sus arreglos (\cod{docs/NIVEL1_REAL_VS_SIM.md}).}
+\label{tab:real_sim}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.7cm}|X|>{\raggedright\arraybackslash}p{4.6cm}|}
+\hline
+\textbf{Diferencia} & \textbf{Cómo se vio} & \textbf{Arreglo} \\ \hline
+Mano--cámara en altura & Al tocar, la yema medida estaba 3.5--4.3~cm sobre la mesa que veía la cámara (7 contactos) &
+Corrección de la cámara $z$ +3.9~cm \\ \hline
+Mano--cámara en planta & Toques 1--4~cm hacia el robot y a la derecha, medidos con regla & $x$ +1.5, $y$ +3.3~cm (dos
+iteraciones) \\ \hline
+Brazo derecho & La izquierda acertaba y la derecha tocaba 2--4~cm a la izquierda & Corrección propia
+$(-0.6, +2.8, 0)$~cm \\ \hline
+El brazo se queda atrás & Consigna menos medida en la yema: 1--4~cm, sobre todo hacia abajo & kp 120/60 y corrección en
+vivo sobre cada diana y a 2~cm de la mesa \\ \hline
+Bajada en diagonal & Con un mismo $\Delta q$ en toda la bajada, la mano no bajaba recta & Jacobiana en cada punto de la
+bajada \\ \hline
+Movimiento a tirones & Visto por el operador; seguimiento de hasta 5$^\circ$ & Más kp; movimientos de 12~s \\ \hline
+Deriva de la IMU & 1.35$^\circ$/min con las piernas quietas & Giro medido con las juntas de las piernas \\ \hline
+Anular derecho & Lee 350~gf en el aire y se paraba al formar ``señalar'' & FORCE\_SET mínimo 650 en ese dedo \\ \hline
+Latido & El Cuerpo recuperaba los brazos mientras el operador escribía la palabra de confirmación & Latido mientras se
+espera la palabra \\ \hline
+\end{tabularx}}
+\end{table}
+
+Con lo medido en el robot se creó un fichero de imperfecciones para el gemelo
+(\cod{robot_real_11dic.yaml}: deriva de la IMU, par de los brazos al 85~\% y fricción de 1~N·m por junta). Con él, el
+gemelo reproduce el comportamiento del robot: corregir solo sobre la diana deja 1.8--2.2~cm de error, y corregir sobre la
+diana y cerca de la mesa, 0.1--1.7~cm.
+
+Después de la tirada del informe se repitió el nivel~1 con las cruces en otras posiciones: las dos primeras quedaron a
+unos 1~cm, y la tirada paró por la deriva de la IMU, antes de que el supervisor pasara a medir el giro con las piernas.
+
+\subsection{Nivel 2 (en curso)}
+\label{sec:nivel2}
+La mano derecha quedó fuera: sin pulgar no sujetó la esfera en el robot (0 de 5) ni el prisma en simulación, y su
+comprobación de agarre daba falsos positivos. Como la izquierda solo llega a las bandejas de su lado (pregunta~6.1.1), el nivel se resuelve en
+\textbf{dos rondas}: el cubo y la esfera a las bandejas A (cerca) y B (fondo); el operador cambia esas dos bandejas por
+las de los otros dos objetos, y el prisma de pie y el cilindro van a A y B. Hay que confirmar con el instructor si esta
+forma de hacerlo es válida, porque el enunciado pide cada objeto ``con la mano de su lado''.
+
+En el robot (11 de diciembre) se probaron los agarres con la mano sola y una primera tirada con la configuración de
+entonces: el cubo se dejó en su bandeja, y la esfera y el cilindro no se cogieron porque la mano llegaba 1.5--2.4~cm
+desviada (el nivel~2 aún no corregía el retraso del brazo). Después se añadió esa corrección y se rehízo la suelta.
+En la última tanda del gemelo (6 tiradas completas de dos rondas, con las imperfecciones del robot) no hubo ningún corte
+de seguridad:
+
+\begin{table}[H]
+\centering
+\caption{Nivel 2 en el gemelo, tanda final (semillas 13--18): objetos colocados.}
+\label{tab:nivel2_gemelo}
+\renewcommand{\arraystretch}{1.15}
+{\small
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Objeto} & \textbf{Quieto y de pie} & \textbf{Dentro de su bandeja} \\ \hline
+Esfera & 6/6 & 6/6 \\ \hline
+Prisma de pie & 4/6 & 6/6 \\ \hline
+Cubo & 2/6 & 6/6 \\ \hline
+Cilindro & 2/6 & 2/6 \\ \hline
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{mapa_plan_izquierda.png}
+\caption{Mapa de plan completo de la mano izquierda (gemelo): verde, plan con los dos giros probados; amarillo, con
+uno; rojo, ninguno. Arriba, lejos del robot; a la izquierda de la imagen, la izquierda del robot.}
+\label{fig:mapa_plan}
+\end{figure}

@@ -1,0 +1,41 @@
+\section{Cómo repetir la tirada del nivel 1}
+\label{sec:reproducir}
+
+Código: repositorio \cod{h1_2_manipulacion} (carpeta \cod{reto_manipulacion} en la laptop). Desde la laptop, con el
+robot en la red \cod{UTEC_H1_2}:
+
+\begin{lstlisting}
+./desplegar.sh                                     # código, configuración y modelo al robot
+./camara.sh usb ; ./camara.sh                      # cámara a 5000 Mbps y su servidor
+./ejecutar.sh herramientas/comprobar.py            # LISTO
+./ejecutar.sh herramientas/arnes.py --robot        # otra terminal: [t], polipasto, [n], [e], [v], [p]
+./ejecutar.sh herramientas/medir_mesa.py --vivo --camara provisional    # colocar la mesa (d = 17 cm)
+./ejecutar.sh herramientas/ver_camara.py --dianas --camara provisional  # las cuatro cruces se ven
+./ejecutar.sh herramientas/nivel1.py --robot --solo-plan                # plan sin mover
+./ejecutar.sh herramientas/nivel1.py --robot                            # la tirada (MOVER)
+./desplegar.sh --traer                             # registros a la laptop
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Ficheros de la tirada del informe (\cod{datos/informe/nivel1_final_robot_20261211_035709/}).}
+\label{tab:ficheros}
+\renewcommand{\arraystretch}{1.12}
+{\small
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Fichero} & \textbf{Contenido} \\ \hline
+\cod{config_reto_usada.yaml} & La configuración exacta de la tirada (correcciones, ganancias, tiempos, umbrales). \\ \hline
+\cod{resumen.json} & Dianas vistas, plan, resultado por diana (contacto, fuerzas, juntas consigna y medidas), máximos del
+supervisor y eventos. \\ \hline
+\cod{supervisor.csv} & 50~Hz: giro, inclinación, piernas, seguimiento, fuerzas, cámara. \\ \hline
+\cod{supervisor_eventos.csv} & Eventos del supervisor. \\ \hline
+\cod{registro.csv} & Bajadas: táctil, fuerza del índice, seguimiento y contacto. \\ \hline
+\cod{dianas.png} & Lo que vio la cámara, con las cruces detectadas. \\ \hline
+\cod{plan.json} & Plan de cada diana en articulares. \\ \hline
+\cod{datos/camara_provisional.json} & Pose de la cámara en el torso (con fecha) que usó la tirada. \\ \hline
+\end{tabularx}}
+\end{table}
+
+Las gráficas del informe se rehacen con \cod{./pc.sh informe/graficas/generar_graficas.py}, y el informe se compila con
+\cod{informe/compilar.sh}.

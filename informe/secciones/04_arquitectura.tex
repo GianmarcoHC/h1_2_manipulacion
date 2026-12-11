@@ -1,0 +1,92 @@
+\section{Arquitectura del sistema}
+\label{sec:arquitectura}
+
+\subsection{Decisión de partida: el cuerpo por \texttt{rt/lowcmd} en el arnés}
+El enunciado pide mantener el robot en FSM~201 con la política de marcha de Unitree y mover los brazos por
+\cod{rt/arm_sdk}. El equipo que trabajó antes con este robot lo intentó once veces y, con la política equilibrando,
+el robot daba pasos o giraba al mover los brazos delante y abajo. Con autorización del instructor, el cuerpo se
+sostiene con un controlador propio que publica \cod{rt/lowcmd} en modo Debug, con el robot colgado de un arnés con
+polipasto y los pies apoyados: las piernas quedan en una postura fija con un par de sostén calculado con el modelo, y
+un estabilizador de tobillos corrige el cabeceo con la IMU. Como las piernas no se mueven, el cuerpo no puede dar
+pasos por sí mismo, y la medida del ``paso'' pasa a ser el desplazamiento de las juntas de las piernas.
+
+Esta decisión añade un bloque que el enunciado no tiene, el \textbf{Cuerpo} (\cod{herramientas/arnes.py} y
+\cod{reto/cuerpo.py}): es el único que publica en \cod{rt/lowcmd} y \textbf{presta} los brazos a los programas del reto
+por un socket UDP local. Si el programa deja de enviar latidos durante 2~s, el Cuerpo detiene los brazos y los
+recupera. Prestar y recuperar los brazos cumple el papel de ``subir y bajar el peso de \cod{arm_sdk}''.
+
+\subsection{Bloques e interfaces}
+Las interfaces se escribieron antes de programar (\cod{docs/INTERFACES.md}) y la configuración está separada del código
+(\cod{config/reto.yaml}): ninguna transformación, ganancia, umbral ni duración está escrita en el código.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.55cm]
+  \node[bloqueC] (cam) {Cámara D435i\\ \scriptsize servidor local};
+  \node[bloqueL, right=of cam] (cal) {Calibración\\ \scriptsize pose cámara--torso};
+  \node[bloqueC, below=of cam] (per) {Percepción\\ \scriptsize dianas / objetos};
+  \node[bloqueC, right=of per] (pla) {Planificación\\ \scriptsize IK, choques};
+  \node[bloqueG, right=of pla] (sup) {Supervisor\\ \scriptsize estados y salida segura};
+  \node[bloqueC, below=of pla] (bra) {Brazo\\ \scriptsize caminos de mínima sacudida};
+  \node[bloqueC, below=of sup] (man) {Mano\\ \scriptsize Modbus TCP};
+  \node[bloqueG, below=of bra] (cue) {Cuerpo (arnés)\\ \scriptsize único en \texttt{rt/lowcmd}};
+  \node[bloqueL, below=of per] (reg) {Registro\\ \scriptsize CSV 50 Hz, imágenes, JSON};
+  \draw[flecha] (cam) -- (per);
+  \draw[flecha] (cal) -- (per);
+  \draw[flecha] (per) -- (pla);
+  \draw[flecha] (pla) -- (sup);
+  \draw[flecha] (sup) -- (bra);
+  \draw[flecha] (sup) -- (man);
+  \draw[flecha] (bra) -- node[rotulo, right]{UDP: prestar, mover, latido} (cue);
+  \draw[flecha, dashed] (sup.north) to[bend right=25] node[rotulo, above]{IMU, juntas, fuerzas} (cal.north east);
+  \draw[flecha, dashed] (per) -- (reg);
+\end{tikzpicture}
+\caption{Bloques del sistema. El Cuerpo sostiene las piernas y presta los brazos; el Supervisor es el único que da
+una diana u objeto por terminado y el único que puede pedir la salida segura.}
+\label{fig:arquitectura}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Bloques, archivos e interfaces.}
+\label{tab:bloques}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}p{4.4cm}|X|}
+\hline
+\textbf{Bloque} & \textbf{Archivos} & \textbf{Entrada $\rightarrow$ salida} \\ \hline
+Calibración & \cod{reto/calibracion.py}, \cod{reto/mesa.py}, \cod{herramientas/medir_mesa.py}, \cod{calibrar_camara.py} &
+Juntas medidas + marcador o regla $\rightarrow$ pose de la cámara en el torso con fecha y residuo
+(\cod{datos/camara_provisional.json}, \cod{datos/calibracion.json}). \\ \hline
+Percepción & \cod{reto/dianas.py}, \cod{reto/objetos.py}, \cod{reto/camara.py} & Color y profundidad $\rightarrow$
+dianas u objetos en el torso, con confianza y marca de tiempo. Recibe fotogramas: funciona igual con la cámara en vivo
+(\cod{FuenteServidor}) que con datos grabados (\cod{FuenteDataset}). \\ \hline
+Planificación & \cod{reto/cinematica.py}, \cod{reto/tocar.py}, \cod{reto/agarre.py}, \cod{reto/choques.py} & Diana u
+objeto + estado de los brazos $\rightarrow$ mano elegida y puntos de paso en articulares, dentro de los límites del URDF y
+sin pasar bajo la altura de seguridad salvo el descenso final. \\ \hline
+Brazo & \cod{reto/brazos.py}, \cod{reto/cuerpo.py} & Puntos de paso $\rightarrow$ camino de mínima sacudida a 500~Hz,
+con duración $\geq$ 8~s y velocidad articular $\leq$ 0.5~rad/s. \\ \hline
+Mano & \cod{reto/mano.py} & Preforma / cerrar / abrir $\rightarrow$ Modbus TCP; FORCE\_SET siempre antes de los ángulos;
+estado (ángulos, fuerzas, errores). \\ \hline
+Supervisor & \cod{reto/supervisor.py} & Todo lo anterior + IMU y juntas $\rightarrow$ siguiente estado o salida segura.
+\\ \hline
+Registro & cada programa en \cod{datos/<programa>_<fecha>/} & \cod{supervisor.csv} a 50~Hz,
+\cod{supervisor_eventos.csv}, \cod{registro.csv}, imágenes y \cod{resumen.json} por tirada. \\ \hline
+Cuerpo & \cod{herramientas/arnes.py}, \cod{reto/cuerpo.py} & Teclado del operador + \cod{rt/lowstate} $\rightarrow$
+\cod{rt/lowcmd}; presta los brazos por UDP. \\ \hline
+\end{tabularx}}
+\end{table}
+
+\subsection{Gemelo digital}
+Para probar sin el robot se construyó un gemelo propio en MuJoCo (\cod{sim/gemelo/}) con el modelo oficial del H1-2
+con manos Inspire. Habla con el sistema por los mismos canales que el robot: \cod{rt/lowstate} y \cod{rt/lowcmd} por DDS,
+un servidor Modbus TCP por mano con los registros de la Inspire, y una cámara virtual que sigue al torso. Incluye el
+arnés con polipasto, la mesa con su labio, asas, bandejas y marcadores, y un fichero de \emph{imperfecciones} medidas en
+el robot (\cod{sim/gemelo/imperfecciones/robot_real_11dic.yaml}): deriva del yaw de la IMU, brazo que se queda atrás y
+fricción en sus juntas, sesgos de los sensores de las manos y del par de las piernas. Un árbitro dentro del gemelo
+mide la verdad (pies, giro, fuerza de cada dedo, contactos no previstos) sin pasar por los sensores.
+
+\subsection{Pruebas automáticas}
+\cod{tests/} contiene 59 pruebas (\cod{./pc.sh -m pytest tests}) que se ejecutan sin robot: cinemática, choques,
+percepción sobre datos grabados, calibración sintética, seguridad del Cuerpo (límites de kp, duraciones, velocidades),
+planificación del nivel~1 y del nivel~2 y el gemelo.

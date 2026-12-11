@@ -1,0 +1,33 @@
+\section{Plan de trabajo e hitos}
+\label{sec:plan}
+
+El trabajo siguió el orden de hitos del enunciado (sección~8): nada se movió en el robot antes de tener su prueba en
+el gemelo, y ningún brazo se movió con la cámara en el lazo antes del simulacro. La tabla resume qué se hizo en el
+gemelo y qué en el robot, con la fecha de cada sesión.
+
+\begin{table}[H]
+\centering
+\caption{Hitos y estado (fechas de Lima, diciembre de 2026).}
+\label{tab:hitos}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|X|X|}
+\hline
+\textbf{Hito} & \textbf{En el gemelo} & \textbf{En el robot} \\ \hline
+Hito 0 (propio): de pie en el arnés & 6 dic: Cuerpo por \cod{rt/lowcmd}, nivelación, estabilizador, salida ordenada &
+8 dic: toma del control y postura de pie colgado; tara corregida. 10--11 dic: de pie, brazos prestados \\ \hline
+Hito 1: alcance, $d$ y mesa fijada & 6--7 dic: mapa de alcance y medida de la mesa con la cámara & 8 dic: mesa medida,
+cámara provisional con plano y regla, $d$ = 17~cm \\ \hline
+Hito 2: calibración, pasos, fuerza & 7 dic: calibración con los ArUco de las manos (1.4~mm, 0.07$^\circ$) & 10--11 dic:
+corrección mano--cámara medida tocando la mesa y con regla (sección~\ref{sec:espacio}); la calibración con las manos,
+la curva de pasos y la báscula quedan pendientes \\ \hline
+Percepción y planificación sin robot & 7 dic: dianas; 8--10 dic: objetos & 8 dic: conjunto de datos con las cruces;
+11--12 dic: 89 fotos de los objetos reales \\ \hline
+Hito 3: simulacro y salida segura & 7--8 dic: supervisor; 7/7 salidas seguras al tapar la cámara y al simular un giro
+& 10--11 dic: supervisor activo en todas las tiradas; una salida segura real al terminar (deriva de la IMU) \\ \hline
+Nivel 1 & 7--8 dic: 80/80 dianas en 20 escenas, error máx. 0.89~cm & \textbf{11 dic: superado} (4/4, $<$ 1~cm,
+42--91~gf, sin pasos) \\ \hline
+Nivel 2 & 8--12 dic: agarres por objeto, dos rondas con la mano izquierda & 11 dic: agarres en la mano y primera tirada
+(en curso) \\ \hline
+\end{tabularx}}
+\end{table}

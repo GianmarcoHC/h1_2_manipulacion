@@ -1,0 +1,118 @@
+\subsection{Mano, contacto y suelta (6.4)}
+\label{sec:mano}
+
+\begin{Pregunta}{6.4.1}
+¿Qué agarre para cada objeto? ¿Cómo se coge una esfera que rueda al primer contacto? ¿Cuánto error de posición tolera
+cada preforma?
+\end{Pregunta}
+\begin{Respuesta}
+Todos con la mano izquierda, desde arriba, con los dedos inclinados hacia abajo y FORCE\_SET por dedo
+(tabla~\ref{tab:agarres}). La esfera se coge con los dedos a medio cerrar \emph{envolviéndola}, cerrando primero el
+meñique y luego toda la mano, con la mano más inclinada (45$^\circ$). En el banco, con 8 posiciones por objeto: esfera
+7/8, prisma de pie 7/8, cubo 6/8 y cilindro 0--1/8 (en curso).
+\end{Respuesta}
+
+\begin{table}[H]
+\centering
+\caption{Agarres de la mano izquierda (\cod{config/reto.yaml}, \cod{nivel2.objetos}). Inclinación: los dedos respecto
+de la horizontal; altura: el punto de agarre respecto de la cara de arriba del objeto.}
+\label{tab:agarres}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize
+\begin{tabularx}{\textwidth}{|l|c|c|c|X|}
+\hline
+\textbf{Objeto} & \textbf{Inclin.} & \textbf{Altura} & \textbf{FORCE\_SET (gf)} & \textbf{Notas} \\ \hline
+Esfera & 45$^\circ$ & $-2$~cm & 200 dedos, 450 pulgar & Preforma a medio cerrar (800); meñique primero; se suelta a
+1.5~cm del fondo \\ \hline
+Cubo & 30$^\circ$ & $-1$~cm & 200, 400 & Sin corrección de puntería al soltar \\ \hline
+Prisma de pie & 30$^\circ$ & $-3$~cm & 200, 400 & Orientación ``de pie'' reconocida por la percepción \\ \hline
+Cilindro & 30$^\circ$ & $-3$~cm & 250, 400 & Se gira o se escapa en la mano en simulación: se ajusta en el robot \\
+\hline
+\end{tabularx}}
+\end{table}
+
+Los agarres se eligieron en un banco de agarre (\cod{sim/banco_agarre.py}, \cod{sim/pruebas/banco_ciclo.py}) que ejecuta
+el ciclo completo (planificar, coger, levantar, transportar, soltar) en 8 posiciones distintas, con un rozamiento de 0.5
+(plástico contra la goma de los dedos). La esfera, con los dedos a 30$^\circ$, se colocaba 2 de cada 4 veces: cuando el
+primer dedo la tocaba, rodaba. Con 45$^\circ$, los dedos la abrazan por el costado (10/12), y el agarre que usan
+otros equipos, envolviéndola y cerrando primero el meñique, llegó a 7/8. Cerrar primero el pulgar la empeoró (0/4). En
+el robot, con la mano sola, la esfera con FORCE\_SET 300 en el pulgar se sujetó 7 de 11 veces: en todos los fallos el
+pulgar no apretaba (110--140~gf); con 450 se sujetó la prueba válida.
+
+\begin{Pregunta}{6.4.2}
+¿Qué FORCE\_SET sujeta cada objeto sin aplastarlo ni dejarlo resbalar, y cuánto se pasa el firmware de ese valor?
+\end{Pregunta}
+\begin{Respuesta}
+Los de la tabla~\ref{tab:agarres} (200--450~gf). En el nivel~1, con FORCE\_SET 300, la fuerza del índice al tocar fue
+de 42--91~gf. La medida con báscula de cuánto se pasa el firmware queda pendiente (\cod{herramientas/fuerza_mano.py}).
+\end{Respuesta}
+Dos hallazgos en el robot condicionan FORCE\_SET:
+\begin{itemize}
+  \item El firmware compara el límite con la fuerza medida en bruto. Un dedo con el sensor desviado se para antes de
+        tocar nada: el anular derecho leía unos 350~gf con el dedo en el aire, y con FORCE\_SET 300 se detenía al 3--5~\%
+        de su recorrido. Ahora ese dedo tiene un mínimo de 650 (\cod{manos_ajuste.derecha.force_set_min}), y al cerrar
+        el programa suma al FORCE\_SET de cada dedo la fuerza que marca con la mano abierta.
+  \item Se cierra despacio (SPEED 150), porque el sobreimpulso de fuerza crece con la velocidad.
+\end{itemize}
+
+\begin{Pregunta}{6.4.3}
+¿Cómo se sabe que el objeto está entre los dedos antes de levantar?
+\end{Pregunta}
+\begin{Respuesta}
+Con dos condiciones. Los dedos se paran \emph{lejos de donde se paran en vacío} (calibración del cierre sin objeto,
+\cod{probar_agarre.py --vacio}, más un margen), y el pulgar \emph{aprieta}: más de 190~gf. Contrastada con las 12
+pruebas de la esfera en la mano del robot que anotó el operador, la regla coincide en todas.
+\end{Respuesta}
+La primera versión pedía al pulgar más de 60~gf y daba ``agarrado'' cuando el pulgar solo rozaba. En el robot, los
+agarres fallidos dejaban el pulgar en 112--137~gf y los buenos, en 269--767~gf: el umbral de 190 los separa. En una
+segunda tanda de 6 pruebas, la regla coincidió con lo que vio el operador en las 6.
+
+\begin{Pregunta}{6.4.4}
+¿Cómo se detecta el contacto con la mesa al bajar, si el codo no sirve? ¿Táctil, fuerza de los dedos o error de
+seguimiento?
+\end{Pregunta}
+\begin{Respuesta}
+Por la \textbf{fuerza del índice}: el contacto se da cuando la fuerza del dedo se aparta de su valor en reposo más de
+10~gf durante 3 lecturas seguidas. Como respaldo, la bajada se corta si la yema \emph{medida} llega a 1~cm bajo la mesa.
+En el robot, los cuatro contactos se detectaron por fuerza, con picos de 42--91~gf.
+\end{Respuesta}
+La figura~\ref{fig:contacto} muestra la fuerza del índice durante la bajada a cada diana: plana hasta el contacto y un
+salto claro, por encima del umbral, en el momento de tocar. El táctil se registró pero no decide: el equipo anterior
+encontró que no responde de forma fiable por Modbus TCP. El error de seguimiento del brazo, que llega a 3--4$^\circ$ en
+movimiento, no sirve para un toque de 50~gf. Al tocar, la yema medida estaba a 3.4 y 3.9~mm de la mesa en las dianas
+3 y 2 (las dos en que se registró).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_contacto.pdf}
+\caption{Robot real, tirada del informe: fuerza del índice (respecto del reposo) durante la bajada a cada diana, y el
+umbral de contacto.}
+\label{fig:contacto}
+\end{figure}
+
+\begin{Pregunta}{6.4.5}
+¿En qué orden se abre la mano y se retira el brazo para que el objeto quede quieto?
+\end{Pregunta}
+\begin{Respuesta}
+Bajar hasta que los dedos noten el apoyo en el fondo de la bandeja (o seguir bajando despacio hasta 3~cm si aún no lo
+notan), subir medio centímetro, abrir solo lo justo (400 cuentas por dedo), retirar el brazo hacia arriba y terminar de
+abrir fuera. La esfera y el cilindro no se apoyan: se sueltan a 1.5~cm del fondo.
+\end{Respuesta}
+Cada paso responde a un fallo visto en simulación:
+\begin{itemize}
+  \item Abrir del todo dentro de la bandeja hacía que los dedos chocaran con sus paredes y tumbaran el objeto.
+  \item Retirarse con un dedo atascado contra la pared enganchaba el objeto (1300~gf y corte). Por eso primero se separa
+        ese dedo de la pared, se sube y se vuelve a abrir.
+  \item Con la esfera y el cilindro, apoyarlos atrapaba los dedos entre el objeto y el fondo.
+\end{itemize}
+Con esta secuencia, el gemelo no tuvo ningún corte de seguridad en la última tanda de 6 tiradas
+(sección~\ref{sec:nivel2}).
+
+\begin{Pregunta}{6.4.6}
+Si el mapa de alcance exige entrega de mano a mano, ¿cómo sabe la mano que recibe que ya sujeta?
+\end{Pregunta}
+\begin{Respuesta}
+No se usa: con la mano derecha fuera, el nivel~2 se resuelve con la izquierda y sus dos bandejas. Para el nivel~3 se
+programó (y se probó solo en el gemelo) un \emph{relevo por la mesa}: una mano deja el objeto en un punto del centro al
+que llegan las dos, y la otra lo coge en la vuelta siguiente, después de volver a mirar.
+\end{Respuesta}

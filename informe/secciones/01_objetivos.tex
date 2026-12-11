@@ -1,0 +1,22 @@
+\section{Objetivos}
+\label{sec:objetivos}
+
+\subsection{Objetivo general}
+Diseñar, implementar y validar un sistema de agarre y colocación guiado por visión para el Unitree H1-2, con
+percepción en la D435i, calibración cámara--brazo propia, control de los brazos, control de las manos con fuerza
+limitada y supervisión de seguridad, que complete los niveles del reto hasta el más alto posible sin que el robot dé
+pasos y deje registro medible de su desempeño.
+
+\subsection{Objetivos específicos}
+\begin{itemize}
+  \item Calcular el espacio de trabajo útil (la parte de la mesa que la cámara ve y que cada mano alcanza con una
+        orientación válida) y colocar la mesa en consecuencia.
+  \item Obtener la transformación entre la cámara y el marco del torso con el propio robot y declarar su error.
+  \item Implementar una percepción que entregue en el marco del torso la posición, la orientación en planta, la
+        identidad y la confianza de cada diana u objeto.
+  \item Mover los brazos sin que el cuerpo dé pasos, con duraciones y velocidades dentro de los límites del
+        enunciado.
+  \item Detectar el contacto con los sensores de la mano y no con la posición del brazo.
+  \item Implementar un supervisor con estados explícitos y salida segura, y validar el sistema en el robot real con
+        métricas objetivas.
+\end{itemize}

@@ -1,0 +1,45 @@
+\section{Descripción del reto y de la estación}
+\label{sec:reto}
+
+El H1-2 permanece de pie frente a una mesa de 86~cm. En el tablero hay una zona de recogida de 40$\times$25~cm,
+centrada, y cuatro bandejas de 12$\times$12~cm, dos a cada lado, con el centro a 30~cm de la línea media (A y B a la
+izquierda del robot, C y D a la derecha). Los niveles son acumulativos:
+
+\begin{table}[H]
+\centering
+\caption{Niveles del reto (enunciado, sección 4).}
+\label{tab:niveles}
+{\small
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\hline
+\textbf{Nivel} & \textbf{Tarea} & \textbf{Criterio} \\ \hline
+1 (8 pts) & Tocar el centro de cuatro dianas de 2~cm con la yema del índice, detectar el contacto, retirarse y pasar a la
+siguiente. & Error de la yema $\leq$ 2~cm, fuerza $\leq$ 300~gf, ningún paso. \\ \hline
+2 (10 pts) & Coger los cuatro objetos, uno a uno, y dejar cada uno en su bandeja con la mano de su lado. & El objeto
+queda quieto dentro de su bandeja, sin intervención ni pasos. \\ \hline
+3 (12 pts) & Los cuatro a la vez, al menos dos en el lado contrario; el instructor mueve uno durante la tirada. &
+Percepción repetida antes de cada agarre. \\ \hline
+4 (5, mérito) & Colocar un objeto sobre una cruz girado 90$^\circ$. & Centro $\leq$ 1.5~cm, giro $\leq$ 15$^\circ$.
+\\ \hline
+\end{tabularx}}
+\end{table}
+
+\subsection{La estación montada}
+\begin{itemize}
+  \item \textbf{Mesa}: carrito de 50$\times$80~cm a 86~cm del suelo, tablero negro con seis recuadros moldeados,
+        labio de 2~cm alrededor y asas laterales (a 50~cm del centro, 10~cm de alto). El labio y las asas se modelaron
+        como obstáculos para el antebrazo.
+  \item \textbf{Distancia elegida}: $d = 17$~cm del frente del pecho al borde cercano (sección~\ref{sec:espacio}).
+  \item \textbf{Marcadores}: dos ArUco de 6~cm (diccionario 4$\times$4\_50) en las esquinas del fondo (ID 4 a la
+        izquierda, ID 2 a la derecha). Los de las esquinas cercanas no se colocaron: la cámara no ve esa parte.
+  \item \textbf{Dianas del nivel 1}: cruces de cinta de 2~cm de ancho y brazos de 5~cm.
+  \item \textbf{Robot}: colgado de un arnés con polipasto, pies apoyados con el 40--90~\% del peso. Las IP de las
+        manos: 192.168.124.211 la izquierda y .210 la derecha.
+\end{itemize}
+
+\subsection{Estado de las manos}
+La mano derecha llegó con el \textbf{pulgar averiado}: los técnicos indicaron que se queda atorado. En la prueba del
+11 de diciembre su rotación respondió, pero su flexión no pasaba de unos 400 (de 1000), y el anular derecho tenía el
+sensor de fuerza desviado (unos 350~gf leídos con el dedo en el aire). Por decisión del equipo, al pulgar derecho no se
+le envía ninguna orden (\cod{manos_ajuste.derecha.sin_ordenes: [4, 5]}). En el nivel~1 la mano derecha sirvió para
+tocar con el índice; en el nivel~2 solo se usa la izquierda (sección~\ref{sec:nivel2}).

@@ -1,0 +1,39 @@
+\section{Métricas de desempeño}
+\label{sec:metricas}
+
+Métricas de la sección~9 del enunciado para la tirada del informe del nivel~1. Salen de \cod{resumen.json},
+\cod{supervisor.csv} (50~Hz) y \cod{registro.csv} de la carpeta de la tirada, y de la regla del operador.
+
+\begin{table}[H]
+\centering
+\caption{Métricas de la tirada del informe del nivel 1 (robot real, 11 de diciembre de 2026).}
+\label{tab:metricas}
+\renewcommand{\arraystretch}{1.15}
+{\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{5.6cm}|X|}
+\hline
+\textbf{Métrica} & \textbf{Valor} \\ \hline
+Error de posición (regla), medio y máximo & $<$ 1~cm en las cuatro dianas (la regla no resolvió el
+milímetro) \\ \hline
+Dianas reconocidas / intentadas / tocadas a la primera & 4 / 4 / 4 \\ \hline
+Tiempo por diana & ${\sim}$60~s (245~s las cuatro) \\ \hline
+Pasos (huellas) & 0; desplazamiento máximo de una junta de la pierna: 0.02$^\circ$ \\ \hline
+Giro máximo del yaw de la IMU & 5.1$^\circ$, por deriva (1.35$^\circ$/min con las piernas quietas) \\ \hline
+Roll / pitch máximos & 0.72$^\circ$ / 0.12$^\circ$ \\ \hline
+Error de seguimiento máximo del brazo & 3.7$^\circ$ \\ \hline
+Fuerza máxima de contacto del índice & 42--91~gf \\ \hline
+Fuerza máxima por dedo en toda la tirada & izquierda: 249, 248, 218, 131, 114 y 0~gf; derecha: 243, 523, 239, 404,
+206 y 0~gf (meñique, anular, medio, índice, flexión y rotación del pulgar). Todas por debajo del corte de 1200~gf; los
+523~gf son del anular derecho, con el sensor desviado \\ \hline
+Contactos no previstos con la mesa & 0 \\ \hline
+Intervenciones del instructor o del operador & 0 \\ \hline
+\end{tabularx}}
+\end{table}
+
+\paragraph{Ingeniería del software.} Arquitectura de la sección~5 con un bloque Cuerpo añadido; configuración separada
+en \cod{config/reto.yaml}; 59 pruebas automáticas sin robot; percepción probada sobre datos grabados
+(\cod{FuenteDataset}) con el mismo código que en vivo; herramientas para evaluar la detección sobre fotos etiquetadas
+(\cod{evaluar_deteccion.py}) y para medir el alcance del plan (\cod{mapa_plan.py}).
+
+\paragraph{Reproducibilidad.} El apéndice~\ref{sec:reproducir} da los comandos y los ficheros para repetir la tirada:
+el código, la configuración exacta usada, la pose de la cámara (\cod{datos/camara_provisional.json}) y los registros.

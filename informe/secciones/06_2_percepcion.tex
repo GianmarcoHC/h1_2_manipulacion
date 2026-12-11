@@ -1,0 +1,82 @@
+\subsection{Percepción (6.2)}
+\label{sec:percepcion}
+
+\begin{Pregunta}{6.2.1}
+¿Color, profundidad o las dos?
+\end{Pregunta}
+\begin{Respuesta}
+Las dos, cada una para lo suyo. La profundidad da el plano de la mesa y lo que sobresale de él (los objetos), sin
+depender de la luz; el color identifica cuál es cuál y encuentra las cruces del nivel~1, que son planas (cinta sobre
+el tablero) y no sobresalen.
+\end{Respuesta}
+\textbf{Dianas} (\cod{reto/dianas.py}): plano del tablero por RANSAC sobre la nube de puntos; cinta clara sobre la mesa
+negra en el color; se aceptan las manchas con forma de cruz (llenado y tamaño esperados según la cinta de 2~cm y los
+brazos de 5~cm) dentro de la zona de recogida. El centro es el cruce de las dos tiras, y su posición en el torso es la
+intersección del rayo de ese píxel con el plano de la mesa (no se usa la profundidad de la cinta).
+
+\textbf{Objetos} (\cod{reto/objetos.py}): lo que sobresale del plano entre 1.2 y 20~cm, dentro de la zona de recogida;
+grupos por conexión en la imagen y por color; los trozos de un mismo objeto (la esfera sale partida por sus sombras) se
+unen si juntos no pasan del tamaño de un objeto.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{nivel1_dianas.png}
+\caption{Robot real, tirada del informe del nivel~1: las cuatro cruces detectadas, con su posición en el torso (m).}
+\label{fig:dianas}
+\end{figure}
+
+\begin{Pregunta}{6.2.2}
+¿Con qué se reconoce cada objeto? ¿Qué pasa si dos se parecen?
+\end{Pregunta}
+\begin{Respuesta}
+Por el tono y la saturación del color, la altura sobre la mesa, el ancho y el largo de la cara de arriba y cuánto
+llena esa cara su rectángulo (cuadrada o redonda), con un reparto uno a uno de nombres a observaciones. Sobre 84 fotos
+reales etiquetadas: 76 bien (cilindro 33/33, prisma de pie 35/35, cubo 38/41, esfera 31/34).
+\end{Respuesta}
+Los objetos reales (cubo blanco de 6~cm y 60.5~g, esfera gris azulada de 7~cm y 62.3~g, cilindro azul de 8$\times$5~cm
+y 32.9~g, prisma naranja de 4$\times$4$\times$10~cm y 47.8~g) se fotografiaron 89 veces en el robot con su etiqueta
+(\cod{foto_objetos.py --serie}), y \cod{herramientas/evaluar_deteccion.py} mide el acierto. Dos objetos se parecían: el
+cubo blanco y la esfera, que no es gris sino \emph{gris azulada} (tono 102, saturación 55--80). El color la distingue
+del cubo (saturación $<$ 30) mejor que la forma, porque la profundidad del cubo blanco es irregular. Un objeto sin
+color no puede llevar el nombre de uno de color: su tono no significa nada. El prisma se pone \emph{de pie} y la tabla
+admite esa orientación. Con estos cambios se pasó de 29 de 88 fotos bien a 76 de 84 (las cuatro fotos descartadas tenían
+la mano del operador en la imagen).
+
+\begin{Pregunta}{6.2.3}
+¿Cómo se estiman el centro y la orientación en planta si la cámara solo ve una o dos caras?
+\end{Pregunta}
+\begin{Respuesta}
+Con los puntos de la \emph{cara de arriba} (por encima del 70~\% de la altura del objeto): su rectángulo mínimo da el
+centro, el ancho, el largo y el giro. El centroide de toda la nube se iría hacia la cámara, porque también se ven las
+caras laterales que dan a ella.
+\end{Respuesta}
+En el gemelo, sobre 20 escenas al azar: 80/80 objetos reconocidos, con error de posición de 0.13~cm de media y
+0.43~cm de máximo. En el robot, el error contra la regla se midió para la cadena completa del nivel~1 (percepción,
+calibración y brazo): menos de 1~cm en las cuatro cruces.
+
+\begin{Pregunta}{6.2.4}
+¿Cómo se distingue un objeto del brazo, de la mano o de su sombra?
+\end{Pregunta}
+\begin{Respuesta}
+Con el modelo del robot: se quitan los puntos dentro de esferas de 9~cm sobre la palma y la muñeca de cada mano en la
+pose de espera. La sombra no sobresale del plano, así que la profundidad no la ve. Las bandejas se excluyen por su
+sitio en la mesa medida.
+\end{Respuesta}
+
+\begin{Pregunta}{6.2.5}
+Cuando la mano se acerca, el objeto queda tapado. ¿Se mide antes del descenso o se sigue algo visible?
+\end{Pregunta}
+\begin{Respuesta}
+Se mide antes del descenso, con los brazos en la pose de espera, y se confía en la calibración. El error del brazo se
+corrige en vivo con las juntas medidas, no con la cámara: sobre la diana y otra vez a 2~cm de la mesa.
+\end{Respuesta}
+Con los brazos en la pose de espera, el antebrazo izquierdo tapa a la cámara la esquina cercana izquierda del tablero:
+un objeto puesto ahí no se ve (lo mostró el gemelo, y el procedimiento lo prohíbe).
+
+\begin{Pregunta}{6.2.6}
+¿Cómo se detecta que un objeto se ha movido? ¿Cuánto tarda la percepción por fotograma en el PC2?
+\end{Pregunta}
+\begin{Respuesta}
+Se mira otra vez la mesa antes de cada agarre y el plan se recalcula con lo que se ve. En el robot, una mirada con 3
+fotogramas, la mesa y los objetos tarda unos 0.25~s.
+\end{Respuesta}

@@ -1,0 +1,28 @@
+\section{Conclusiones}
+\label{sec:conclusiones}
+
+\begin{itemize}
+  \item \textbf{El nivel~1 se superó en el robot real}: cuatro dianas tocadas con la yema del índice a menos de 1~cm de
+        su centro, contacto detectado por el propio robot con la fuerza del dedo (42--91~gf, límite 300) y sin pasos.
+  \item \textbf{El gemelo acertaba y el robot no, al principio.} Las diferencias que importaron no estaban en la
+        percepción, sino en la cadena mano--cámara (3.9~cm en altura) y en el brazo, que se queda 1--4~cm detrás de la
+        consigna. Se midieron en el propio robot, tocando la mesa y con regla, y se corrigieron con la configuración y
+        con una corrección en vivo basada en las juntas medidas. Luego se devolvieron al gemelo como imperfecciones, y
+        el gemelo pasó a reproducir el robot.
+  \item \textbf{La IMU no sirve para vigilar el giro en tiradas largas}: derivó 1.35$^\circ$/min con el cuerpo quieto.
+        Medir el giro con las juntas de las piernas no deriva.
+  \item \textbf{Calibrar con las juntas medidas, no con las consignas}: con el brazo que se queda atrás, calibrar con
+        las consignas mete 1.9~cm de error en la cámara (gemelo).
+  \item \textbf{Las manos tienen sus propias imperfecciones}: un sensor de fuerza desviado detiene el dedo antes de
+        tocar nada, y un pulgar sin la fuerza suficiente da falsos ``agarrado''. Las dos se detectaron con pruebas
+        cortas de la mano sola, antes de mover el brazo.
+\end{itemize}
+
+\subsection{Trabajo pendiente}
+\begin{itemize}
+  \item Nivel 2 en el robot con la mano izquierda en dos rondas: pruebas por etapas con cada objeto (esfera, prisma de
+        pie, cubo y cilindro) y la tirada completa; el cilindro es el agarre menos resuelto en simulación.
+  \item Calibración cámara--torso con los ArUco de las manos en el robot, para sustituir la pose provisional y sus
+        correcciones.
+  \item Medidas con la báscula de la fuerza real frente a FORCE\_SET.
+\end{itemize}

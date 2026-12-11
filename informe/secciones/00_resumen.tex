@@ -1,0 +1,26 @@
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+Este informe documenta el reto técnico R40-RT-H1\_2-0002: convertir al humanoide Unitree H1-2 en una estación que,
+de pie frente a una mesa y sin dar un paso, localiza con la cámara D435i de la cabeza lo que hay sobre el tablero y
+actúa sobre ello con los brazos y las manos Inspire RH56DFTP. El equipo escribió la cadena completa que va de un
+píxel a un movimiento de la mano: calibración cámara--torso, percepción en el marco del torso, planificación con
+cinemática inversa propia, control de los brazos, detección de contacto con los sensores de la mano y un supervisor
+con salida segura.
+
+El sistema se construyó en los bloques exigidos por la sección~5 del enunciado, más un bloque \emph{Cuerpo} que sostiene
+al robot en el arnés publicando \cod{rt/lowcmd} (decisión justificada en la sección~\ref{sec:arquitectura}), y se
+desarrolló primero en un gemelo digital propio en MuJoCo que habla con el resto del sistema exactamente como el robot
+(DDS, Modbus TCP de las manos y servidor de cámara).
+
+\textbf{El nivel~1 se superó en el robot real el 11 de diciembre de 2026}: el robot localizó las cuatro dianas de
+2~cm, tocó el centro de cada una con la yema del índice, detectó él mismo el contacto por la fuerza del dedo, se retiró
+y pasó a la siguiente. El error de la yema al centro de cada cruz, medido con regla, fue menor de 1~cm en las cuatro
+(límite: 2~cm); la fuerza máxima de contacto, entre 42 y 91~gf (límite: 300~gf); y el cuerpo no dio ningún paso (la
+junta de la pierna que más se movió lo hizo 0.02$^\circ$). Para llegar ahí hubo que medir y corregir en el propio
+robot la discrepancia mano--cámara (3.9~cm en altura), el retraso del brazo respecto de la consigna (1--4~cm) y un
+sensor de fuerza desviado en la mano derecha.
+
+El nivel~2 está en curso: la mano derecha quedó fuera por la avería del pulgar, y el nivel se resuelve con la mano
+izquierda en dos rondas con las dos bandejas de su lado. La percepción de los objetos se ajustó con 89 fotos reales
+etiquetadas (76 de 84 fotos bien reconocidas, frente a 29 de 88 al empezar).
