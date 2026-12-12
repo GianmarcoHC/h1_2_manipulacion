@@ -725,3 +725,12 @@ Resultado (banco, mano izquierda): los 4 objetos se cogen con inclinación 1–3
   (cae a 10–45 cm) o queda apoyado contra la pared de la bandeja (46–56°). Ninguna variante resuelve el cilindro
   (~15–35 %). Siguiente: ver con BANCO_TRAZA en qué momento se escapa (fuerza del pulgar en el transporte) y probar
   en el robot con la mano sola (`probar_agarre.py --mano izquierda --objeto cilindro`, de pie y echado).
+- Trazas (`BANCO_TRAZA=1`, ahora con dedos, fuerzas y objeto en el marco del TCP; `salida/cilindro_traza/`): el
+  cilindro queda solo bajo índice y medio + pulgar; MEÑIQUE y ANULAR cierran en vacío (ángulo 0). El pulgar no dobla
+  (queda en 1000 apretando estirado). De pie el cilindro pivota en la mano al subir (24→44°) y cae o se tumba al soltar;
+  echado se resbala a media subida cuando el pulgar baja de ~1700 a ~500 gf.
+- Desplazar la mano de lado ±1.5 cm (`dl`, `cilindro_lateral.sh`): de pie 0/8 y 0/8 (los dedos apoyan ENCIMA del
+  cilindro: mano 4.5–6 cm sobre su base); echado 1/8 y 1/8 (3 sin plan). Hipótesis descartada.
+- Conclusión de la noche: en el banco ninguna variante pasa de ~1/3 con el cilindro; la simulación es muy sensible.
+  Antes de seguir ajustando: probar en el robot con la mano sola (de pie y echado). Idea pendiente: que el pulgar
+  doble de verdad (preforma con el pulgar ya algo doblado / rotación distinta).

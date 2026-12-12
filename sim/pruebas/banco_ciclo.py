@@ -165,7 +165,23 @@ def main():
             if os.environ.get("BANCO_TRAZA"):
                 pp, RR = b.objeto(nombre)
                 inc = math.degrees(math.acos(min(1, abs((Rt @ RR)[2, 2]))))
-                print(f"   [{fase}] objeto z {pp[2]:.3f} inclinado {inc:.0f}  dedos {np.round(b.mano_angulos(lado)).astype(int).tolist() if hasattr(b, 'mano_angulos') else ''}", flush=True)
+                ang, fz = b.estado_mano(lado)
+                Tm = cin.fk(lado, b.q_brazo(lado))
+                rel = Tm.rotation.T @ (pp - Tm.translation) * 100      # en el marco del TCP
+                print(f"   [{fase}] t {b.d.time:6.2f} objeto z {pp[2]:+.3f} incl {inc:3.0f} | obj en TCP ({rel[0]:+5.1f},{rel[1]:+5.1f},"
+                      f"{rel[2]:+5.1f}) cm | dedos {np.round(ang).astype(int).tolist()} gf {np.round(fz).astype(int).tolist()}",
+                      flush=True)
+
+        def vigia(fase, cada_s=0.5):
+            """cada(): traza cada `cada_s` s de simulacion (no corta el movimiento)."""
+            ult = [-1e9]
+
+            def f():
+                if b.d.time - ult[0] >= cada_s:
+                    ult[0] = b.d.time
+                    traza(fase)
+                return False
+            return f if os.environ.get("BANCO_TRAZA") else None
         b.mano(lado, ag["preforma"], ag["fuerza_gf"])
         b.esperar(1.0)
         b.mover(lado, plan.q_alto, 8)
@@ -177,9 +193,9 @@ def main():
         b.esperar(2.0)
         traza("cerrado")
         bajo_cm = dedos_bajo_objeto()
-        b.camino(lado, plan.subida, 8)
+        b.camino(lado, plan.subida, 8, cada=vigia("subiendo"))
         traza("arriba")
-        b.mover(lado, plan.q_transporte, 8)
+        b.mover(lado, plan.q_transporte, 8, cada=vigia("transporte", 1.0))
         traza("transporte")
         # Suelta como nivel2.py (12 dic): bajar hasta TOCAR (fuerza de los dedos), si no ha tocado seguir bajando hasta
         # bajar_extra_m; subir subir_antes_de_abrir; abrir SOLO LO JUSTO (abrir_suelta_delta); retirarse; abrir del todo
