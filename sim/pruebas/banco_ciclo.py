@@ -41,9 +41,16 @@ def main():
     ap.add_argument("--bandeja", default="", help="obj=X,... cambia la bandeja (y la mano) de un objeto")
     ap.add_argument("--agarre", default="", help="cambios: obj.k=v,... (mano izquierda); obj.der.k=v (agarre_derecha); "
                     "listas con ':' (p. ej. cubo.fuerza_gf=100:100:100:100:300:300)")
+    ap.add_argument("--echado", action="store_true",
+                    help="el CILINDRO echado (eje horizontal): se percibe como una caja 8 x 5 x 5 (orientacion 1) y se "
+                    "coge con los dedos cruzando el eje; su agarre se cambia con cilindro.pie.k=v")
     ap.add_argument("--nivel2", default="", help="cambios de nivel2 (k=v,...), p. ej. contacto_suelta_gf=120")
     a = ap.parse_args()
     cfg = config.cargar()
+    if a.echado:                     # orientacion 1 del cilindro: echado, visto como una caja alargada de 8 x 5 x 5 cm
+        rc = cfg["nivel2"]["objetos"]["cilindro"]
+        rc["orientaciones"] = [{"alto": 0.05, "ancho": 0.05, "largo": 0.08, "forma": "caja"}]
+        rc["agarre_orientaciones"] = [dict(rc["agarre"], psi_desvios=[10, 20])]
     for kv in filter(None, a.nivel2.split(",")):
         k, v = kv.split("=")
         cfg["nivel2"][k] = float(v)
@@ -84,6 +91,17 @@ def main():
         for g in range(m.ngeom):
             if nb[g].startswith(("obj_", "L_", "R_", "left_wrist_yaw", "right_wrist_yaw")):
                 m.geom_friction[g, 0] = a.friccion
+    if a.echado:                     # tumbar el cilindro donde esta, con su eje en la direccion de su giro en planta
+        bo, qa, da = b.obj["cilindro"]
+        qz = b.d.qpos[qa + 3:qa + 7].copy()
+        qy = np.array([math.cos(math.pi / 4), 0.0, math.sin(math.pi / 4), 0.0])
+        qn = np.zeros(4)
+        mujoco.mju_mulQuat(qn, qz, qy)
+        b.d.qpos[qa + 2] = cfg["escena"]["mesa"]["alto"] + 0.025 + 0.001
+        b.d.qpos[qa + 3:qa + 7] = qn
+        b.d.qvel[da:da + 6] = 0
+        mujoco.mj_forward(b.m, b.d)
+        b.esperar(0.5)
     Rt, pt = b.torso()
     n_mesa = Rt.T @ np.array([0, 0, 1.0])
     p0 = b.a_torso([pt[0], pt[1], cfg["escena"]["mesa"]["alto"]])
@@ -99,8 +117,11 @@ def main():
         if lado not in lados:
             continue
         p, Ro = b.objeto(nombre)
-        de_pie = nombre == "prisma" and cfg["escena"].get("prisma_de_pie") and ref.get("orientaciones")
+        echado = a.echado and nombre == "cilindro"
+        de_pie = (nombre == "prisma" and cfg["escena"].get("prisma_de_pie") and ref.get("orientaciones")) or echado
         giro = math.degrees(math.atan2(Ro[1, 0], Ro[0, 0])) + (90 if nombre == "prisma" and not de_pie else 0)
+        if echado:                   # direccion del eje (lado largo) en planta
+            giro = math.degrees(math.atan2(Ro[1, 2], Ro[0, 2]))
         giro = (giro + 90) % 180 - 90
         dims = dict(ref, **ref["orientaciones"][0]) if de_pie else ref
         o = Objeto(nombre, tuple(p), giro, dims["alto"], dims["ancho"], dims["largo"], 0, 0, 1, 100, (0, 0), {},
@@ -135,7 +156,8 @@ def main():
             gz = m_.body_geomadr[bo]
             tipo = m_.geom_type[gz]
             semi = (m_.geom_size[gz][0] if tipo == mujoco.mjtGeom.mjGEOM_SPHERE else
-                    m_.geom_size[gz][1] if tipo == mujoco.mjtGeom.mjGEOM_CYLINDER else m_.geom_size[gz][2])
+                    m_.geom_size[gz][0] if (tipo == mujoco.mjtGeom.mjGEOM_CYLINDER and echado) else
+                m_.geom_size[gz][1] if tipo == mujoco.mjtGeom.mjGEOM_CYLINDER else m_.geom_size[gz][2])
             base = d_.xpos[bo][2] - semi
             return (base - min(zs)) * 100 if zs else float("nan")
 
@@ -200,7 +222,7 @@ def main():
         bx, by = ban[ref["bandeja"]]
         dx, dy = p1[0] - bx, p1[1] - by
         incl = math.degrees(math.acos(min(1, abs((Rt @ R1)[2, 2]))))
-        ok = max(abs(dx), abs(dy)) < cfg["escena"]["bandeja"]["lado"] / 2 - 0.01 and (incl < 20 or ref["forma"] == "esfera")
+        ok = max(abs(dx), abs(dy)) < cfg["escena"]["bandeja"]["lado"] / 2 - 0.01 and (incl < 20 or ref["forma"] == "esfera" or (echado and incl > 70))
         print(f"semilla {a.semilla} {nombre}: {'COLOCADO' if ok else 'NO'} (mano {lado}; a ({dx * 100:+.1f},{dy * 100:+.1f}) cm,"
               f" inclinado {incl:.0f}; mano {bajo_cm:+.1f} cm bajo la base del objeto al cerrar)", flush=True)
 
