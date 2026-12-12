@@ -719,3 +719,9 @@ Resultado (banco, mano izquierda): los 4 objetos se cogen con inclinación 1–3
 - Lectura: de pie, el cilindro se tumba al soltarlo; echado y con fuerza moderada es el mejor. Ojo: los objetos los
   coloca el instructor; el agarre echado solo sirve si el cilindro está echado (consultar).
 - Segunda tanda `cilindro_echado2.sh` (12 semillas): echado suave y 150/300, con más giros de mano (psi ±10..40).
+- Segunda tanda (12 semillas, psi hasta ±40): echado 200/400 **2/12**, echado 150/300 **2/12**. Las semillas 1 y 6, que
+  en la primera tanda se colocaron con 200/400, ahora fallan: la simulación del cilindro es muy sensible (o no
+  determinista entre corridas) y 8 semillas no bastan para separar variantes. Fallos: se escapa en el transporte
+  (cae a 10–45 cm) o queda apoyado contra la pared de la bandeja (46–56°). Ninguna variante resuelve el cilindro
+  (~15–35 %). Siguiente: ver con BANCO_TRAZA en qué momento se escapa (fuerza del pulgar en el transporte) y probar
+  en el robot con la mano sola (`probar_agarre.py --mano izquierda --objeto cilindro`, de pie y echado).
