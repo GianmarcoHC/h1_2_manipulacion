@@ -702,3 +702,20 @@ Resultado (banco, mano izquierda): los 4 objetos se cogen con inclinación 1–3
   (6/6 dentro), cubo 2/6 de pie (6/6 dentro, a veces volcado), cilindro 2/6. Arreglos del día: suelta por contacto (bajar
   hasta tocar; esfera y cilindro a 1.5 cm), abrir lo justo, aliviar dedos atascados antes de subir, preforma estrecha si
   hay vecinos, cubo sin corr_suelta, cilindro 250/400 gf, esfera alfa 45 + envolver/meñique primero.
+
+## 11 dic (noche, sin robot): cilindro de pie frente a ECHADO (banco, solo cilindro, mano izquierda, rozamiento 0.5)
+- Nueva opción `banco_ciclo.py --echado`: el cilindro tumbado, percibido como caja 8 x 5 x 5 (orientación 1), cogido desde
+  arriba con los dedos cruzando el eje. Tanda `sim/pruebas/cilindro_echado.sh` (8 semillas por variante):
+  | Variante | Colocados | Notas |
+  |---|---|---|
+  | de pie, actual (250/400 gf) | 1/8 | 4 llegan a la bandeja pero TUMBADOS (no cuenta: "sin tumbar") |
+  | de pie, dedos 45° | 1/8 | |
+  | de pie, 2 cm más bajo | 0/8 | |
+  | de pie, fuerte (350/500) | 2/8 | se escapa en el transporte |
+  | echado, 30° (250/400) | 1/8 | 2 sin plan; se escapa en el transporte |
+  | echado, 45° | 1/8 | 4 sin plan |
+  | echado, 1 cm más bajo | 1/8 | 4 sin plan |
+  | **echado, suave (200/400)** | **4/8** (4/6 con plan) | 2 se escapan en el transporte; 2 sin plan (semillas 3 y 8: sin IK con los dedos cruzando el eje) |
+- Lectura: de pie, el cilindro se tumba al soltarlo; echado y con fuerza moderada es el mejor. Ojo: los objetos los
+  coloca el instructor; el agarre echado solo sirve si el cilindro está echado (consultar).
+- Segunda tanda `cilindro_echado2.sh` (12 semillas): echado suave y 150/300, con más giros de mano (psi ±10..40).
