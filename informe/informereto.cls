@@ -34,6 +34,8 @@
 \RequirePackage[section,above]{placeins}
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, fit, calc}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.16}
 \RequirePackage[hidelinks]{hyperref}
 
 % ---------- colores (los del informe del seguidor) ----------
@@ -89,7 +91,14 @@
 \addto\captionsspanish{\renewcommand{\contentsname}{Índice}}
 
 % Código, rutas y nombres con guiones bajos
-\DeclareRobustCommand{\cod}[1]{\texttt{\small\detokenize{#1}}}
+% Código y rutas en monoespaciada; la línea puede cortarse tras '/' y '_' para que las rutas largas no se salgan.
+\ExplSyntaxOn
+\tl_new:N \l__reto_cod_tl
+\DeclareRobustCommand{\cod}[1]{
+  \tl_set:Nx \l__reto_cod_tl { \detokenize{#1} }
+  \regex_replace_all:nnN { ([/\_]) } { \1 \c{allowbreak} } \l__reto_cod_tl
+  \texttt{\small \l__reto_cod_tl}}
+\ExplSyntaxOff
 \newcommand{\si}{\textcolor{bien}{\textbf{Sí}}}
 \newcommand{\no}{\textcolor{mal}{\textbf{No}}}
 \newcommand{\cumple}{\textcolor{bien}{\textbf{cumple}}}
@@ -134,8 +143,8 @@
   \vspace{1.0cm}
   {\sans\normalsize\bfseries\color{gris} ESTUDIANTES\par}
   \vspace{0.15cm}
-  {\large Franco Pastor Alatrista\par}
-  {\large Gianmarco Humpiri\par}
+  {\large Gianmarco Humpiri \,{\normalsize\color{gris}(responsable de desarrollo)}\par}
+  {\large Franco Pastor Alatrista \,{\normalsize\color{gris}(operador de seguridad)}\par}
   \vfill
   {\sans\large Lima, \period\par}
   \end{titlepage}

@@ -16,7 +16,7 @@ y a la izquierda, z arriba; origen en la pelvis, que coincide con `torso_link` c
 | Pose de la cámara | Posición (m) | Inclinación | De dónde sale |
 |---|---|---|---|
 | Nominal (`camara` en `reto.yaml`) | (0.110, 0, 0.680) | 52.3° | Altura e inclinación del reto del seguidor; x de la malla de la cabeza |
-| Referencia (referencia) | (0.101, 0.029, 0.697) | 48.5° | Su calibración con los ArUco de las manos (32 poses, 1.7 mm) |
+| Referencia | (0.101, 0.029, 0.697) | 48.5° | Calibración de referencia con los ArUco de las manos |
 | Provisional (Hito 1) | se mide | se mide | `medir_mesa.py --ajustar-plano --regla` (abajo) |
 
 La x nominal antigua ("la puntera 2 cm detrás de la vertical de la cámara") daba 0.21–0.27 m: por delante del pecho

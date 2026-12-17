@@ -6,7 +6,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 ## 2026-12-06 — Preparación
 
 - **Decisión:** cuerpo entero por `rt/lowcmd` con el robot en el arnés (no `rt/arm_sdk`). Motivo: con
-  `arm_sdk` la marcha de Unitree da pasos al mover los brazos (medido en el robot (referencia): 11 de 11 intentos).
+  `arm_sdk` la marcha de Unitree da pasos al mover los brazos .
   Pendiente: confirmarlo con el instructor.
 - Repositorio creado con la estructura de este README; entorno de la laptop instalado en `.deps/`
   (`herramientas/comprobar_entorno.py`: todo bien).
@@ -932,3 +932,12 @@ transportes. 556 s, sin salida segura, fuerza máx. 805 gf. Guardado en `datos/i
   30 en el nivel 4 (con las caras a +20/−70 solo quedaban 0/+10, sin IK). Modelo: cubo 24/24, prisma 24/24 (4 sitios × 6
   giros).
 - Nivel 4 con reintentos como el nivel 2 (`intentos`): si un agarre falla, vuelve a mirar y lo intenta otra vez.
+
+### 17 dic — Informe y presentación
+- Informe (`informe/`, 34 páginas) actualizado con los niveles 2 y 3 (parcial) del robot y los intentos del nivel 4:
+  tablas por objeto, tiempos por fase, fuerzas de los dedos, cuerpo durante la tirada y mapa de los objetos movidos
+  (pgfplots con los CSV de `informe/graficas/datos_niveles.py`). Respuestas de la sección 6 con lo medido en el robot.
+- Presentación (`presentacion/`, Beamer 16:9, 21 diapositivas) con el mismo estilo que la del seguidor de línea; roles:
+  Gianmarco Humpiri, responsable de desarrollo; Franco Pastor Alatrista, operador de seguridad.
+- Las fechas de las carpetas son del reloj del robot, 13 h por delante de Lima (el nivel 2 fue el 16 a las 20:04 en Lima).
+- Las rutas en `\cod{}` del informe ya pueden cortarse tras `/` y `_`.

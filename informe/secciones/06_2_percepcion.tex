@@ -42,6 +42,16 @@ color no puede llevar el nombre de uno de color: su tono no significa nada. El p
 admite esa orientación. Con estos cambios se pasó de 29 de 88 fotos bien a 76 de 84 (las cuatro fotos descartadas tenían
 la mano del operador en la imagen).
 
+En el robot, el 17 de diciembre, con otra luz, la esfera gris volvió a salir ``cubo'': casi sin saturación, su color no
+la distinguía, y su alto \emph{visto} (6.1~cm) coincidía con el alto real del cubo. La cámara ve el cubo blanco más bajo
+de lo que es (unos 4.2~cm). Se arregló de dos maneras:
+\begin{itemize}
+  \item a la esfera se le pegaron pegatinas rojas (tono 3), que la separan de los demás por el color;
+  \item cada objeto lleva en la tabla el alto que \emph{mide la cámara}, que es el que se compara.
+\end{itemize}
+Con eso, en las tiradas de los niveles~2 y~3 los cuatro objetos se reconocieron en todas las miradas. La esfera tuvo la
+confianza más baja (0.21--0.32), y el cubo, el cilindro y el prisma, 0.5--0.8.
+
 \begin{Pregunta}{6.2.3}
 ¿Cómo se estiman el centro y la orientación en planta si la cámara solo ve una o dos caras?
 \end{Pregunta}
@@ -77,6 +87,11 @@ un objeto puesto ahí no se ve (lo mostró el gemelo, y el procedimiento lo proh
 ¿Cómo se detecta que un objeto se ha movido? ¿Cuánto tarda la percepción por fotograma en el PC2?
 \end{Pregunta}
 \begin{Respuesta}
-Se mira otra vez la mesa antes de cada agarre y el plan se recalcula con lo que se ve. En el robot, una mirada con 3
-fotogramas, la mesa y los objetos tarda unos 0.25~s.
+Se mira otra vez la mesa antes de cada agarre y el plan se recalcula con lo que se ve: el objeto se coge donde está
+\emph{ahora}. En el robot, una mirada con 3 fotogramas, la mesa y los objetos tarda unos 0.25~s.
 \end{Respuesta}
+En el nivel~3 del robot, el operador movió tres objetos 10--15~cm mientras el brazo transportaba otro. La mirada
+siguiente los encontró en su nuevo sitio y los cuatro se cogieron al primer intento (sección~\ref{sec:nivel3}). En el
+nivel~2 se añadió además una \emph{memoria}: dónde se vio cada objeto la última vez. Si una mirada sale mal y el objeto
+no aparece tras dos intentos más, se usa la posición recordada. En una tirada anterior, una mirada mala hizo saltarse la
+esfera.

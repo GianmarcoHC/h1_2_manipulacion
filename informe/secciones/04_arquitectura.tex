@@ -3,8 +3,9 @@
 
 \subsection{Decisión de partida: el cuerpo por \texttt{rt/lowcmd} en el arnés}
 El enunciado pide mantener el robot en FSM~201 con la política de marcha de Unitree y mover los brazos por
-\cod{rt/arm_sdk}. El equipo que trabajó antes con este robot lo intentó once veces y, con la política equilibrando,
-el robot daba pasos o giraba al mover los brazos delante y abajo. Con autorización del instructor, el cuerpo se
+\cod{rt/arm_sdk}. Con la política equilibrando, mover los brazos delante y abajo desplaza el centro de masas y la
+política reacciona dando pasos o girando: es el riesgo que mide la curva de pasos del enunciado. Con autorización del
+instructor, el cuerpo se
 sostiene con un controlador propio que publica \cod{rt/lowcmd} en modo Debug, con el robot colgado de un arnés con
 polipasto y los pies apoyados: las piernas quedan en una postura fija con un par de sostén calculado con el modelo, y
 un estabilizador de tobillos corrige el cabeceo con la IMU. Como las piernas no se mueven, el cuerpo no puede dar

@@ -6,88 +6,141 @@
 cada preforma?
 \end{Pregunta}
 \begin{Respuesta}
-Todos con la mano izquierda, desde arriba, con los dedos inclinados hacia abajo y FORCE\_SET por dedo
-(tabla~\ref{tab:agarres}). La esfera se coge con los dedos a medio cerrar \emph{envolviéndola}, cerrando primero el
-meñique y luego toda la mano, con la mano más inclinada (45$^\circ$). En el banco, con 8 posiciones por objeto: esfera
-7/8, prisma de pie 7/8, cubo 6/8 y cilindro 0--1/8 (en curso).
+Todos con la mano izquierda, desde arriba, con los dedos inclinados hacia abajo y un FORCE\_SET por dedo
+(tabla~\ref{tab:agarres}). La esfera se coge con la mano más inclinada (45$^\circ$) y los dedos a medio cerrar
+\emph{envolviéndola}: primero cierra el meñique, que la retiene, y luego el resto de la mano. En el robot, los cuatro
+objetos se cogieron al primer intento en los niveles~2 y~3 (8 de 8 agarres).
 \end{Respuesta}
 
 \begin{table}[H]
 \centering
-\caption{Agarres de la mano izquierda (\cod{config/reto.yaml}, \cod{nivel2.objetos}). Inclinación: los dedos respecto
-de la horizontal; altura: el punto de agarre respecto de la cara de arriba del objeto.}
+\caption{Agarres de la mano izquierda usados en el robot (\cod{config/reto.yaml}, \cod{nivel2.objetos}). Inclinación:
+los dedos respecto de la horizontal. Altura: dónde cierra la pinza pulgar--dedos. Preforma: apertura de los cuatro
+dedos antes de bajar (1000 = abierta). FORCE\_SET: dedos / pulgar.}
 \label{tab:agarres}
 \renewcommand{\arraystretch}{1.15}
 {\footnotesize
 \rowcolors{2}{fila}{white}
-\begin{tabularx}{\textwidth}{lcccX}
+\begin{tabularx}{\textwidth}{lcccc>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Objeto} & \textbf{Inclin.} & \textbf{Altura} & \textbf{FORCE\_SET (gf)} & \textbf{Notas} \\ \midrule
-Esfera & 45$^\circ$ & $-2$~cm & 200 dedos, 450 pulgar & Preforma a medio cerrar (800); meñique primero; se suelta a
-1.5~cm del fondo \\ 
-Cubo & 30$^\circ$ & $-1$~cm & 200, 400 & Sin corrección de puntería al soltar \\ 
-Prisma de pie & 30$^\circ$ & $-3$~cm & 200, 400 & Orientación ``de pie'' reconocida por la percepción \\ 
-Cilindro & 30$^\circ$ & $-3$~cm & 250, 400 & Se gira o se escapa en la mano en simulación: se ajusta en el robot \\
+\textbf{Objeto} & \textbf{Inclin.} & \textbf{Altura} & \textbf{Preforma} & \textbf{FORCE\_SET (gf)} & \textbf{Suelta} \\
+\midrule
+Esfera & 45$^\circ$ & baja\textsuperscript{*} & 800 & 200 / 450 & Meñique primero. Se suelta 2.5~cm sobre el fondo, sin apoyarla \\
+Cubo & 30$^\circ$ & mitad & 800 & 200 / 400 & Baja vigilando el contacto (140~gf); abre 200 cuentas dentro, sube
+1.5~cm y abre del todo arriba \\
+Prisma de pie & 30$^\circ$ & mitad & 750 & 200 / 400 & Se apoya; sube 0.5~cm antes de abrir \\
+Cilindro & 30$^\circ$ & mitad & 750 & 250 / 400 & Se suelta 1.5~cm sobre el fondo \\
 \bottomrule
-\end{tabularx}}
+\end{tabularx}
+\par\smallskip\raggedright\textsuperscript{*}Los dedos bajan casi hasta la mesa, por debajo del ecuador, para
+envolverla.\par}
 \end{table}
 
-Los agarres se eligieron en un banco de agarre (\cod{sim/banco_agarre.py}, \cod{sim/pruebas/banco_ciclo.py}) que ejecuta
-el ciclo completo (planificar, coger, levantar, transportar, soltar) en 8 posiciones distintas, con un rozamiento de 0.5
-(plástico contra la goma de los dedos). La esfera, con los dedos a 30$^\circ$, se colocaba 2 de cada 4 veces: cuando el
-primer dedo la tocaba, rodaba. Con 45$^\circ$, los dedos la abrazan por el costado (10/12), y el agarre que usan
-otros equipos, envolviéndola y cerrando primero el meñique, llegó a 7/8. Cerrar primero el pulgar la empeoró (0/4). En
-el robot, con la mano sola, la esfera con FORCE\_SET 300 en el pulgar se sujetó 7 de 11 veces: en todos los fallos el
-pulgar no apretaba (110--140~gf); con 450 se sujetó la prueba válida.
+La orientación de la mano en planta (el giro de la muñeca, $\psi$) sale de las caras del objeto que ve la cámara. Si no
+hay plan con ella, se prueban desvíos de 10 y 20$^\circ$. Entre las opciones válidas se elige la que menos gira la
+muñeca. Los agarres se eligieron en un banco de simulación (\cod{sim/banco_agarre.py}), que ejecuta el ciclo completo
+en 8 posiciones con un rozamiento de 0.5, y se confirmaron en el robot con la mano sola
+(\cod{herramientas/probar_agarre.py}). La esfera, con los dedos a 30$^\circ$, rodaba al primer contacto (2/4 en el
+banco). A 45$^\circ$ y envolviéndola llegó a 7/8, y cerrar primero el pulgar la empeoró (0/4). En el robot, con
+FORCE\_SET 300 en el pulgar, la esfera se sujetó 7 de 11 veces; con 450 no volvió a fallar.
+
+\textbf{Tolerancia de cada preforma.} No se midió por separado para cada preforma. Lo que sí se midió es el error
+con que llega la mano. Antes de corregir, el brazo real se queda 2--5~cm atrás de la consigna, más de lo que abarca
+cualquier preforma. Por eso se corrige siempre: primero el retraso sobre el objeto, con las juntas medidas, y después
+encima y junto al objeto (\emph{afinar}), con la cámara, si la mano se aparta más de 0.5~cm de lo planificado. En los
+ocho agarres de los niveles~2 y~3, la mano llegó junto al objeto a menos de 0.5~cm de lo planificado (4 de 8), o se
+afinó ahí 0.6--1.5~cm antes de cerrar (los otros 4).
 
 \begin{Pregunta}{6.4.2}
 ¿Qué FORCE\_SET sujeta cada objeto sin aplastarlo ni dejarlo resbalar, y cuánto se pasa el firmware de ese valor?
 \end{Pregunta}
 \begin{Respuesta}
-Los de la tabla~\ref{tab:agarres} (200--450~gf). En el nivel~1, con FORCE\_SET 300, la fuerza del índice al tocar fue
-de 42--91~gf. La medida con báscula de cuánto se pasa el firmware queda pendiente (\cod{herramientas/fuerza_mano.py}).
+Con 200--250~gf en los dedos y 400--450 en el pulgar se sujetaron los cuatro objetos sin aplastarlos ni dejarlos
+resbalar (tabla~\ref{tab:agarres}). El firmware se pasa \emph{al cerrar}: con FORCE\_SET 200, el sensor del dedo marcó
+picos de 535--764~gf, entre 2.7 y 3.8 veces lo pedido. Luego bajó a 200--400~gf mientras sujetaba
+(figura~\ref{fig:fuerza_agarre}).
 \end{Respuesta}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\textwidth, height=5.4cm, xmin=-1, xmax=62, ymin=-50, ymax=850, xlabel={tiempo desde el cierre
+(s)}, ylabel={fuerza (gf)}, legend style={font=\sans\scriptsize, at={(0.99,0.97)}, anchor=north east, legend columns=3},
+tick label style={font=\sans\scriptsize}, label style={font=\sans\small}, grid=major, grid style={gris!20}]
+\addplot[acento, thick] table[x=t, y=anular, col sep=comma] {figuras/datos/n2_fuerza_cubo.csv};
+\addplot[bien, thick] table[x=t, y=medio, col sep=comma] {figuras/datos/n2_fuerza_cubo.csv};
+\addplot[orange, thick] table[x=t, y=indice, col sep=comma] {figuras/datos/n2_fuerza_cubo.csv};
+\addplot[mal, thick] table[x=t, y=pulgar, col sep=comma] {figuras/datos/n2_fuerza_cubo.csv};
+\addplot[gris, densely dashed] coordinates {(-1,200) (62,200)};
+\addplot[mal, densely dashed] coordinates {(-1,400) (62,400)};
+\legend{anular, medio, índice, pulgar, {FORCE\_SET dedos}, {FORCE\_SET pulgar}}
+\node[font=\sans\scriptsize, anchor=west] at (axis cs:1,800) {cerrar};
+\node[font=\sans\scriptsize, anchor=west] at (axis cs:5,730) {levantar y transportar};
+\node[font=\sans\scriptsize, anchor=west] at (axis cs:30,730) {bajar a la bandeja};
+\end{axis}
+\end{tikzpicture}
+\caption{Robot real, nivel~2, cubo: fuerza de cada dedo de la mano izquierda desde que cierra hasta que abre en la
+bandeja A (\cod{registro.csv}). El pico al cerrar triplica el FORCE\_SET; mientras sujeta, el pulgar se queda sobre los
+190~gf que exige la comprobación del agarre.}
+\label{fig:fuerza_agarre}
+\end{figure}
+
 Dos hallazgos en el robot condicionan FORCE\_SET:
 \begin{itemize}
   \item El firmware compara el límite con la fuerza medida en bruto. Un dedo con el sensor desviado se para antes de
-        tocar nada: el anular derecho leía unos 350~gf con el dedo en el aire, y con FORCE\_SET 300 se detenía al 3--5~\%
-        de su recorrido. Ahora ese dedo tiene un mínimo de 650 (\cod{manos_ajuste.derecha.force_set_min}), y al cerrar
-        el programa suma al FORCE\_SET de cada dedo la fuerza que marca con la mano abierta.
-  \item Se cierra despacio (SPEED 150), porque el sobreimpulso de fuerza crece con la velocidad.
+        tocar nada. El anular derecho leía unos 350~gf con el dedo en el aire, y con FORCE\_SET 300 se detenía al
+        3--5~\% de su recorrido. Ahora ese dedo tiene un mínimo de 650, y al cerrar el programa suma al FORCE\_SET de
+        cada dedo la fuerza que marca con la mano abierta.
+  \item Se cierra despacio (SPEED 150), porque el sobreimpulso de fuerza crece con la velocidad. Aun así, el pico
+        triplica lo pedido. Por eso FORCE\_SET no pasa de 450, y el corte del supervisor (1200~gf en tres lecturas
+        seguidas) nunca saltó: el máximo en todas las tiradas fue de 805~gf.
 \end{itemize}
+Con la báscula no se midió la fuerza: la tabla da lo que leen los sensores de la mano.
 
 \begin{Pregunta}{6.4.3}
 ¿Cómo se sabe que el objeto está entre los dedos antes de levantar?
 \end{Pregunta}
 \begin{Respuesta}
-Con dos condiciones. Los dedos se paran \emph{lejos de donde se paran en vacío} (calibración del cierre sin objeto,
-\cod{probar_agarre.py --vacio}, más un margen), y el pulgar \emph{aprieta}: más de 190~gf. Contrastada con las 12
-pruebas de la esfera en la mano del robot que anotó el operador, la regla coincide en todas.
+Con dos condiciones:
+\begin{itemize}
+  \item los dedos se paran \emph{lejos de donde se paran en vacío} (calibración del cierre sin objeto,
+        \cod{probar_agarre.py --vacio}, más un margen);
+  \item el pulgar \emph{aprieta}: más de 190~gf.
+\end{itemize}
+Se comprueba antes de levantar y otra vez arriba. En el robot:
+\begin{itemize}
+  \item Niveles~2 y~3: dio por buenos los 8 agarres, y lo eran.
+  \item Nivel~4, cubo: dos veces lo dio por no agarrado, y lo era. El pulgar había cerrado en el aire (ángulo 35--37);
+        apretaba más de 190~gf, pero contra los otros dedos.
+  \item Nivel~4, prisma: una vez dio un agarre por bueno con el pulgar en 191~gf, justo en el umbral, y el prisma se
+        soltó al levantarlo. La comprobación de arriba lo detectó (141~gf).
+\end{itemize}
 \end{Respuesta}
 La primera versión pedía al pulgar más de 60~gf y daba ``agarrado'' cuando el pulgar solo rozaba. En el robot, los
-agarres fallidos dejaban el pulgar en 112--137~gf y los buenos, en 269--767~gf: el umbral de 190 los separa. En una
-segunda tanda de 6 pruebas, la regla coincidió con lo que vio el operador en las 6.
+agarres fallidos dejaban el pulgar en 112--141~gf y los buenos en 259--767~gf, y el umbral de 190 los separa. En el
+nivel~2, el pulgar sujetó con 337--395~gf y 2--3 dedos más. Cuando la comprobación falla, el programa no levanta:
+abre, retira el brazo, vuelve a mirar y lo intenta otra vez (\cod{nivel2.intentos}).
 
 \begin{Pregunta}{6.4.4}
 ¿Cómo se detecta el contacto con la mesa al bajar, si el codo no sirve? ¿Táctil, fuerza de los dedos o error de
 seguimiento?
 \end{Pregunta}
 \begin{Respuesta}
-Por la \textbf{fuerza del índice}: el contacto se da cuando la fuerza del dedo se aparta de su valor en reposo más de
-10~gf durante 3 lecturas seguidas. Como respaldo, la bajada se corta si la yema \emph{medida} llega a 1~cm bajo la mesa.
-En el robot, los cuatro contactos se detectaron por fuerza, con picos de 42--91~gf.
+Por la \textbf{fuerza del índice}. Hay contacto cuando la fuerza del dedo se aparta más de 10~gf de su valor en reposo
+durante 3 lecturas seguidas. Como respaldo, la bajada se corta si la yema \emph{medida} llega a 1~cm bajo la mesa. En
+el robot, los cuatro contactos del nivel~1 se detectaron por fuerza, con picos de 42--91~gf. Al soltar el cubo en la
+bandeja se usa la misma idea, con un umbral de 140~gf: con el objeto en la mano, el índice oscila hasta +110.
 \end{Respuesta}
-La figura~\ref{fig:contacto} muestra la fuerza del índice durante la bajada a cada diana: plana hasta el contacto y un
-salto claro, por encima del umbral, en el momento de tocar. El táctil se registró pero no decide: el equipo anterior
-encontró que no responde de forma fiable por Modbus TCP. El error de seguimiento del brazo, que llega a 3--4$^\circ$ en
-movimiento, no sirve para un toque de 50~gf. Al tocar, la yema medida estaba a 3.4 y 3.9~mm de la mesa en las dianas
-3 y 2 (las dos en que se registró).
+La figura~\ref{fig:contacto} muestra la fuerza del índice durante la bajada a cada diana: plana hasta el contacto, y
+al tocar, un salto claro por encima del umbral. El táctil se registró, pero no decide, porque por Modbus TCP no
+respondió de forma fiable. El error de seguimiento del brazo llega a 3--6$^\circ$ en movimiento: no sirve para un toque
+de 50~gf. Al tocar, la yema medida estaba a 3.4 y 3.9~mm de la mesa en las dianas 3 y 2 (las dos en que se registró).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_contacto.pdf}
-\caption{Robot real, tirada del informe: fuerza del índice (respecto del reposo) durante la bajada a cada diana, y el
-umbral de contacto.}
+\caption{Robot real, tirada del informe del nivel~1: fuerza del índice (respecto del reposo) durante la bajada a cada
+diana, y el umbral de contacto.}
 \label{fig:contacto}
 \end{figure}
 
@@ -95,25 +148,27 @@ umbral de contacto.}
 ¿En qué orden se abre la mano y se retira el brazo para que el objeto quede quieto?
 \end{Pregunta}
 \begin{Respuesta}
-Bajar hasta que los dedos noten el apoyo en el fondo de la bandeja (o seguir bajando despacio hasta 3~cm si aún no lo
-notan), subir medio centímetro, abrir solo lo justo (400 cuentas por dedo), retirar el brazo hacia arriba y terminar de
-abrir fuera. La esfera y el cilindro no se apoyan: se sueltan a 1.5~cm del fondo.
+Primero se corrige el retraso del brazo sobre la bandeja y se afina con la cámara. Después se baja hasta la altura de
+suelta de cada objeto (tabla~\ref{tab:agarres}) o hasta notar el apoyo. Ahí se abre solo lo justo (200 cuentas por
+dedo), se retira el brazo hacia arriba y se termina de abrir fuera de la bandeja. La esfera y el cilindro no se apoyan.
 \end{Respuesta}
-Cada paso responde a un fallo visto en simulación:
+Cada paso responde a un fallo visto en simulación o en el robot:
 \begin{itemize}
   \item Abrir del todo dentro de la bandeja hacía que los dedos chocaran con sus paredes y tumbaran el objeto.
   \item Retirarse con un dedo atascado contra la pared enganchaba el objeto (1300~gf y corte). Por eso primero se separa
         ese dedo de la pared, se sube y se vuelve a abrir.
   \item Con la esfera y el cilindro, apoyarlos atrapaba los dedos entre el objeto y el fondo.
+  \item En el robot, el cubo apretaba contra el fondo de la bandeja y quedaba descentrado. Ahora baja vigilando el
+        contacto, sin apretar, y apunta 3~cm más adentro de la bandeja A.
 \end{itemize}
-Con esta secuencia, el gemelo no tuvo ningún corte de seguridad en la última tanda de 6 tiradas
-(sección~\ref{sec:nivel2}).
+Con esta secuencia, los ocho objetos de los niveles~2 y~3 quedaron dentro de su bandeja y ninguno se tumbó.
 
 \begin{Pregunta}{6.4.6}
 Si el mapa de alcance exige entrega de mano a mano, ¿cómo sabe la mano que recibe que ya sujeta?
 \end{Pregunta}
 \begin{Respuesta}
-No se usa: con la mano derecha fuera, el nivel~2 se resuelve con la izquierda y sus dos bandejas. Para el nivel~3 se
-programó (y se probó solo en el gemelo) un \emph{relevo por la mesa}: una mano deja el objeto en un punto del centro al
-que llegan las dos, y la otra lo coge en la vuelta siguiente, después de volver a mirar.
+No se usa: con la mano derecha fuera, los niveles~2 y~3 se resuelven con la izquierda y sus dos bandejas. Para el
+nivel~3 con dos manos se programó un \emph{relevo por la mesa}, probado solo en el gemelo. Una mano deja el objeto en un
+punto del centro al que llegan las dos, y la otra lo coge en la vuelta siguiente, después de volver a mirar. Así la que
+recibe lo comprueba como cualquier agarre (pregunta~6.4.3), sin tener que coordinar dos manos en el aire.
 \end{Respuesta}

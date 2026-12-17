@@ -1,14 +1,25 @@
-# Informe del reto R40-RT-H1_2-0002 (equipo Franco Pastor y Gianmarco Humpiri)
+# Informe del reto R40-RT-H1_2-0002 (Gianmarco Humpiri y Franco Pastor Alatrista)
 
-Informe en LaTeX con el mismo estilo que el del seguidor de línea (`informereto.cls`, github.com/fpastor-collab/h1_2_seguidor_linea): objetivos, reto y estación,
-equipo, arquitectura (con la decisión del cuerpo por `rt/lowcmd` en el arnés), plan por hitos, **respuestas a las
-preguntas 6.1–6.4**, resultados (**nivel 1 superado en el robot el 11 dic 2026**; nivel 2: **avance preliminar, no definitivo**), métricas de la
-sección 9, seguridad (sección 10), conclusiones y cómo repetir la tirada.
+Informe en LaTeX (`informereto.cls`). Contiene:
+- objetivos, reto y estación, equipo;
+- arquitectura, con la decisión del cuerpo por `rt/lowcmd` en el arnés;
+- plan por hitos;
+- **respuestas a las preguntas 6.1–6.4**;
+- resultados en el robot real:
+  - **nivel 1 superado** (11 dic 2026);
+  - **nivel 2 superado** con la mano izquierda en dos rondas (17 dic);
+  - **nivel 3 parcial** (17 dic);
+  - **nivel 4**: intentos sin colocar el objeto;
+- métricas de la sección 9, seguridad (sección 10), conclusiones y cómo repetir las tiradas.
+
+Las fechas de las tiradas son las del reloj del robot, que da nombre a las carpetas de `datos/`. Va unas 13 h por
+delante de la hora de Lima.
 
 ## Compilar
 ```bash
-./pc.sh informe/graficas/generar_graficas.py   # (desde la raíz del repo) gráficas figuras/fig_*.pdf desde los registros
-informe/compilar.sh                            # pdflatex dos pasadas
+./pc.sh informe/graficas/generar_graficas.py   # (desde la raíz) gráficas del nivel 1: figuras/fig_*.pdf
+python3 informe/graficas/datos_niveles.py      # datos (figuras/datos/*.csv) y fotos (figuras/n2_*, n3_*) de los niveles 2-4
+informe/compilar.sh                            # pdflatex; las gráficas de los niveles 2-4 las dibuja pgfplots
 ```
 Sin LaTeX en la laptop: subir la carpeta `informe/` a Overleaf (compilador pdfLaTeX).
 
@@ -17,12 +28,18 @@ Sin LaTeX en la laptop: subir la carpeta `informe/` a Overleaf (compilador pdfLa
 |---|---|
 | `main.tex` | Documento y orden de las secciones |
 | `informereto.cls` | Página, portada, cabecera y pie, recuadros de pregunta y respuesta, estilos |
-| `secciones/` | Una sección por archivo; las respuestas a la sección 6 en `06_1` a `06_4` |
+| `secciones/` | Una sección por archivo. Las respuestas a la sección 6, en `06_1` a `06_4`; los niveles 2–4, en `07_niveles234.tex` |
 | `graficas/generar_graficas.py` | Gráficas de la tirada del nivel 1 (reportlab, PDF vectorial) |
-| `figuras/` | Gráficas, la imagen de las dianas, mapas de alcance |
-| `imagenes/utec_logo.png` | Logo de UTEC |
+| `graficas/datos_niveles.py` | Tablas CSV y fotos recortadas de las tiradas de los niveles 2–4 |
+| `figuras/` | Gráficas, fotos de la cámara, mapas de alcance |
+| `imagenes/` | Logos de UTEC |
 
-Las cifras salen de `../datos/informe/nivel1_final_robot_20261211_035709/` (registros de la tirada), de
-`../docs/BITACORA.md` y de los documentos de `../docs/`.
+Las cifras salen de las tiradas guardadas en `../datos/informe/`:
+- `nivel1_final_robot_20261211_035709`;
+- `nivel2_final_robot_20261217_090432`;
+- `nivel3_parcial_robot_20261217_093536`;
+- `nivel4_intentos_robot_20261217`.
 
-El PDF compilado es `main.pdf`. **Versión definitiva hasta el nivel 1**; la sección del nivel 2 (7.3) es un avance.
+Cada una trae `LEEME.md` y `metricas.json`. El resto sale de `../docs/BITACORA.md`.
+
+El PDF compilado es `main.pdf`. La presentación está en `../presentacion/`.

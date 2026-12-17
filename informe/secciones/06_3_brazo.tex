@@ -5,24 +5,52 @@
 ¿Cuántos pasos y cuánto giro provoca un mismo movimiento del brazo hecho en 5, 10, 20 y 30~s?
 \end{Pregunta}
 \begin{Respuesta}
-Con nuestra arquitectura la curva del enunciado no se aplica: las piernas no las mueve la política de marcha, sino el
-Cuerpo, que las mantiene en una postura fija. En la tirada del informe, con movimientos de 12~s, la junta de la pierna
-que más se movió lo hizo 0.02$^\circ$: ningún paso. La curva con \cod{rt/arm_sdk} y la política no se midió.
+Con nuestra arquitectura la curva del enunciado no se aplica. Las piernas no las mueve la política de marcha: las
+mantiene el Cuerpo en una postura fija. Ninguna tirada dio un paso:
+\begin{itemize}
+  \item Nivel~1, con movimientos de 12~s: la junta de la pierna que más se movió lo hizo 0.02$^\circ$.
+  \item Niveles~2 y~3, con 8~s y 16~s: como mucho 1.6$^\circ$, con un giro de 0.13$^\circ$.
+\end{itemize}
+La curva con \cod{rt/arm_sdk} y la política no se midió.
 \end{Respuesta}
 El riesgo que mide esa curva (que la política reaccione al brazo dando pasos) desaparece al sostener el cuerpo con
 \cod{rt/lowcmd}. Aun así se respetaron los límites del enunciado: ningún movimiento de menos de 8~s (los del nivel~1
-duraron 12~s) y velocidad articular máxima de 0.5~rad/s. El Cuerpo rechaza o alarga cualquier orden que los incumpla.
+duraron 12~s, y los del nivel~2, 8 y 16~s) y velocidad articular máxima de 0.5~rad/s. El Cuerpo rechaza o alarga cualquier orden que los incumpla.
 La herramienta para medir la curva existe (\cod{herramientas/curva_pasos.py}), pero no se usó en el robot.
 
 \begin{Pregunta}{6.3.2}
 Con esa curva y cuatro objetos por tirada, ¿cuál es el tiempo mínimo por objeto?
 \end{Pregunta}
 \begin{Respuesta}
-Nivel 1: unos 60~s por diana (ir encima, corregir el retraso, bajar, subir, cada movimiento de 8--12~s); las cuatro, en
-245~s. Nivel 2: unos 100--150~s por objeto en el gemelo (aproximar, corregir el retraso, bajar, cerrar, levantar,
-transportar, bajar a la bandeja, abrir, subir y volver); una tirada de dos rondas con los cuatro objetos duró 7--10
-minutos.
+En el nivel~1, unos 60~s por diana: ir encima, corregir el retraso, bajar y subir, con movimientos de 8--12~s. Las
+cuatro dianas tardaron 245~s. En el nivel~2 del robot, 125--144~s por objeto, contados del primer movimiento a la vuelta
+a la pose de espera; los cuatro, en 610~s con el cambio de bandejas. Ningún movimiento dura menos de 8~s, y subir con el
+objeto dura 16~s.
 \end{Respuesta}
+La tabla~\ref{tab:fases} reparte ese tiempo entre las fases del ciclo. Más de la mitad se va en bajar y subir, porque
+se baja en dos tramos con una corrección en medio, tanto sobre el objeto como sobre la bandeja. Sin correcciones, el
+ciclo tendría siete movimientos de 8~s, más cerrar y abrir: unos 65~s por objeto, el mínimo con el límite de 8~s del
+enunciado. Las correcciones del retraso del brazo añaden unos 60~s. Compensan, porque cada una evita 2--5~cm de error.
+
+\begin{table}[H]
+\centering
+\caption{Duración de cada fase del ciclo en la tirada del informe del nivel~2 (s; de \cod{resumen.json}, estados).
+\emph{Aproximar}: preforma, ir sobre el objeto y corregir el retraso; \emph{Bajar}: dos tramos y afinar;
+\emph{Levantar}: subir 15~cm y comprobar el agarre arriba.}
+\label{tab:fases}
+\renewcommand{\arraystretch}{1.12}
+{\footnotesize\sans
+\rowcolors{2}{fila}{white}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Objeto} & \textbf{Aprox.} & \textbf{Bajar} & \textbf{Cerrar} & \textbf{Levantar} & \textbf{Transp.} &
+\textbf{Bajar band.} & \textbf{Abrir} & \textbf{Retirar} & \textbf{Volver} \\ \midrule
+Esfera & 17.5 & 24.2 & 3.8 & 16.1 & 16.2 & 24.2 & 9.8 & 16.2 & 8.1 \\
+Cubo & 17.5 & 24.2 & 3.8 & 16.1 & 16.2 & 21.9 & 9.7 & 16.2 & 8.0 \\
+Prisma de pie & 17.5 & 32.2 & 3.8 & 16.1 & 16.1 & 32.3 & 9.7 & 16.2 & 8.0 \\
+Cilindro & 17.5 & 24.2 & 3.4 & 16.1 & 16.2 & 24.2 & 9.7 & 16.2 & 8.0 \\ \bottomrule
+\end{tabular}}
+\end{table}
 
 \begin{Pregunta}{6.3.3}
 ¿Qué hace el brazo que no trabaja?
@@ -48,7 +76,9 @@ tirada del informe fue de 3.7$^\circ$. La corrección se calcula con mínimos cu
 numérica, \emph{en cada punto} de la bajada: con un mismo $\Delta q$ para todos, la mano bajaba en diagonal. Se corrige
 dos veces, sobre la diana y a 2~cm de la mesa. En el gemelo, con el brazo que se queda atrás como el real, corregir
 solo arriba dejaba 1.8--2.2~cm de error; corregir arriba y cerca, 0.1--1.7~cm. El nivel~2 usa la misma corrección
-sobre el objeto y sobre la bandeja. Subir kp no afectó al equilibrio, porque los brazos no los ve ninguna política.
+sobre el objeto y sobre la bandeja. En la tirada del informe, las correcciones sobre el objeto fueron de 2.6--4.3~cm,
+casi todo en altura (2.2--3.5~cm), y sobre la bandeja de 1.6--5.7~cm. Sin ellas, la mano habría cerrado esos
+centímetros por encima del objeto y por detrás de él. Subir kp no afectó al equilibrio, porque los brazos no los ve ninguna política.
 
 \begin{Pregunta}{6.3.5}
 ¿Trayectoria en articulares o en cartesianas? ¿Qué altura de seguridad y cómo se garantiza que el antebrazo no golpea

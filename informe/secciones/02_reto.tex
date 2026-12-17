@@ -33,7 +33,10 @@ Percepción repetida antes de cada agarre. \\
   \item \textbf{Distancia elegida}: $d = 17$~cm del frente del pecho al borde cercano (sección~\ref{sec:espacio}).
   \item \textbf{Marcadores}: dos ArUco de 6~cm (diccionario 4$\times$4\_50) en las esquinas del fondo (ID 4 a la
         izquierda, ID 2 a la derecha). Los de las esquinas cercanas no se colocaron: la cámara no ve esa parte.
-  \item \textbf{Dianas del nivel 1}: cruces de cinta de 2~cm de ancho y brazos de 5~cm.
+  \item \textbf{Dianas del nivel 1 y cruz del nivel 4}: cruces de cinta de 2~cm de ancho y brazos de 5~cm; la del
+        nivel~4, en el centro del tablero.
+  \item \textbf{Bandejas}: cuatro, de colores (blanca, roja, azul y naranja). Con solo la mano izquierda se usan las
+        dos posiciones de su lado: A (cerca, $x \approx 0.37$~m) y B (fondo, $x \approx 0.53$~m).
   \item \textbf{Robot}: colgado de un arnés con polipasto, pies apoyados con el 40--90~\% del peso. Las IP de las
         manos: 192.168.124.211 la izquierda y .210 la derecha.
 \end{itemize}
@@ -92,8 +95,9 @@ nivel~1, en el sitio en que las vio la cámara.}
 
 \begin{table}[H]
 \centering
-\caption{Objetos del reto, medidos con regla y pesados con báscula (\cod{config/reto.yaml}, \cod{percepcion.objetos}).
-La bandeja de cada objeto es la de su color.}
+\caption{Objetos del reto (\cod{config/reto.yaml}, \cod{nivel2.objetos}). La bandeja de cada objeto es la de su
+color. La esfera es gris; el 17 de diciembre se le pegaron pegatinas rojas para que la cámara no la confundiera con el
+cubo blanco.}
 \label{tab:objetos}
 {\small
 \rowcolors{2}{fila}{white}
@@ -101,7 +105,7 @@ La bandeja de cada objeto es la de su color.}
 \toprule
 \textbf{Objeto} & \textbf{Color y medidas} & \textbf{Masa} & \textbf{Bandeja} \\ \midrule
 Cubo & Blanco, 6~cm de lado & 60.5~g & blanca \\
-Esfera & Gris azulado, $\varnothing$7~cm & 62.3~g & roja \\
+Esfera & Gris con pegatinas rojas, $\varnothing$7~cm & 62.3~g & roja \\
 Cilindro & Azul, $\varnothing$5$\times$8~cm & 32.9~g & azul \\
 Prisma & Naranja, 10$\times$4$\times$4~cm (tumbado o de pie) & 47.8~g & naranja \\ \bottomrule
 \end{tabular}}
@@ -112,4 +116,4 @@ La mano derecha llegó con el \textbf{pulgar averiado}: los técnicos indicaron 
 11 de diciembre su rotación respondió, pero su flexión no pasaba de unos 400 (de 1000), y el anular derecho tenía el
 sensor de fuerza desviado (unos 350~gf leídos con el dedo en el aire). Por decisión del equipo, al pulgar derecho no se
 le envía ninguna orden (\cod{manos_ajuste.derecha.sin_ordenes: [4, 5]}). En el nivel~1 la mano derecha sirvió para
-tocar con el índice; en el nivel~2 solo se usa la izquierda (sección~\ref{sec:nivel2}).
+tocar con el índice; en los niveles~2, 3 y~4 solo se usa la izquierda (sección~\ref{sec:nivel2}).

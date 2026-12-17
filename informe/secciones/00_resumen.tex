@@ -1,46 +1,67 @@
 \section*{Resumen}
 \addcontentsline{toc}{section}{Resumen}
 
-Este informe documenta el reto técnico R40-RT-H1\_2-0002: convertir al humanoide Unitree H1-2 en una estación que,
-de pie frente a una mesa y sin dar un paso, localiza con la cámara D435i de la cabeza lo que hay sobre el tablero y
-actúa sobre ello con los brazos y las manos Inspire RH56DFTP. El equipo escribió la cadena completa que va de un
-píxel a un movimiento de la mano: calibración cámara--torso, percepción en el marco del torso, planificación con
-cinemática inversa propia, control de los brazos, detección de contacto con los sensores de la mano y un supervisor
-con salida segura.
+Este informe documenta el reto técnico R40-RT-H1\_2-0002. El reto convierte al humanoide Unitree H1-2 en una estación
+de clasificación: de pie frente a una mesa y sin dar un paso, el robot localiza con la cámara D435i de la cabeza lo que
+hay sobre el tablero, lo reconoce, lo coge con las manos Inspire RH56DFTP y lo deja en su sitio. El equipo escribió la
+cadena completa que va de un píxel a un objeto colocado:
+\begin{itemize}
+  \item la calibración cámara--torso;
+  \item la percepción en el marco del torso;
+  \item la planificación con cinemática inversa y modelo de colisiones propios;
+  \item el control de los brazos con corrección en vivo de su retraso;
+  \item el agarre con fuerza limitada y comprobado con los sensores de la mano;
+  \item la detección de contacto;
+  \item un supervisor con salida segura.
+\end{itemize}
 
-El sistema se construyó en los bloques exigidos por la sección~5 del enunciado, más un bloque \emph{Cuerpo} que sostiene
-al robot en el arnés publicando \cod{rt/lowcmd} (decisión justificada en la sección~\ref{sec:arquitectura}), y se
-desarrolló primero en un gemelo digital propio en MuJoCo que habla con el resto del sistema exactamente como el robot
-(DDS, Modbus TCP de las manos y servidor de cámara).
+El sistema sigue los bloques de la sección~5 del enunciado. Añade un bloque \emph{Cuerpo}, que sostiene al robot en el
+arnés publicando \cod{rt/lowcmd} (sección~\ref{sec:arquitectura}). Todo se probó primero en un gemelo digital propio
+en MuJoCo, que habla con el resto del sistema igual que el robot: DDS, Modbus TCP de las manos y servidor de cámara.
 
-\textbf{El nivel~1 se superó en el robot real el 11 de diciembre de 2026}: el robot localizó las cuatro dianas de
-2~cm, tocó el centro de cada una con la yema del índice, detectó él mismo el contacto por la fuerza del dedo, se retiró
-y pasó a la siguiente. El error de la yema al centro de cada cruz, medido con regla, fue menor de 1~cm en las cuatro
-(límite: 2~cm); la fuerza máxima de contacto, entre 42 y 91~gf (límite: 300~gf); y el cuerpo no dio ningún paso (la
-junta de la pierna que más se movió lo hizo 0.02$^\circ$). Para llegar ahí hubo que medir y corregir en el propio
-robot la discrepancia mano--cámara (3.9~cm en altura), el retraso del brazo respecto de la consigna (1--4~cm) y un
-sensor de fuerza desviado en la mano derecha.
+\textbf{Resultados en el robot real.}
+\begin{itemize}
+  \item \textbf{Nivel~1 (11 de diciembre):} cuatro dianas tocadas con la yema del índice a menos de 1~cm de su
+        centro, con 42--91~gf, y el contacto lo detectó el propio robot.
+  \item \textbf{Nivel~2 (17 de diciembre):} los cuatro objetos (esfera, cubo, prisma de pie y cilindro) quedaron dentro
+        de su bandeja. Los cuatro, al primer intento, en 610~s.
+  \item \textbf{Nivel~3, parcial (17 de diciembre):} los cuatro objetos a la vez en la mesa y tres movidos por el
+        operador 10--15~cm durante los transportes. El robot volvió a mirar antes de cada agarre y colocó los cuatro al
+        primer intento, en 556~s.
+\end{itemize}
+En ninguna de estas tiradas dio un paso: la junta de la pierna que más se movió lo hizo 1.6$^\circ$, el giro máximo fue
+de 0.13$^\circ$ y ningún dedo pasó de 805~gf (corte: 1200).
+
+La mano derecha tiene el \textbf{pulgar averiado}, así que los niveles~2 y~3 se hicieron solo con la izquierda. Por eso
+se usaron sus dos bandejas en dos rondas, y el operador cambió las bandejas entre ronda y ronda. El nivel~3 es
+\emph{parcial}, porque el enunciado pide las dos manos y dos objetos en el lado contrario. El nivel~4 (mérito) está
+programado: la cruz se detecta en todos los intentos y el giro de 90$^\circ$ se reparte en dos pasos. En las seis
+tiradas que se hicieron en el robot, el objeto no llegó a la cruz.
 
 \begin{table}[H]
 \centering
 \sans\small
+\caption{Resultado por nivel en el robot real.}
+\label{tab:resumen}
+\renewcommand{\arraystretch}{1.2}
 \rowcolors{2}{fila}{white}
-\begin{tabularx}{\textwidth}{c Y c c c}
+\begin{tabularx}{\textwidth}{c Y c c}
 \toprule
-\textbf{Nivel} & \textbf{Tarea} & \textbf{Error} & \textbf{Fuerza de contacto} & \textbf{Cumple} \\
+\textbf{Nivel} & \textbf{Qué se hizo} & \textbf{Resultado} & \textbf{Estado} \\
 \midrule
-1 & Tocar el centro de cuatro dianas con la yema del índice (robot real, 11 dic) & $<$ 1~cm (límite 2) &
-42--91~gf (límite 300) & \si{} 4/4 \\
-2 & Coger y colocar los cuatro objetos & \multicolumn{3}{c}{en curso: versión preliminar (sección~\ref{sec:nivel2})} \\
+1 & Tocar el centro de cuatro dianas con la yema del índice (11 dic) & 4/4, $<$ 1~cm, 42--91~gf, 0 pasos &
+\si{} superado \\
+2 & Coger los cuatro objetos y dejarlos en su bandeja, solo con la mano izquierda, en dos rondas (17 dic) &
+4/4 al 1.\textsuperscript{er} intento, 610~s, 0 pasos & \si{} superado\textsuperscript{*} \\
+3 & Los cuatro a la vez, tres movidos durante la tirada; se vuelve a mirar antes de cada agarre (17 dic) &
+4/4 al 1.\textsuperscript{er} intento, 556~s, 0 pasos & parcial \\
+4 & Objeto no redondo sobre la cruz central, girado 90$^\circ$ & cruz vista 6/6; agarre fallido o tirada parada &
+\no{} no superado \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\footnotesize\raggedright\textsuperscript{*}Con una mano: el enunciado pide cada objeto con la mano de su
+lado (sección~\ref{sec:nivel2}).\par}
 \end{table}
 
-\begin{destacado}
-\textbf{Alcance de esta versión.} El informe está completo hasta el \textbf{nivel~1}. Lo que se dice del nivel~2
-(sección~\ref{sec:nivel2}) es un \textbf{avance preliminar}: resume las pruebas hechas hasta ahora y cambiará con las
-próximas sesiones en el robot.
-\end{destacado}
-
-El código, la configuración, el registro de la tirada del informe y este informe están en
+El código, la configuración, los registros de las tiradas del informe y este informe están en
 \cod{github.com/GianmarcoHC/h1_2_manipulacion}.

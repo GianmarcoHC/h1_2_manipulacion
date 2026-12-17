@@ -2,27 +2,40 @@
 \label{sec:conclusiones}
 
 \begin{itemize}
-  \item \textbf{El nivel~1 se superó en el robot real}: cuatro dianas tocadas con la yema del índice a menos de 1~cm de
-        su centro, contacto detectado por el propio robot con la fuerza del dedo (42--91~gf, límite 300) y sin pasos.
-  \item \textbf{El gemelo acertaba y el robot no, al principio.} Las diferencias que importaron no estaban en la
-        percepción, sino en la cadena mano--cámara (3.9~cm en altura) y en el brazo, que se queda 1--4~cm detrás de la
-        consigna. Se midieron en el propio robot, tocando la mesa y con regla, y se corrigieron con la configuración y
-        con una corrección en vivo basada en las juntas medidas. Luego se devolvieron al gemelo como imperfecciones, y
-        el gemelo pasó a reproducir el robot.
-  \item \textbf{La IMU no sirve para vigilar el giro en tiradas largas}: derivó 1.35$^\circ$/min con el cuerpo quieto.
-        Medir el giro con las juntas de las piernas no deriva.
-  \item \textbf{Calibrar con las juntas medidas, no con las consignas}: con el brazo que se queda atrás, calibrar con
-        las consignas mete 1.9~cm de error en la cámara (gemelo).
-  \item \textbf{Las manos tienen sus propias imperfecciones}: un sensor de fuerza desviado detiene el dedo antes de
-        tocar nada, y un pulgar sin la fuerza suficiente da falsos ``agarrado''. Las dos se detectaron con pruebas
-        cortas de la mano sola, antes de mover el brazo.
+  \item \textbf{Niveles~1 y~2 superados en el robot real, y el~3 en parte.}
+        \begin{itemize}
+          \item Nivel~1: cuatro dianas a menos de 1~cm, con el contacto detectado por la fuerza del dedo.
+          \item Nivel~2: los cuatro objetos dentro de su bandeja, al primer intento.
+          \item Nivel~3: los cuatro a la vez, con tres de ellos movidos 10--15~cm durante la tirada.
+        \end{itemize}
+        Ninguna tirada dio un paso. En los niveles~2 y~3, el giro no pasó de 0.13$^\circ$ y ningún dedo pasó de 805~gf.
+  \item \textbf{Con una mano se puede, cambiando el procedimiento.} El pulgar derecho averiado dejó fuera la mano
+        derecha. Los niveles~2 y~3 se resolvieron con la izquierda y sus dos bandejas en dos rondas: una desviación
+        declarada del enunciado, que pide la mano de cada lado.
+  \item \textbf{El brazo real no va adonde se le manda.} Se queda 2--5~cm atrás de la consigna, sobre todo hacia abajo.
+        Lo que hizo funcionar los agarres fue medir ese retraso con las juntas y corregirlo en cada objeto y cada
+        bandeja, y después afinar con la cámara. Subir la ganancia no bastaba.
+  \item \textbf{Comprobar el agarre con la mano, no suponerlo.} Pedir a la vez que los dedos se paren lejos de su cierre
+        en vacío y que el pulgar apriete más de 190~gf separó los agarres buenos de los malos. Solo un agarre pasó justo en el umbral (191~gf), y la segunda
+        comprobación, arriba, vio que el objeto se había soltado. En el nivel~4, gracias a eso, el robot no se llevó la
+        mano vacía a la cruz.
+  \item \textbf{Ver otra vez antes de cada agarre, y recordar.} Volver a mirar la mesa antes de cada objeto resolvió el
+        nivel~3. Recordar dónde estaba cada objeto protege de una mirada mala, que en una tirada anterior hizo saltarse la esfera.
+  \item \textbf{El gemelo acertaba y el robot no, al principio.} Las diferencias que importaron fueron la cadena
+        mano--cámara (3.9~cm en altura), el pulgar real 3--4~cm más alto que en el modelo, el hombro con menos rango y
+        la deriva de la IMU. Se midieron en el robot y se devolvieron al gemelo como imperfecciones.
+  \item \textbf{El nivel~4 lo limita la muñeca.} Sobre la cruz, la mano izquierda solo llega a un giro de muñeca entre
+        $-60$ y $-15^\circ$. Girar 90$^\circ$ obliga a repartir el giro en dos pasos y a coger el objeto con la muñeca
+        cerca de su giro natural.
 \end{itemize}
 
 \subsection{Trabajo pendiente}
 \begin{itemize}
-  \item Nivel 2 en el robot con la mano izquierda en dos rondas: pruebas por etapas con cada objeto (esfera, prisma de
-        pie, cubo y cilindro) y la tirada completa; el cilindro es el agarre menos resuelto en simulación.
+  \item Nivel~4 en el robot con el rango de giro de la muñeca acotado y el giro repartido en dos pasos.
+  \item Niveles~2 y~3 con las dos manos, cuando se repare el pulgar derecho: el relevo por la mesa ya está programado.
   \item Calibración cámara--torso con los ArUco de las manos en el robot, para sustituir la pose provisional y sus
-        correcciones.
-  \item Medidas con la báscula de la fuerza real frente a FORCE\_SET.
+        correcciones medidas tocando la mesa.
+  \item Fuerza real frente a FORCE\_SET medida con báscula, y la curva de pasos con \cod{rt/arm_sdk}.
+  \item Los tiempos: unos 130~s por objeto, la mitad de ellos en correcciones. Un brazo que siga mejor la consigna los
+        reduciría.
 \end{itemize}

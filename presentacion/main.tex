@@ -1,0 +1,650 @@
+% Presentación del reto R40-RT-H1_2-0002 (manipulación), equipo Humpiri - Pastor.
+% Mismo estilo que la del seguidor de línea (R40-RT-H1_2-0001): Beamer 16:9, blanco, Helvetica, logo de UTEC arriba a
+% la derecha y pie con el título y los autores. Compilar con ./compilar.sh (pdflatex, dos pasadas).
+% Las gráficas leen ../informe/figuras/datos/*.csv (python3 informe/graficas/datos_niveles.py).
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-noquoting, es-nodecimaldot, es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{booktabs, tabularx, array, colortbl}
+\usepackage{tikz, pgfplots}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\pgfplotsset{compat=1.16}
+\graphicspath{{figuras/}{../informe/figuras/}}
+\newcommand{\datos}{../informe/figuras/datos}
+
+% ---------- colores ----------
+\definecolor{tinta}{HTML}{1A1A1A}
+\definecolor{gris}{HTML}{6B6B6B}
+\definecolor{grisclaro}{HTML}{C8C8C8}
+\definecolor{fila}{HTML}{F2F2F2}
+\definecolor{acento}{HTML}{1B64BE}
+\definecolor{bien}{HTML}{008A17}
+\definecolor{mal}{HTML}{C62828}
+\definecolor{naranja}{HTML}{E67E22}
+\definecolor{fondo}{HTML}{F2F6FB}
+
+% ---------- tema: blanco y mínimo ----------
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=tinta}
+\setbeamercolor{structure}{fg=tinta}
+\setbeamercolor{frametitle}{fg=tinta}
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.3cm}%
+  \begin{minipage}[c]{0.84\linewidth}\usebeamerfont{frametitle}\insertframetitle\end{minipage}%
+  \hfill\begin{minipage}[c]{0.14\linewidth}\raggedleft\includegraphics[height=0.55cm]{logo_utec_seguidor.png}\end{minipage}%
+  \par\vspace{0.12cm}{\color{grisclaro}\rule{\linewidth}{0.4pt}}\vspace{-0.1cm}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{\hspace{0.5cm}{\color{gris}\tiny Manipulación con el Unitree H1-2 · Gianmarco Humpiri -
+  Franco Pastor}\hfill{\color{gris}\tiny\insertframenumber}\hspace{0.5cm}}\vspace{0.3cm}}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\color{gris}\scriptsize$\bullet$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15em}{\color{gris}\tiny$\circ$}}
+\setbeamertemplate{enumerate item}{\color{tinta}\insertenumlabel.}
+\setbeamersize{text margin left=0.9cm, text margin right=0.9cm}
+\setlength{\leftmargini}{1.2em}
+\newcommand{\sub}[1]{{\color{gris}#1}}
+\newcommand{\si}{\textcolor{bien}{Sí}}
+\newcommand{\no}{\textcolor{mal}{No}}
+\newcommand{\cifra}[2]{\begin{minipage}[t]{\linewidth}{\Large\bfseries\color{acento}#1}\\[1pt]{\scriptsize\color{gris}#2}\end{minipage}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pgfplotsset{informe/.style={tick label style={font=\tiny}, label style={font=\scriptsize}, grid=major,
+  grid style={grisclaro!50}, legend style={font=\tiny, draw=none, fill=white, fill opacity=0.85, text opacity=1}}}
+\tikzset{bloque/.style={draw=gris, rounded corners=1pt, align=center, font=\scriptsize, minimum height=0.8cm,
+  minimum width=2.1cm, fill=white}, flecha/.style={-{Stealth[length=4pt]}, gris}}
+
+\begin{document}
+
+% =====================================================================================================================
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at (current page.north east)
+    {\includegraphics[height=\paperheight, width=0.36\paperwidth, keepaspectratio=false, trim=40 0 40 0, clip]{gemelo_vertical.png}};
+  \node[anchor=north west, inner sep=0] at ($(current page.north west)+(1.0cm,-0.8cm)$)
+    {\includegraphics[height=1.15cm]{logo_utec_seguidor.png}};
+  \node[anchor=north west, align=left, text width=9.2cm, inner sep=0] at ($(current page.north west)+(1.0cm,-2.35cm)$) {%
+    {\color{gris}\small Capacitación Unitree H1-2 -- Robotics 4.0\\ Reto técnico R40-RT-H1\_2-0002}\\[0.45cm]
+    {\fontsize{17}{21}\selectfont\bfseries Clasificación de objetos con el\\ humanoide Unitree H1-2}\\[0.25cm]
+    {\small Reconocer, coger y colocar con la cámara D435i\\ y las manos Inspire, sin dar un paso}\\[0.55cm]
+    {\small\textbf{Gianmarco Humpiri} -- responsable de desarrollo}\\[2pt]
+    {\small\textbf{Franco Pastor Alatrista} -- operador de seguridad}\\[0.55cm]
+    {\color{gris}\footnotesize Departamento de Ingeniería Mecatrónica, UTEC\\ Diciembre de 2026}};
+  \node[anchor=south east, font=\tiny, text=white, fill=black, fill opacity=0.45, text opacity=1, inner sep=3pt]
+    at (current page.south east) {Gemelo digital en MuJoCo: el H1-2 ante la mesa del reto};
+\end{tikzpicture}
+\end{frame}}
+
+% =====================================================================================================================
+\begin{frame}{Equipo y responsabilidades}
+\vspace{0.4cm}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+{\large\bfseries Gianmarco Humpiri}\\ \sub{Responsable de desarrollo}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item Arquitectura y código de los bloques
+  \item Gemelo digital en MuJoCo y pruebas automáticas
+  \item Despliegue y tiradas en el PC2
+  \item Análisis de cada registro antes de repetir
+  \item Ajustes por objeto: agarre, fuerza y suelta
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+{\large\bfseries Franco Pastor Alatrista}\\ \sub{Operador de seguridad}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item Mando con L2 + B listo en todas las tiradas
+  \item Arnés y polipasto: colgar, apoyar, volver a colgar
+  \item Revisión previa: mesa, robot, manos y temperatura
+  \item Objetos colocados solo con los brazos en espera
+  \item Medidas con regla
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{0.8cm}
+Informe y documentación: ambos.
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Descripción del reto}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \item De pie ante una mesa a 86~cm, \textbf{sin dar un paso}
+  \item Ver con la D435i de la cabeza, reconocer y coger con las manos Inspire
+  \item Dejar cada objeto en su bandeja de color
+  \item Movimientos $\geq$ 8~s; FORCE\_SET $\leq$ 800~gf; corte a 1200~gf
+  \item Supervisor con salida segura; palabra de confirmación antes de mover
+\end{itemize}
+\end{column}
+\begin{column}{0.55\textwidth}
+\footnotesize
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\linewidth}{@{}cYc@{}}
+\toprule
+\textbf{Nivel} & \textbf{Tarea y criterio} & \textbf{Puntos} \\ \midrule
+1 & Tocar 4 dianas con la yema del índice: $\leq$ 2~cm, $\leq$ 300~gf & 8 \\
+2 & Los 4 objetos, uno a uno, a su bandeja con la mano de su lado & 10 \\
+3 & Los 4 a la vez, 2 en el lado contrario; uno se mueve 5--10~cm & 12 \\
+4 & Un objeto sobre la cruz central girado 90$^\circ$: $\leq$ 1.5~cm, $\leq$ 15$^\circ$ & 5 \\ \bottomrule
+\end{tabularx}
+\vspace{0.25cm}
+{\scriptsize\color{gris} Además: espacio de trabajo y calibración 15, percepción 15, brazo y cuerpo 15, mano y contacto
+10, software 5, informe 5. Seguridad: eliminatoria.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{La estación montada}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\includegraphics[height=5.3cm, trim=180 120 180 0, clip]{gemelo_arriba.png}\\[1pt]
+{\tiny\color{gris} Gemelo: mesa medida, bandejas A (blanca) y B (roja) a la izquierda del robot, ArUco del fondo.}
+\end{column}
+\begin{column}{0.5\textwidth}
+\scriptsize
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Elemento} & \textbf{Montado} \\ \midrule
+Mesa & Carrito de 50$\times$80~cm a 86~cm, labio y asas \\
+Distancia $d$ & 17~cm del pecho al borde: el muslo toca por debajo \\
+Bandejas & A cerca ($x$ 0.37~m) y B fondo (0.53~m), a $y$ +0.30 \\
+Robot & De pie en el arnés con polipasto; pies con el 40--90~\% del peso \\ \bottomrule
+\end{tabularx}\\[0.2cm]
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\textbf{Objeto} & \textbf{Color y medidas} & \textbf{Masa} \\ \midrule
+Cubo & blanco, 6~cm & 60.5~g \\
+Esfera & gris con pegatinas rojas, $\varnothing$7~cm & 62.3~g \\
+Cilindro & azul, $\varnothing$5$\times$8~cm & 32.9~g \\
+Prisma & naranja, 10$\times$4$\times$4~cm, de pie & 47.8~g \\ \bottomrule
+\end{tabularx}\\[0.15cm]
+{\color{mal}\scriptsize Mano derecha: pulgar averiado} {\color{gris}\scriptsize $\rightarrow$ los niveles 2--4 solo con la izquierda.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Arquitectura del sistema}
+\centering
+\begin{tikzpicture}[node distance=0.35cm and 0.32cm, scale=0.95, transform shape]
+  \node[bloque, dashed] (cam) {Cámara D435i\\ \tiny 640$\times$480, 30 fps};
+  \node[bloque, right=of cam] (per) {Percepción\\ \tiny mesa, objetos, cruces};
+  \node[bloque, right=of per] (pla) {Planificación\\ \tiny IK y choques propios};
+  \node[bloque, right=of pla, fill=fondo] (sup) {Supervisor\\ \tiny estados, salida segura};
+  \node[bloque, right=of sup] (bra) {Brazo\\ \tiny mínima sacudida};
+  \node[bloque, below=of bra] (man) {Mano\\ \tiny Modbus TCP};
+  \node[bloque, above=of per] (cal) {Calibración\\ \tiny cámara--torso};
+  \node[bloque, right=of bra, fill=fondo] (cue) {Cuerpo (arnés)\\ \tiny único en \texttt{rt/lowcmd}};
+  \draw[flecha] (cam) -- (per); \draw[flecha] (cal) -- (per); \draw[flecha] (per) -- (pla);
+  \draw[flecha] (pla) -- (sup); \draw[flecha] (sup) -- (bra); \draw[flecha] (sup) |- (man);
+  \draw[flecha] (bra) -- (cue);
+  \node[bloque, text width=6.6cm] (reg) at ($(per.south)!0.5!(sup.south)+(0,-0.95)$) {Registro: CSV a 50~Hz,
+  imágenes de cada mirada, \texttt{resumen.json} y \texttt{metricas.json}};
+  \draw[flecha, dashed] (sup.south) -- (sup.south |- reg.north);
+\end{tikzpicture}
+\vspace{0.2cm}
+\begin{itemize}\setlength{\itemsep}{2pt}\small
+  \item \textbf{Cuerpo}: sostiene las piernas en postura fija por \texttt{rt/lowcmd} y \emph{presta} los brazos
+        (autorizado por el instructor). Sin latido en 2~s, recupera los brazos.
+  \item \textbf{Percepción}: profundidad para el plano y los objetos, color para el nombre; marco del torso.
+  \item \textbf{Supervisor}: único que da un objeto por terminado; vigila a 50~Hz.
+  \item Configuración en \texttt{config/reto.yaml}; todo en el PC2; el portátil despliega y analiza.
+\end{itemize}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Supervisor y salida segura}
+\centering
+\begin{tikzpicture}[node distance=0.22cm and 0.22cm, every node/.style={font=\tiny}]
+  \tikzset{e/.style={draw=gris, rounded corners=1pt, minimum height=0.55cm, minimum width=1.55cm, fill=white}}
+  \node[e] (mi) {MIRAR}; \node[e, right=of mi] (pl) {PLANIFICAR}; \node[e, right=of pl] (pf) {PREFORMA};
+  \node[e, right=of pf] (ap) {APROXIMAR}; \node[e, right=of ap] (ba) {BAJAR}; \node[e, right=of ba] (ce) {CERRAR};
+  \node[e, right=of ce, fill=fondo] (co) {COMPROBAR};
+  \node[e, below=0.55cm of co] (le) {LEVANTAR}; \node[e, left=of le] (tr) {TRANSPORTAR};
+  \node[e, left=of tr] (bs) {BAJAR\_SUELTA}; \node[e, left=of bs] (ab) {ABRIR}; \node[e, left=of ab] (re) {RETIRAR};
+  \node[e, left=of re] (es) {ESPERA}; \node[e, left=of es] (fi) {FIN};
+  \node[e, draw=mal, text=mal, minimum width=2.6cm] (ss) at ($(bs)+(0,-0.95)$) {SALIDA\_SEGURA};
+  \node[right=0.15cm of ss, text=mal] {desde cualquier estado (vigilante, ESPACIO o Ctrl+C)};
+  \foreach \a/\b in {mi/pl, pl/pf, pf/ap, ap/ba, ba/ce, ce/co, le/tr, tr/bs, bs/ab, ab/re, re/es} \draw[flecha] (\a) -- (\b);
+  \draw[flecha] (co) -- node[right]{agarrado} (le);
+  \draw[flecha] (es.north) to[bend left=20] node[left]{siguiente} (mi.south);
+  \draw[flecha] (es) -- (fi);
+\end{tikzpicture}
+\vspace{0.15cm}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Salida segura si:}
+\begin{itemize}\setlength{\itemsep}{0pt}\footnotesize
+  \item giro del cuerpo $>$ 5$^\circ$ (por las piernas, sin la deriva de la IMU)
+  \item roll o pitch $>$ 10$^\circ$; una junta de la pierna $>$ 5$^\circ$ (un paso)
+  \item fuerza $>$ 1200~gf en 3 lecturas; error del brazo (choque)
+  \item cámara sin imagen 1~s, mano sin respuesta, excepción o Ctrl+C
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\textbf{Qué hace:}
+\begin{enumerate}\setlength{\itemsep}{0pt}\footnotesize
+  \item congelar los brazos
+  \item \textbf{subir} 10~cm y \textbf{después} abrir (al revés, los dedos golpeaban la mesa)
+  \item pose de espera y devolver los brazos al Cuerpo
+\end{enumerate}
+{\scriptsize\color{gris} Si Modbus no contesta, reconecta y reintenta 3 veces.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Metodología}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{enumerate}\setlength{\itemsep}{5pt}
+  \item \textbf{Gemelo en MuJoCo} que habla como el robot (DDS, Modbus de las manos, servidor de cámara)
+  \item \textbf{Medir en el robot} lo que el gemelo no sabe y devolverlo como \emph{imperfecciones}
+  \item \textbf{Mano sola}: cada agarre en el aire, después de la mesa a la bandeja
+  \item \textbf{Tirada completa}, primero con \texttt{--solo-plan}
+  \item \textbf{Cada fallo, analizado} con su registro antes de repetir
+\end{enumerate}
+\end{column}
+\begin{column}{0.4\textwidth}
+\footnotesize
+\rowcolors{2}{fila}{white}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Pruebas automáticas & 59 \\
+Registros en el robot, nivel 1 & 24 \\
+Registros en el robot, niveles 2--4 & 120 \\
+Pruebas de agarre con la mano sola & 8 \\
+Tiradas en el gemelo, niveles 1--2 & $>$ 400 \\ \bottomrule
+\end{tabular}\\[0.2cm]
+{\scriptsize\color{gris} Medido en el robot y llevado al gemelo: deriva de la IMU, brazo que se queda atrás (par al
+85~\%, fricción). A la configuración: mano--cámara 3.9~cm, pulgar 3--4~cm más alto, hombro con menos rango.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Espacio de trabajo y calibración}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\linewidth]{mapa_alcance_d20.png}\\
+{\tiny\color{gris} Mapa de alcance: verde, se ve y se coge con la palma abajo; amarillo, no se ve.}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{itemize}\setlength{\itemsep}{3pt}\small
+  \item Palma abajo: franja útil $x$ 0.40--0.55~m; zona útil 68~\% con $d$ = 12--20~cm
+  \item $d$ = \textbf{17~cm}: el muslo toca el carrito por debajo
+  \item La mano contraria \textbf{no llega} a las bandejas del otro lado
+  \item Cámara: pose \emph{provisional} (plano de la mesa + regla) y corrección \textbf{medida tocando la mesa}:
+        (+1.5, +3.3, +3.9)~cm
+  \item Calibración con los ArUco de las manos: programada; en el gemelo 1.4~mm y 0.07$^\circ$; en el robot, pendiente
+  \item Con las consignas en vez de las juntas medidas: 18.8~mm de error (gemelo)
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Percepción}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\includegraphics[height=2.55cm]{n3_inicio.png}\\[-1pt]
+{\tiny\color{gris} Objetos: nombre, confianza, posición en el torso y giro.}\\[3pt]
+\includegraphics[height=2.55cm]{n4_cruz_prisma.png}\\[-1pt]
+{\tiny\color{gris} Cruces de cinta: el detector del nivel 1 encuentra la cruz central del nivel 4.}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}\setlength{\itemsep}{3pt}\small
+  \item \textbf{Profundidad}: plano de la mesa (RANSAC) y lo que sobresale 1.2--20~cm
+  \item \textbf{Color}: tono y saturación dan el nombre; las cruces de cinta son planas
+  \item Centro y giro con la \textbf{cara de arriba}, no con toda la nube
+  \item Fuera la mano y el antebrazo (modelo) y las bandejas (mesa medida)
+  \item 76/84 fotos reales bien; la esfera gris salía ``cubo'' $\rightarrow$ pegatinas rojas y alto \emph{visto}
+  \item Se mira otra vez antes de cada agarre: 0.25~s por mirada
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Brazo: el retraso y su corrección}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\begin{itemize}\setlength{\itemsep}{3pt}\small
+  \item El brazo real se queda \textbf{2--5~cm atrás} de la consigna, sobre todo hacia abajo
+  \item kp 80/40 $\rightarrow$ 120/60: no basta
+  \item \textbf{Corrección en vivo}: quieto sobre el objetivo, consigna $-$ medida $\rightarrow$ $\Delta q$ con la jacobiana,
+        en cada punto de la bajada
+  \item \textbf{Afinar} con la cámara encima y junto al objeto
+  \item Traslados articulares de mínima sacudida (8~s); bajadas en recta cartesiana; subir con el objeto, 16~s
+\end{itemize}
+\end{column}
+\begin{column}{0.54\textwidth}
+\begin{tikzpicture}
+\begin{axis}[informe, xbar stacked, width=\linewidth, height=5.3cm, bar width=8pt, xmin=0, xmax=160,
+  xlabel={segundos por objeto (nivel 2, robot)}, symbolic y coords={Cilindro,Prisma,Cubo,Esfera}, ytick=data,
+  legend columns=3, legend style={at={(0.5,1.02)}, anchor=south}, y tick label style={font=\scriptsize}]
+\addplot[fill=acento!80, draw=none] coordinates {(17.5,Esfera) (17.5,Cubo) (17.5,Prisma) (17.5,Cilindro)};
+\addplot[fill=acento!45, draw=none] coordinates {(24.2,Esfera) (24.2,Cubo) (32.2,Prisma) (24.2,Cilindro)};
+\addplot[fill=mal!70, draw=none] coordinates {(3.8,Esfera) (3.8,Cubo) (3.8,Prisma) (3.4,Cilindro)};
+\addplot[fill=naranja!80, draw=none] coordinates {(32.3,Esfera) (32.3,Cubo) (32.2,Prisma) (32.3,Cilindro)};
+\addplot[fill=bien!60, draw=none] coordinates {(34.0,Esfera) (31.6,Cubo) (42.0,Prisma) (33.9,Cilindro)};
+\addplot[fill=grisclaro, draw=none] coordinates {(24.3,Esfera) (24.2,Cubo) (24.2,Prisma) (24.2,Cilindro)};
+\legend{aproximar y corregir, bajar y afinar, cerrar, levantar y llevar, bajar a la bandeja y abrir, retirar y volver}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Mano: agarre, fuerza y contacto}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\scriptsize
+\rowcolors{2}{fila}{white}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Objeto} & \textbf{Dedos} & \textbf{Preforma} & \textbf{FORCE\_SET} \\ \midrule
+Esfera & 45$^\circ$, meñique 1.\textsuperscript{o} & 800 & 200 / 450 \\
+Cubo & 30$^\circ$, mitad & 800 & 200 / 400 \\
+Prisma de pie & 30$^\circ$, mitad & 750 & 200 / 400 \\
+Cilindro & 30$^\circ$, mitad & 750 & 250 / 400 \\ \bottomrule
+\end{tabular}\\[0.25cm]
+\begin{itemize}\setlength{\itemsep}{2pt}\footnotesize
+  \item \textbf{Agarre comprobado} antes y después de levantar: dedos parados lejos de su cierre en vacío y pulgar
+        $>$ 190~gf
+  \item \textbf{Contacto con la mesa} por la fuerza del índice ($>$ 10~gf, 3 lecturas): 42--91~gf en el nivel 1
+  \item El táctil no responde por Modbus TCP: no decide
+\end{itemize}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{tikzpicture}
+\begin{axis}[informe, width=0.96\linewidth, height=5.0cm, xmin=-1, xmax=62, ymin=-50, ymax=850, xlabel={s desde el cierre},
+  ylabel={gf}, legend columns=3, legend style={at={(0.5,1.02)}, anchor=south}]
+\addplot[acento, thick] table[x=t, y=anular, col sep=comma] {\datos/n2_fuerza_cubo.csv};
+\addplot[bien, thick] table[x=t, y=medio, col sep=comma] {\datos/n2_fuerza_cubo.csv};
+\addplot[naranja, thick] table[x=t, y=indice, col sep=comma] {\datos/n2_fuerza_cubo.csv};
+\addplot[mal, thick] table[x=t, y=pulgar, col sep=comma] {\datos/n2_fuerza_cubo.csv};
+\addplot[gris, densely dashed] coordinates {(-1,200) (62,200)};
+\addplot[mal, densely dashed] coordinates {(-1,400) (62,400)};
+\legend{anular, medio, índice, pulgar, {FORCE\_SET dedos}, {FORCE\_SET pulgar}}
+\end{axis}
+\end{tikzpicture}\\
+{\tiny\color{gris} Robot, cubo (nivel 2): al cerrar, el firmware triplica lo pedido (pico 764~gf con 200); luego sujeta con
+200--400~gf.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Respuestas del enunciado: 6.1 y 6.2}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}Y>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+\textbf{Pregunta} & \textbf{Respuesta} & \textbf{Cómo se obtuvo} \\ \midrule
+6.1.1 Alcance y $d$ & Palma abajo: $x$ 0.40--0.55~m; 68~\% útil con $d$ 12--20~cm; $d$ = 17~cm & IK propia + choques en MuJoCo \\
+6.1.2 Lo que ve la cámara & Desde $x \approx 0.35$~m, a 0.8--1.0~m; 95--96~\% válido; ruido 3.1~mm & Robot quieto,
+\texttt{medir\_quieto.py} \\
+6.1.3 Cámara--torso & Pose provisional + corrección (+1.5, +3.3, +3.9)~cm; N1 $<$ 1~cm & Tocando la mesa y con regla \\
+6.1.4 Consignas o juntas & Con consignas, 18.8~mm de error; con juntas medidas, 0.8~mm & Gemelo con el brazo real \\
+6.1.5 Vibración de la cámara & 0.03--0.06~px en 60~s; giro 0.003$^\circ$/min; IMU 0.3--1.35$^\circ$/min & ArUco de la
+mesa, robot quieto \\
+6.2.1 Color o profundidad & Las dos: profundidad para el plano y los objetos, color para el nombre & Diseño \\
+6.2.2 Reconocer & Tono, saturación, alto, ancho, largo y forma; 76/84 fotos bien & 89 fotos reales etiquetadas \\
+6.2.3 Centro y giro & Rectángulo mínimo de la cara de arriba; 0.13~cm de media & Gemelo, 80 objetos \\
+6.2.4 Brazo y sombra & Esferas de 9~cm sobre la mano (modelo); la sombra no sobresale & Diseño \\
+6.2.5 Oclusión & Se mide antes de bajar; el brazo se corrige con las juntas & Robot, N1--N3 \\
+6.2.6 Objeto movido & Se mira antes de cada agarre (0.25~s); N3: 3 objetos movidos, 4/4 & Robot, nivel 3 \\ \bottomrule
+\end{tabularx}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Respuestas del enunciado: 6.3 y 6.4}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}Y>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+\textbf{Pregunta} & \textbf{Respuesta} & \textbf{Cómo se obtuvo} \\ \midrule
+6.3.1 Pasos y giro & 0 pasos; pierna $\leq$ 1.6$^\circ$, giro $\leq$ 0.13$^\circ$ (N2--N3); el Cuerpo fija las piernas
+& \texttt{supervisor.csv} \\
+6.3.2 Tiempo por objeto & 125--144~s (mínimo sin correcciones: unos 65~s) & \texttt{resumen.json} \\
+6.3.3 El otro brazo & Quieto en espera; sin contrapeso & Diseño \\
+6.3.4 Error de 5$^\circ$ & kp 120/60 + corrección en vivo con la jacobiana; afinar con la cámara & Robot: 2--5~cm
+corregidos \\
+6.3.5 Trayectorias & Articulares de mínima sacudida + rectas cartesianas; holgura comprobada & Modelo de choques \\
+6.3.6 Cintura & 0, fija (kp 300): parte de la postura & Diseño \\
+6.3.7 Soltar el brazo & Congelar, subir, abrir, espera y devolver & Gemelo: 1152 $\rightarrow$ 39~gf \\
+6.4.1 Agarre por objeto & Desde arriba; esfera a 45$^\circ$ envuelta, meñique primero & Banco + mano sola \\
+6.4.2 FORCE\_SET & 200--250 dedos, 400--450 pulgar; pico al cerrar $\times$2.7--3.8 & \texttt{registro.csv} \\
+6.4.3 ¿Está agarrado? & Dedos lejos del cierre en vacío + pulgar $>$ 190~gf & Robot: buenos 259--767, malos
+112--141 \\
+6.4.4 Contacto con la mesa & Fuerza del índice: 42--91~gf, 4/4 & Robot, nivel 1 \\
+6.4.5 Soltar & Corregir sobre la bandeja, bajar, abrir 200, subir y abrir & 8/8 quietos en la bandeja \\
+6.4.6 Mano a mano & No; relevo por la mesa programado (gemelo) & Diseño \\ \bottomrule
+\end{tabularx}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Resultados generales}
+\vspace{0.2cm}
+\centering
+\small
+\rowcolors{2}{fila}{white}
+\begin{tabular}{clccccc}
+\toprule
+\textbf{Nivel} & \textbf{Tirada} & \textbf{Colocados} & \textbf{Tiempo} & \textbf{Giro máx.} & \textbf{Fuerza máx.} &
+\textbf{Cumple} \\ \midrule
+1 & 11 dic, 03:57 & 4/4 dianas, $<$ 1~cm & 245~s & 5.1$^\circ$\textsuperscript{*} & 91~gf al tocar & \si \\
+2 & 17 dic, 09:04 & 4/4 al 1.\textsuperscript{er} intento & 610~s & 0.10$^\circ$ & 764~gf & \si{}\textsuperscript{\dag} \\
+3 & 17 dic, 09:35 & 4/4 al 1.\textsuperscript{er} intento & 556~s & 0.13$^\circ$ & 805~gf & parcial \\
+4 & 17 dic, 6 intentos & 0 & --- & 0.06$^\circ$ & 666~gf & \no \\ \bottomrule
+\end{tabular}\\[0.3cm]
+\begin{minipage}{0.86\linewidth}
+\begin{itemize}\setlength{\itemsep}{2pt}\small
+  \item \textbf{0 pasos} en todas las tiradas; 0 cortes de fuerza; ningún dedo pasó de 805~gf (corte: 1200)
+  \item Sin intervenciones con el mando
+  \item \textsuperscript{*}Deriva de la IMU, no un giro: desde entonces el giro se mide con las piernas
+  \item \textsuperscript{\dag}Solo con la mano izquierda, en dos rondas (pulgar derecho averiado)
+  \item Fechas y horas: reloj del robot (13~h por delante de Lima)
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Nivel 1: cuatro dianas tocadas}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\linewidth]{nivel1_dianas.png}
+\end{column}
+\begin{column}{0.47\textwidth}
+\footnotesize
+\rowcolors{2}{fila}{white}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{Diana (m)} & \textbf{Mano} & \textbf{Error} & \textbf{Fuerza} \\ \midrule
+(0.442, +0.125) & izq. & $<$ 1~cm & 44~gf \\
+(0.399, +0.006) & izq. & $<$ 1~cm & 42~gf \\
+(0.440, $-$0.143) & der. & $<$ 1~cm & 91~gf \\
+(0.508, $-$0.010) & der. & $<$ 1~cm & 54~gf \\ \bottomrule
+\end{tabular}\\[0.25cm]
+\begin{itemize}\setlength{\itemsep}{2pt}\footnotesize
+  \item Error medido con regla; contacto detectado por el robot 4/4
+  \item Pierna 0.02$^\circ$: ningún paso
+  \item Al principio tocaba a 5~cm: mano--cámara 3.9~cm en altura y el brazo 1--4~cm atrás
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Nivel 2: los cuatro objetos en su bandeja}
+\begin{columns}[T]
+\begin{column}{0.325\textwidth}\includegraphics[width=\linewidth]{n2_inicio.png}\\{\tiny\color{gris}Ronda 1: esfera y cubo}\end{column}
+\begin{column}{0.325\textwidth}\includegraphics[width=\linewidth]{n2_ronda2.png}\\{\tiny\color{gris}Ronda 2: prisma y cilindro}\end{column}
+\begin{column}{0.325\textwidth}\includegraphics[width=\linewidth]{n2_final.png}\\{\tiny\color{gris}Al terminar: mesa vacía}\end{column}
+\end{columns}
+\vspace{0.15cm}
+\centering\scriptsize
+\rowcolors{2}{fila}{white}
+\begin{tabular}{@{}cllccccc@{}}
+\toprule
+\textbf{Ronda} & \textbf{Objeto} & \textbf{Bandeja} & \textbf{Posición vista (m)} & \textbf{Pulgar al cerrar} &
+\textbf{Fuerza máx.} & \textbf{Tiempo} & \textbf{Resultado} \\ \midrule
+1 & Esfera & B (roja) & (0.475, $-$0.001) & 395~gf + 3 dedos & 674~gf & 128~s & \si, al 1.\textsuperscript{er} intento \\
+1 & Cubo & A (blanca) & (0.395, +0.114) & 368~gf + 3 dedos & 764~gf & 125~s & \si, al 1.\textsuperscript{er} intento \\
+2 & Prisma de pie & A (naranja) & (0.353, +0.138) & 337~gf + 2 dedos & 572~gf & 144~s & \si, al 1.\textsuperscript{er} intento \\
+2 & Cilindro & B (azul) & (0.425, +0.048) & 364~gf + 2 dedos & 535~gf & 127~s & \si, al 1.\textsuperscript{er} intento \\ \bottomrule
+\end{tabular}\\[0.15cm]
+\raggedright\footnotesize Solo la mano izquierda: bandejas A (cerca) y B (fondo); el programa pide el cambio de bandejas
+entre rondas (39~s). Total 610~s, giro 0.10$^\circ$, pierna 1.6$^\circ$, sin salida segura.
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Nivel 2: el cuerpo durante la tirada}
+\centering
+\begin{tikzpicture}
+\begin{axis}[informe, width=0.95\linewidth, height=5.6cm, xmin=0, xmax=612, ymin=0, ymax=6.4, xlabel={tiempo (s)},
+  ylabel={grados}, legend columns=5, legend style={at={(0.5,1.02)}, anchor=south}]
+\fill[fondo] (axis cs:275,0) rectangle (axis cs:314,6.4);
+\addplot[mal, thick] table[x=t, y=yaw, col sep=comma] {\datos/n2_cuerpo.csv};
+\addplot[acento, thick] table[x=t, y=roll, col sep=comma] {\datos/n2_cuerpo.csv};
+\addplot[bien, thick] table[x=t, y=pitch, col sep=comma] {\datos/n2_cuerpo.csv};
+\addplot[naranja, thick] table[x=t, y=pierna, col sep=comma] {\datos/n2_cuerpo.csv};
+\addplot[gris, thin] table[x=t, y=seguimiento, col sep=comma] {\datos/n2_cuerpo.csv};
+\legend{giro, roll, pitch, junta de la pierna, seguimiento del brazo}
+\node[font=\tiny, rotate=90] at (axis cs:294.5,3.2) {cambio de bandejas};
+\node[font=\scriptsize\bfseries] at (axis cs:70,5.0) {esfera};
+\node[font=\scriptsize\bfseries] at (axis cs:205,5.0) {cubo};
+\node[font=\scriptsize\bfseries] at (axis cs:380,5.0) {prisma};
+\node[font=\scriptsize\bfseries] at (axis cs:530,5.0) {cilindro};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize Giro, roll y pitch $<$ 0.6$^\circ$ (límites 5 y 10$^\circ$); pierna $\leq$ 1.6$^\circ$ (paso: 5$^\circ$);
+el seguimiento del brazo llega a 5.3$^\circ$ y lo compensa la corrección del retraso.}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Nivel 3 (parcial): objetos movidos durante la tirada}
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\vspace{-0.3cm}
+\begin{tikzpicture}
+\begin{axis}[informe, width=1.08\linewidth, height=1.3\linewidth, x dir=reverse, xmin=-0.06, xmax=0.36, ymin=0.30,
+  ymax=0.60, xlabel={$y$ del torso (m)}, ylabel={$x$ del torso (m)}, axis equal image, legend columns=2,
+  legend style={at={(0.5,-0.3)}, anchor=north}]
+\draw[gris, thick] (axis cs:0.24,0.31) rectangle (axis cs:0.36,0.43) node[pos=0.5, font=\scriptsize\bfseries, text=gris] {A};
+\draw[gris, thick] (axis cs:0.24,0.47) rectangle (axis cs:0.36,0.59) node[pos=0.5, font=\scriptsize\bfseries, text=gris] {B};
+\addplot[mal, thick, mark=*, mark size=1.2pt] table[x=y, y=x, col sep=comma] {\datos/n3_pos_esfera.csv};
+\addplot[acento, thick, mark=*, mark size=1.2pt] table[x=y, y=x, col sep=comma] {\datos/n3_pos_cilindro.csv};
+\addplot[naranja, thick, mark=*, mark size=1.2pt] table[x=y, y=x, col sep=comma] {\datos/n3_pos_prisma.csv};
+\addplot[gris, mark=square*, mark size=1.6pt, only marks] table[x=y, y=x, col sep=comma] {\datos/n3_pos_cubo.csv};
+\legend{esfera, cilindro, prisma, cubo}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.62\textwidth}
+\includegraphics[width=0.49\linewidth]{n3_inicio.png}\hfill\includegraphics[width=0.49\linewidth]{n3_vuelta_3.png}\\[-1pt]
+{\tiny\color{gris}Al empezar \hfill Vuelta 3: cilindro y prisma ya movidos}\\[2pt]
+\begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
+  \item Los 4 a la vez; el robot \textbf{mira toda la mesa antes de cada agarre}
+  \item El operador movió 3 objetos \textbf{10--15~cm}, 5 veces, durante los transportes
+  \item \textbf{4/4 al primer intento}, 556~s; giro 0.13$^\circ$; 805~gf máx.
+  \item Parcial: una sola mano, y ningún objeto en el lado contrario
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Nivel 4: sobre la cruz, girado 90\texorpdfstring{$^\circ$}{°}}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\linewidth]{n4_cruz_cubo.png}\\
+{\tiny\color{gris} La cruz central detectada (6/6 intentos, a 0.4--2.0~cm del centro medido).}\\[3pt]
+\begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
+  \item La mano no gira al transportar: girar = coger con $\psi$ y soltar con $\psi \pm 90^\circ$
+  \item Sobre la cruz la izquierda solo llega a $\psi \in [-60, -15]^\circ$ $\rightarrow$ \textbf{dos pasos}, por un
+        punto intermedio libre
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\scriptsize
+\rowcolors{2}{fila}{white}
+\begin{tabular}{@{}llp{3.9cm}@{}}
+\toprule
+\textbf{Tirada} & \textbf{Objeto} & \textbf{Qué pasó} \\ \midrule
+2 tiradas & prisma & Sin plan (intermedios de entonces) \\
+103145 & prisma & Agarrado con 191~gf; se soltó al levantar \\
+105222 & prisma & Agarrado; parada con Ctrl+C \\
+105456 & cubo & No agarrado: pulgar en el aire \\
+105639 & cubo & No agarrado; Ctrl+C \\ \bottomrule
+\end{tabular}\\[0.2cm]
+\textbf{Causa}: muñeca en un extremo ($\psi$ $-56$ a $-77^\circ$); el retraso del brazo cae de lado.\\[2pt]
+\textbf{Cambio}: $\psi$ de agarre en $[-40, +10]^\circ$ y giro repartido ($-45/-45$); modelo 48/48.
+{\color{mal}Sin probar en el robot.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Problemas encontrados}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{4.6cm}Y@{}}
+\toprule
+\textbf{Nivel} & \textbf{Problema} & \textbf{Causa y solución} \\ \midrule
+1 & Tocaba la mesa antes de bajar, a 5~cm & Mano--cámara 3.9~cm en altura: corrección medida tocando la mesa \\
+1 & Bajada en diagonal y a tirones & Jacobiana en cada punto; kp 120/60; movimientos de 12~s \\
+1 & Salida segura al terminar & Deriva de la IMU (1.35$^\circ$/min): giro medido con las piernas \\
+2 & La mano derecha no sujeta & Pulgar averiado: solo la izquierda, dos rondas \\
+2 & La mano cerraba corta y baja & El brazo se queda 2--5~cm atrás: corregir sobre el objeto y la bandeja, y afinar \\
+2 & Los dedos tocaban la mesa & El pulgar real, 3--4~cm más alto que el modelo: agarre medido en las yemas \\
+2 & La esfera salía ``cubo'' & Gris sin color: pegatinas rojas y alto visto por objeto \\
+2 & La bandeja se movía al soltar & Apretaba +250~gf: contacto a 140~gf y abrir 200 dentro \\
+2 & Objeto saltado tras una mirada mala & Mirar dos veces más y memoria de posiciones \\
+4 & Pulgar en el aire al coger & Muñeca en un extremo: rango de $\psi$ y giro en dos pasos \\
+4 & La mano no abría en la salida segura & Modbus cortado por Ctrl+C: reconectar y reintentar \\ \bottomrule
+\end{tabularx}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Conclusiones}
+\vspace{0.3cm}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\begin{itemize}\setlength{\itemsep}{5pt}
+  \item \textbf{Niveles 1 y 2 superados} en el robot y el \textbf{3 en parte}, con 0 pasos
+  \item Con \textbf{una mano}, cambiando el procedimiento: dos rondas por las bandejas de su lado
+  \item El brazo real \textbf{no va adonde se le manda}: medir el retraso con las juntas y corregirlo fue la clave
+  \item \textbf{Comprobar el agarre} con la mano, antes y después de levantar
+  \item \textbf{Mirar antes de cada agarre} resolvió el objeto movido
+  \item El nivel 4 lo limita \textbf{la muñeca}
+\end{itemize}
+\end{column}
+\begin{column}{0.4\textwidth}
+\textbf{Mejoras propuestas}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item Nivel 4 con el giro repartido
+  \item Dos manos con el pulgar reparado
+  \item Calibración con los ArUco de las manos
+  \item Fuerza medida con báscula
+  \item Menos tiempo por objeto ($\sim$130~s)
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{0.7cm}
+{\small\texttt{github.com/GianmarcoHC/h1\_2\_manipulacion}}
+\end{frame}
+
+\end{document}

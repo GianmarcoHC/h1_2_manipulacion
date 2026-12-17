@@ -1,4 +1,4 @@
-\section{Cómo repetir la tirada del nivel 1}
+\section{Cómo repetir las tiradas}
 \label{sec:reproducir}
 
 Código: repositorio \cod{h1_2_manipulacion} (carpeta \cod{reto_manipulacion} en la laptop). Desde la laptop, con el
@@ -16,9 +16,29 @@ robot en la red \cod{UTEC_H1_2}:
 ./desplegar.sh --traer                             # registros a la laptop
 \end{lstlisting}
 
+Niveles 2, 3 y 4, con el mismo arranque (despliegue, cámara, comprobación, arnés con los brazos prestados y la mesa
+colocada):
+
+\begin{lstlisting}
+./ejecutar.sh herramientas/ver_camara.py --objetos     # objetos y su nombre
+./ejecutar.sh herramientas/nivel2.py --robot --solo-plan
+./ejecutar.sh herramientas/nivel2.py --robot            # nivel 2 (dos rondas)
+./ejecutar.sh herramientas/nivel2.py --robot --nivel3   # nivel 3
+./ejecutar.sh herramientas/ver_camara.py --nivel4       # cruz e intermedios
+./ejecutar.sh herramientas/nivel2.py --robot --nivel4 cubo --solo-plan
+./ejecutar.sh herramientas/nivel2.py --robot --nivel4 cubo   # o prisma
+./ejecutar.sh herramientas/abrir_manos.py               # mano cerrada
+\end{lstlisting}
+
+Con solo la mano izquierda, el programa coge los objetos de A y B: en la ronda~1, el cubo a A y la esfera a B; luego pide
+cambiar las bandejas (naranja en A, azul en B) y coge el prisma de pie y el cilindro. \cod{--rondas "A,B;A,B"} cambia
+qué objeto va a cada bandeja.
+
 \begin{table}[H]
 \centering
-\caption{Ficheros de la tirada del informe (\cod{datos/informe/nivel1_final_robot_20261211_035709/}).}
+\caption{Ficheros de cada tirada del informe (\cod{datos/informe/}: \cod{nivel1_final_robot_20261211_035709},
+\cod{nivel2_final_robot_20261217_090432}, \cod{nivel3_parcial_robot_20261217_093536} y
+\cod{nivel4_intentos_robot_20261217}).}
 \label{tab:ficheros}
 \renewcommand{\arraystretch}{1.12}
 {\small
@@ -32,11 +52,15 @@ supervisor y eventos. \\
 \cod{supervisor.csv} & 50~Hz: giro, inclinación, piernas, seguimiento, fuerzas, cámara. \\ 
 \cod{supervisor_eventos.csv} & Eventos del supervisor. \\ 
 \cod{registro.csv} & Bajadas: táctil, fuerza del índice, seguimiento y contacto. \\ 
-\cod{dianas.png} & Lo que vio la cámara, con las cruces detectadas. \\ 
+\cod{dianas.png}, \cod{mesa_inicio.png}, \cod{antes_*.png}, \cod{vuelta_*.png}, \cod{cruz.png} & Lo que vio la cámara en
+cada mirada, con lo detectado. \\
+\cod{LEEME.md}, \cod{metricas.json} & Qué se hizo en la tirada y sus métricas de la sección~9. \\
+\cod{nivel2_usado.py} & El programa de los niveles~2--4 tal como corrió. \\ 
 \cod{plan.json} & Plan de cada diana en articulares. \\ 
 \cod{datos/camara_provisional.json} & Pose de la cámara en el torso (con fecha) que usó la tirada. \\ \bottomrule
 \end{tabularx}}
 \end{table}
 
-Las gráficas del informe se rehacen con \cod{./pc.sh informe/graficas/generar_graficas.py}, y el informe se compila con
-\cod{informe/compilar.sh}.
+Las gráficas del nivel~1 se rehacen con \cod{./pc.sh informe/graficas/generar_graficas.py}; los datos y fotos de los
+niveles~2--4, con \cod{python3 informe/graficas/datos_niveles.py} (las dibuja pgfplots al compilar). El informe se
+compila con \cod{informe/compilar.sh} y la presentación con \cod{presentacion/compilar.sh}.

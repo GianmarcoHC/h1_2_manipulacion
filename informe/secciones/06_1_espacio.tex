@@ -46,6 +46,16 @@ el lado contrario.
 Para el nivel~2 se rehízo el mapa con el \emph{plan completo} de la mano izquierda: llegar, bajar, coger con el agarre
 de cada objeto y llevarlo a su bandeja (\cod{herramientas/mapa_plan.py}). La mano izquierda tiene plan para los cuatro
 objetos en $x$ = 0.34--0.52~m e $y$ de $-0.12$ a $+0.26$~m, es decir, hasta 12~cm a la derecha de la línea media.
+En el robot, además, el hombro izquierdo no pasa de $-5^\circ$ de roll: con ese límite, la zona en que se colocaron
+los objetos de los niveles~2 y~3 fue $x$ = 0.35--0.52~m e $y$ de 0 a $+0.17$~m.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{mapa_plan_izquierda.png}
+\caption{Mapa de plan completo de la mano izquierda (modelo): verde, plan con los dos giros probados; amarillo, con
+uno; rojo, ninguno. Arriba, lejos del robot; a la izquierda de la imagen, la izquierda del robot.}
+\label{fig:mapa_plan}
+\end{figure}
 
 \begin{Pregunta}{6.1.2}
 ¿Qué parte de la mesa ve la cámara y a qué distancia está? ¿Es fiable la profundidad de la D435i a esa distancia y cuánto

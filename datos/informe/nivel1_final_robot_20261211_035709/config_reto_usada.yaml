@@ -99,7 +99,7 @@ cinematica:
   # sale 0.979 m (herramientas/altura_pelvis.py). Con las piernas rectas seria 1.028. Verificar en el robot.
   altura_pelvis: 0.98
   # Postura de pie de FSM 201 (piernas izq 0-5, der 6-11 y cintura, grados), de referencia el
-  # 2026-10-13 y hecha simetrica (su config/manipulacion.yaml). Se verifica en este robot con grabar_estado.py.
+  # 2026-10-13 y hecha simetrica. Se verifica en este robot con grabar_estado.py.
   postura_pie_deg: [-0.7, -23.9, -1.5, 39.5, -21.5, -2.0, 0.7, -23.9, 1.5, 39.5, -21.5, 2.0, 0.0]
 
 # --- Camara D435i: punto de partida (PDF §3), medido en el reto del seguidor de linea --------------

@@ -35,7 +35,7 @@ que hay que responder con datos (§6). ✅ = cumplido y probado; 🟡 = hecho en
 | Salida segura ante paso, yaw > 5°, roll/pitch > 10°, choque, fuerza, cámara, mano, excepción, Ctrl+C | `reto/supervisor.py` (Hito 3) + vigilante de `cuerpo.py` | 🟡 probado en el gemelo (tapar, giro) |
 | Salida segura = congelar, **abrir**, **subir**, bajar el peso | Hacemos congelar, **subir 10 cm**, **abrir**, espera, devolver: abrir a 1 cm de la mesa hacía que los dedos golpearan el tablero (1152 gf en el gemelo, 8 dic) | ⚠️ orden cambiado a propósito |
 | Tirada interrumpida → explicarla con el registro | `eventos.csv`, `registro.csv`, `supervisor.csv` de cada programa | ✅ |
-| Solo rt/arm_sdk y Modbus; prohibido ReleaseMode y rt/lowcmd | **Usamos rt/lowcmd + ReleaseMode**: autorizado por el instructor: con FSM 201 + arm_sdk el robot daba pasos en los 11 intentos de referencia (`docs/INTERFACES.md`) | ⚠️ AUTORIZADO, tenerlo por escrito |
+| Solo rt/arm_sdk y Modbus; prohibido ReleaseMode y rt/lowcmd | **Usamos rt/lowcmd + ReleaseMode**: autorizado por el instructor: con FSM 201 + arm_sdk la política reacciona a los brazos dando pasos (`docs/INTERFACES.md`) | ⚠️ AUTORIZADO, tenerlo por escrito |
 | No modificar ~/robotics40; carpeta propia | Todo en `~/retos_Pastor_Humpiri/manipulacion` | ✅ |
 
 **Lo que hay que llevar al instructor:** (1) la autorización de rt/lowcmd por escrito; (2) el orden subir→abrir de la

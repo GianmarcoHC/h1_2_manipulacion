@@ -24,7 +24,8 @@ Palabra de confirmación antes de mover & \texttt{MOVER} en el arnés y en los p
 final & \cumple{} \\ 
 Salida segura ante paso, yaw $>$ 5$^\circ$, roll/pitch $>$ 10$^\circ$, choque, fuerza, cámara, mano, excepción o
 Ctrl+C & \cod{reto/supervisor.py} y el vigilante del Cuerpo; probado en el gemelo (7/7 al tapar la cámara o simular un
-giro); en el robot saltó por la deriva de la IMU & \cumple{} \\ 
+giro). En el robot, 4 salidas seguras: una por la deriva de la IMU (nivel~1) y tres por Ctrl+C del operador
+(nivel~4), todas terminadas con los brazos devueltos & \cumple{} \\ 
 Salida segura: congelar, abrir, subir y bajar el peso & Congelar, \emph{subir} 10~cm, \emph{abrir}, pose de espera y
 devolver los brazos: abrir junto a la mesa hacía que los dedos golpearan el tablero (sección~\ref{sec:brazo}) &
 orden cambiado \\ 
@@ -46,11 +47,15 @@ juntas de las piernas, el error de seguimiento de los brazos, la fuerza de cada 
 durante 1~s o tapada), la respuesta de las manos y el estado del Cuerpo. Escribe cada muestra en \cod{supervisor.csv} y
 cada evento en \cod{supervisor_eventos.csv}.
 
-Dos mejoras salieron del robot:
+Tres mejoras salieron del robot:
 \begin{itemize}
   \item \textbf{Giro por las piernas}: la IMU derivó 1.35$^\circ$/min con el cuerpo quieto (figura~\ref{fig:yaw}). El
         giro del torso sobre los pies se calcula ahora con la cinemática de las piernas y la cintura, que no deriva. La
         IMU queda de respaldo, con su deriva estimada, y si las dos se separan más de 3$^\circ$ manda la IMU.
+  \item \textbf{Abrir la mano aunque Modbus falle}: en una salida segura del nivel~4, el Ctrl+C cortó una lectura
+        Modbus a medias, y la mano izquierda no contestó al abrir (``No Response''). Los brazos sí volvieron a la
+        espera. Ahora la salida segura reconecta y reintenta abrir hasta tres veces, y \cod{herramientas/abrir_manos.py}
+        abre las dos manos a mano si hace falta.
   \item \textbf{Temperatura}: de pie, los tobillos llegaron a 75~$^\circ$C en pocos minutos un día en que el robot venía
         caliente y quedaba inclinado hacia delante, con el estabilizador al límite. El Cuerpo amortigua a 75~$^\circ$C, y
         la pantalla del arnés muestra ahora la temperatura máxima y avisa a 70~$^\circ$C para colgar el robot antes.

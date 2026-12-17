@@ -18,4 +18,11 @@ informe/*.toc
 informe/*.fls
 informe/*.fdb_latexmk
 informe/*.synctex.gz
+presentacion/*.aux
+presentacion/*.log
+presentacion/*.out
+presentacion/*.toc
+presentacion/*.nav
+presentacion/*.snm
+presentacion/*.vrb
 MUJOCO_LOG.TXT

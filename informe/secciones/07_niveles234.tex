@@ -1,0 +1,303 @@
+\subsection{Nivel 2 en el robot real}
+\label{sec:nivel2}
+
+\textbf{Tirada del informe}: 17 de diciembre de 2026, 09:04. Carpeta:\\
+\cod{datos/informe/nivel2_final_robot_20261217_090432/}.\\ Es una copia intacta del registro, más la configuración y el
+programa usados, \cod{metricas.json} y un \cod{LEEME.md}. La tirada se hizo con el mismo programa que la del nivel~1,
+el mismo montaje ($d$ = 17~cm) y la misma cámara.
+
+\paragraph{Procedimiento: una mano y dos rondas.} La mano derecha no tiene pulgar útil: sin él no sujetó la esfera en el
+robot (0 de 5) ni el prisma en simulación, y su comprobación de agarre daba falsos positivos. La izquierda solo llega a
+las bandejas de su lado (pregunta~6.1.1). Por eso el nivel se hizo en \textbf{dos rondas}:
+\begin{enumerate}
+  \item Ronda~1: el cubo va a la bandeja A (cerca) y la esfera a la B (fondo).
+  \item El programa se detiene y pide el cambio. El operador quita esas dos bandejas con sus objetos, pone la naranja
+        en A y la azul en B, y coloca el prisma y el cilindro en la mesa (39~s).
+  \item Ronda~2: el prisma de pie va a A y el cilindro a B.
+\end{enumerate}
+Cada objeto va a la bandeja de su color, uno a uno y sin intervención durante los movimientos. Lo que no se cumple es
+que cada objeto vaya \emph{con la mano de su lado}: los cuatro los mueve la izquierda.
+
+\begin{table}[H]
+\centering
+\caption{Nivel~2 en el robot: tirada del informe. Posición: donde lo vio la cámara al ir a cogerlo (marco del torso).
+Agarre: fuerza del pulgar al cerrar y dedos que se pararon con algo delante. Tiempo: de la primera orden al brazo a la
+vuelta a la pose de espera.}
+\label{tab:nivel2}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\sans\setlength{\tabcolsep}{3.6pt}
+\rowcolors{2}{fila}{white}
+\begin{tabular}{clcccccc}
+\toprule
+\textbf{Ronda} & \textbf{Objeto} & \textbf{Bandeja} & \textbf{Posición (m)} & \textbf{Agarre} &
+\textbf{Fuerza máx.} & \textbf{Tiempo} & \textbf{Colocado} \\ \midrule
+1 & Esfera & B (roja) & (0.475, $-$0.001) & 395~gf + 3 dedos & 674~gf & 128~s & \si{}, 1.\textsuperscript{er} intento \\
+1 & Cubo & A (blanca) & (0.395, +0.114) & 368~gf + 3 dedos & 764~gf & 125~s & \si{}, 1.\textsuperscript{er} intento \\
+2 & Prisma de pie & A (naranja) & (0.353, +0.138) & 337~gf + 2 dedos & 572~gf & 144~s & \si{}, 1.\textsuperscript{er} intento \\
+2 & Cilindro & B (azul) & (0.425, +0.048) & 364~gf + 2 dedos & 535~gf & 127~s & \si{}, 1.\textsuperscript{er} intento \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.325\textwidth}\includegraphics[width=\linewidth]{n2_inicio.png}\caption{Ronda 1: esfera y cubo.}\end{subfigure}
+\begin{subfigure}{0.325\textwidth}\includegraphics[width=\linewidth]{n2_ronda2.png}\caption{Ronda 2: prisma y cilindro.}\end{subfigure}
+\begin{subfigure}{0.325\textwidth}\includegraphics[width=\linewidth]{n2_final.png}\caption{Al terminar: mesa vacía.}\end{subfigure}
+\caption{Robot real, tirada del informe del nivel~2: lo que vio la cámara al empezar cada ronda y al terminar, con el
+nombre, la confianza y la posición en el torso de cada objeto. A la izquierda de la imagen, las bandejas A y B y el
+antebrazo izquierdo en la pose de espera.}
+\label{fig:nivel2_fotos}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Criterios del nivel~2 (enunciado, sección~4) y resultado.}
+\label{tab:nivel2_criterios}
+\renewcommand{\arraystretch}{1.15}
+{\small
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.2cm}Xc}
+\toprule
+\textbf{Criterio} & \textbf{Resultado} & \\ \midrule
+Los cuatro objetos, uno a uno, en su bandeja & 4/4, todos al primer intento & \cumple{} \\
+Quietos dentro de la bandeja & Los cuatro, de pie y dentro (comprobado por el operador; la mesa queda vacía) &
+\cumple{} \\
+Sin pasos & Junta de la pierna: 1.6$^\circ$ máx. (el supervisor para en 5$^\circ$); giro 0.10$^\circ$ & \cumple{} \\
+Sin intervención & Solo el cambio de bandejas entre rondas, pedido por el programa & con una mano \\
+Con la mano de su lado & Todos con la izquierda: el pulgar derecho está averiado & desviación \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\textwidth, height=5.6cm, xmin=0, xmax=612, ymin=0, ymax=6.2, xlabel={tiempo (s)},
+ylabel={grados}, legend style={font=\sans\scriptsize, at={(0.5,0.97)}, anchor=north, legend columns=5},
+tick label style={font=\sans\scriptsize}, label style={font=\sans\small}, grid=major, grid style={gris!20}]
+\fill[fondo] (axis cs:275,0) rectangle (axis cs:314,6.2);
+\addplot[mal, thick] table[x=t, y=yaw, col sep=comma] {figuras/datos/n2_cuerpo.csv};
+\addplot[acento, thick] table[x=t, y=roll, col sep=comma] {figuras/datos/n2_cuerpo.csv};
+\addplot[bien, thick] table[x=t, y=pitch, col sep=comma] {figuras/datos/n2_cuerpo.csv};
+\addplot[orange, thick] table[x=t, y=pierna, col sep=comma] {figuras/datos/n2_cuerpo.csv};
+\addplot[gris, thin] table[x=t, y=seguimiento, col sep=comma] {figuras/datos/n2_cuerpo.csv};
+\legend{giro (yaw), roll, pitch, junta de la pierna, seguimiento del brazo}
+\node[font=\sans\scriptsize, rotate=90] at (axis cs:294.5,3.2) {cambio de bandejas};
+\node[font=\sans\scriptsize\bfseries] at (axis cs:70,4.6) {esfera};
+\node[font=\sans\scriptsize\bfseries] at (axis cs:205,4.6) {cubo};
+\node[font=\sans\scriptsize\bfseries] at (axis cs:380,4.6) {prisma};
+\node[font=\sans\scriptsize\bfseries] at (axis cs:530,4.6) {cilindro};
+\end{axis}
+\end{tikzpicture}
+\caption{Robot real, tirada del informe del nivel~2: el cuerpo durante los 610~s (\cod{supervisor.csv}, máximo de cada
+medio segundo). Giro, roll y pitch no pasan de 0.6$^\circ$ (límites: 5 y 10$^\circ$). La junta de la pierna que más se
+apartó de su postura lo hizo 1.6$^\circ$ (límite: 5$^\circ$). El error de seguimiento del brazo llega a 5.3$^\circ$ en
+los movimientos, y lo compensa la corrección del retraso.}
+\label{fig:nivel2_cuerpo}
+\end{figure}
+
+\subsubsection{Cómo se llegó: de la primera tirada a la del informe}
+La primera tirada completa del nivel~2 en el robot (11 de diciembre, \cod{datos/nivel2_20261211_232531}) se hizo con
+las dos manos y sin compensar el retraso del brazo. Colocó el cubo; la esfera y el cilindro no se agarraron, y el
+prisma se quedó sin plan. Entre esa tirada y la del informe hubo varias sesiones en el robot. En ellas se probó cada
+agarre con la mano sola (\cod{--probar-agarre}), primero en el aire y luego desde la mesa hasta la bandeja. La
+tabla~\ref{tab:nivel2_problemas} recoge lo que se encontró y cómo se resolvió.
+
+\begin{table}[H]
+\centering
+\caption{Problemas del nivel~2 en el robot, su causa y su arreglo (\cod{docs/BITACORA.md}).}
+\label{tab:nivel2_problemas}
+\renewcommand{\arraystretch}{1.12}
+{\footnotesize
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}X>{\raggedright\arraybackslash}p{5.0cm}}
+\toprule
+\textbf{Problema} & \textbf{Causa (cómo se vio)} & \textbf{Arreglo} \\ \midrule
+La mano derecha no sujeta & Pulgar averiado: 0/5 con la esfera; falsos ``agarrado'' & Solo la izquierda, dos rondas
+con las bandejas A y B \\
+La mano cerraba corta y baja & El brazo se queda 2--5~cm atrás (TCP medido $-$ consigna) & Corrección del retraso sobre
+el objeto y sobre la bandeja, como en el nivel~1 \\
+Aún 1--1.6~cm a la izquierda al cerrar & Medido con las juntas en 3 de 5 agarres & \emph{Afinar}: segunda corrección
+en horizontal, encima y junto al objeto \\
+Los dedos tocaban la mesa & El pulgar real queda 3--4~cm más alto que en el modelo (medido con cinta en 4 paradas) &
+Altura del agarre medida en las yemas de índice y medio; mesa 0.5~cm más baja \\
+El brazo se retorcía & Cerca de la línea media, la muñeca saltaba a la otra cara del objeto ($\psi$ $-$63$^\circ$) &
+Se elige la cara que menos gira la muñeca, con desvíos de 10--20$^\circ$ \\
+Hombro fuera de su rango real & La IK pedía roll $-$15$^\circ$ y la mano llegaba a 5~cm & Límite del hombro izquierdo en
+roll $\geq -5^\circ$ \\
+La esfera salía ``cubo'' & Gris y poco saturada con la luz; su alto visto (6.1~cm) era el del cubo & Pegatinas rojas
+(tono 3) y alto \emph{visto} por objeto \\
+La esfera rodaba & La mano llegaba detrás y los dedos la empujaban & 1.5~cm más adelante y 1~cm a la derecha; meñique
+primero \\
+La bandeja se movía al soltar & El dedo apretaba hasta +250~gf contra el fondo & Contacto a 140~gf; el cubo se suelta
+sin apretar \\
+Dedos contra la bandeja al abrir & Abrir 400 cuentas dentro de la bandeja & Abrir 200 dentro y del todo arriba \\
+Objeto saltado en mitad de la tirada & Una mirada mala: ``0 objetos'' o la esfera como ``?'' & Mirar dos veces más y
+\emph{memoria} de dónde estaba cada objeto \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+En el gemelo, con las imperfecciones medidas en el robot, la última tanda de seis tiradas de dos rondas no tuvo ningún
+corte de seguridad. Cada cambio de la tabla se probó primero ahí, salvo los que dependían de medidas del robot.
+
+\subsection{Nivel 3 en el robot real (parcial)}
+\label{sec:nivel3}
+
+\textbf{Tirada del informe}: 17 de diciembre de 2026, 09:35. Carpeta:\\
+\cod{datos/informe/nivel3_parcial_robot_20261217_093536/}.\\ Se hizo con el programa del nivel~2 en su modo \cod{--nivel3}. Los
+cuatro objetos están en la mesa desde el principio. Antes de cada agarre, el robot mira la mesa entera (una
+\emph{vuelta}) y elige el objeto que toca entre los que ve. Si un objeto aparece en otro sitio, lo coge donde está
+ahora. Mientras el brazo transportaba un objeto, el operador movió otros tres.
+
+\begin{table}[H]
+\centering
+\caption{Nivel~3 en el robot: objetos movidos por el operador durante la tirada (posiciones vistas por la cámara en la
+vuelta anterior y en la siguiente).}
+\label{tab:nivel3}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\sans
+\rowcolors{2}{fila}{white}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Objeto} & \textbf{Mientras el robot llevaba\ldots} & \textbf{De (m)} & \textbf{A (m)} & \textbf{Movido} \\
+\midrule
+Esfera & el cubo a A & (0.512, +0.152) & (0.414, +0.043) & 14.7~cm \\
+Cilindro & el cubo a A & (0.517, +0.048) & (0.505, +0.148) & 10.1~cm \\
+Cilindro & la esfera a B & (0.505, +0.148) & (0.408, +0.041) & 14.4~cm \\
+Prisma de pie & la esfera a B & (0.381, +0.172) & (0.486, +0.120) & 11.7~cm \\
+Prisma de pie & el cilindro a B & (0.486, +0.122) & (0.476, +0.021) & 10.1~cm \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.42\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=1.15\linewidth, x dir=reverse, xmin=-0.06, xmax=0.36, ymin=0.30, ymax=0.60,
+xlabel={$y$ del torso (m)}, ylabel={$x$ del torso (m)}, tick label style={font=\sans\scriptsize},
+label style={font=\sans\small}, grid=major, grid style={gris!20}, axis equal image,
+legend style={font=\sans\scriptsize, at={(0.5,-0.22)}, anchor=north, legend columns=2}]
+\draw[gris, thick] (axis cs:0.24,0.31) rectangle (axis cs:0.36,0.43) node[pos=0.5, font=\sans\small\bfseries, text=gris] {A};
+\draw[gris, thick] (axis cs:0.24,0.47) rectangle (axis cs:0.36,0.59) node[pos=0.5, font=\sans\small\bfseries, text=gris] {B};
+\addplot[mal, thick, mark=*, mark size=1.5pt, -{Stealth}] table[x=y, y=x, col sep=comma] {figuras/datos/n3_pos_esfera.csv};
+\addplot[acento, thick, mark=*, mark size=1.5pt, -{Stealth}] table[x=y, y=x, col sep=comma] {figuras/datos/n3_pos_cilindro.csv};
+\addplot[orange, thick, mark=*, mark size=1.5pt, -{Stealth}] table[x=y, y=x, col sep=comma] {figuras/datos/n3_pos_prisma.csv};
+\addplot[gris, thick, mark=square*, mark size=2pt] table[x=y, y=x, col sep=comma] {figuras/datos/n3_pos_cubo.csv};
+\legend{esfera, cilindro, prisma, cubo}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.56\textwidth}
+\centering
+\includegraphics[width=\linewidth]{n3_inicio.png}\\[2pt]
+\includegraphics[width=0.49\linewidth]{n3_vuelta_3.png}\hfill
+\includegraphics[width=0.49\linewidth]{n3_vuelta_5.png}
+\end{minipage}
+\caption{Robot real, tirada del informe del nivel~3. Izquierda: dónde vio la cámara cada objeto en cada vuelta (la
+flecha va de una posición a la siguiente), en el marco del torso; a la izquierda del robot, las bandejas A y B. Derecha:
+la mesa al empezar, en la vuelta~3 (el cilindro y el prisma, ya movidos) y en la vuelta~5 (el prisma, movido otra vez
+hacia el centro).}
+\label{fig:nivel3}
+\end{figure}
+
+Los cuatro objetos quedaron en su bandeja al primer intento, en 556~s, sin salida segura. Los tiempos por objeto
+fueron: cubo 118~s, esfera 120~s, cilindro 127~s y prisma 144~s. El cuerpo se mantuvo como en el nivel~2: giro
+0.13$^\circ$, roll 0.31$^\circ$, pitch 0.54$^\circ$, pierna 1.3$^\circ$, seguimiento 6.0$^\circ$. La fuerza máxima en un
+dedo fue de 805~gf, en el índice con el cilindro. En la ronda~2 el orden no fue el del nivel~2: el robot cogió
+primero el cilindro y luego el prisma, según lo que vio en esa vuelta.
+
+\begin{table}[H]
+\centering
+\caption{Criterios del nivel~3 (enunciado, sección~4) y resultado.}
+\label{tab:nivel3_criterios}
+\renewcommand{\arraystretch}{1.15}
+{\small
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.6cm}Xc}
+\toprule
+\textbf{Criterio} & \textbf{Resultado} & \\ \midrule
+Los cuatro objetos a la vez en la mesa & Sí, desde el principio & \cumple{} \\
+Un objeto movido 5--10~cm durante la tirada; percepción repetida antes de cada agarre & Tres objetos movidos
+10--15~cm, cinco veces en total; el robot vuelve a mirar antes de cada agarre y coge cada uno donde está & \cumple{} \\
+Al menos dos objetos en el lado contrario a su bandeja & No: con una sola mano, las dos bandejas y los cuatro objetos
+están en el lado izquierdo & no \\
+Las dos manos (relevo por la mesa si una no llega) & Programado y probado en el gemelo; en el robot no, por el pulgar
+derecho & no \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Nivel 4 (mérito): sobre la cruz, girado 90\texorpdfstring{$^\circ$}{°}}
+\label{sec:nivel4}
+
+\paragraph{Cómo se resolvió.} El mismo programa, con \cod{--nivel4 OBJETO} (cubo o prisma):
+\begin{enumerate}
+  \item \textbf{La cruz.} Se busca con el detector de dianas del nivel~1. Es la diana más cercana al centro del tablero
+        que mide la cámara, a no más de 10~cm de él y fuera de la huella de cualquier objeto
+        (\cod{dianas.cruz_central}).
+  \item \textbf{El giro.} La mano no gira en el transporte: el objeto se suelta con el mismo giro de muñeca $\psi$ con
+        que se cogió. Para girarlo 90$^\circ$, hay que cogerlo con $\psi$ y soltarlo con $\psi \pm 90^\circ$. Sobre la
+        cruz, la izquierda solo llega a $\psi$ entre $-60$ y $-15^\circ$ (modelo, con el hombro en su rango real). Por
+        eso el giro casi nunca se hace de una vez: se reparte en dos pasos. Primero se deja el objeto en un \emph{punto
+        intermedio} libre de la mesa, girado una parte, y después se coge otra vez y se lleva a la cruz con el giro que
+        falta.
+  \item \textbf{La comprobación.} Al terminar, la cámara mide la distancia del objeto al centro de la cruz y el error de
+        giro. El giro se compara módulo 90$^\circ$ si la planta es cuadrada.
+\end{enumerate}
+Los puntos intermedios se eligieron con tres condiciones: que el modelo tenga plan en ellos, que estén a más de 50 píxeles
+del borde de la imagen (si no, la cámara no vuelve a ver bien el objeto) y que estén libres. \cod{ver_camara.py --nivel4}
+los dibuja en vivo, junto con la cruz elegida.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{n4_cruz_cubo.png}\caption{Cubo; cruz a 0.6~cm del centro medido.}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{n4_cruz_prisma.png}\caption{Prisma de pie; cruz a 2.0~cm.}\end{subfigure}
+\caption{Robot real, nivel~4: la cruz central detectada (cruz roja) con su posición en el torso, y el objeto que se va
+a colocar sobre ella.}
+\label{fig:nivel4}
+\end{figure}
+
+\paragraph{Resultado en el robot.} El nivel~4 \textbf{no se superó}. La tabla~\ref{tab:nivel4} da los seis intentos
+completos. La cruz se encontró en los seis, a 0.4--2.0~cm del centro del tablero, con confianza 0.65--0.94. Lo que falló
+fue el agarre.
+
+\begin{table}[H]
+\centering
+\caption{Intentos del nivel~4 en el robot, 17 de diciembre (\cod{datos/informe/nivel4_intentos_robot_20261217/}).}
+\label{tab:nivel4}
+\renewcommand{\arraystretch}{1.12}
+{\footnotesize
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{llcX}
+\toprule
+\textbf{Tirada} & \textbf{Objeto} & \textbf{Cruz (m)} & \textbf{Qué pasó} \\ \midrule
+103057, 103113 & prisma & (0.474, +0.004) & Sin plan: ni directo ni por los puntos intermedios que había entonces \\
+103145 & prisma & (0.473, +0.004) & Plan en dos pasos. Agarrado con el pulgar en 191~gf, justo en el umbral; se soltó al
+levantarlo. Parada con Ctrl+C y salida segura \\
+105222 & prisma & (0.465, +0.003) & Plan en dos pasos. Agarrado (pulgar 259~gf). El operador paró la tirada con Ctrl+C
+a los 75~s \\
+105456 & cubo & (0.457, +0.004) & No agarrado: el pulgar cerró en el aire. La tirada terminó con el cubo a 15.8~cm de la cruz \\
+105639 & cubo & (0.454, +0.002) & No agarrado (igual). Ctrl+C y salida segura \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\paragraph{Por qué falló el agarre y qué se cambió.} Para girar mucho en un solo paso, el plan cogía el objeto con la
+muñeca en un extremo: $\psi$ de $-56$ a $-77^\circ$, cuando en el nivel~2 los agarres iban de $-30$ a $+4^\circ$. Con la
+muñeca así, el retraso del brazo (unos 2~cm en $x$ del torso) queda de lado respecto de la pinza. El pulgar se cierra
+entonces junto al objeto, no sobre él.
+
+Después de esas tiradas se cambió el programa:
+\begin{itemize}
+  \item Solo se aceptan agarres con $\psi$ entre $-40$ y $+10^\circ$, el rango en que la mano sujetó bien en el
+        nivel~2 (\cod{nivel4.psi_agarre_rango}).
+  \item El giro se reparte entre los dos pasos ($-45/-45$ o $-60/-30$).
+  \item En el nivel~4, el prisma admite caras desviadas hasta 30$^\circ$.
+  \item Un agarre fallido se reintenta volviendo a mirar.
+\end{itemize}
+Con estos cambios, el modelo da plan en 24/24 casos con el cubo y 24/24 con el prisma (4 posiciones de la zona
+recomendada $\times$ 6 giros). \textbf{No se han probado en el robot.}

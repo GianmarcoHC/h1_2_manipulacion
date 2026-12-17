@@ -1,40 +1,57 @@
 \section{Métricas de desempeño}
 \label{sec:metricas}
 
-Métricas de la sección~9 del enunciado para la tirada del informe del nivel~1. Salen de \cod{resumen.json},
-\cod{supervisor.csv} (50~Hz) y \cod{registro.csv} de la carpeta de la tirada, y de la regla del operador.
+Métricas de la sección~9 del enunciado para las tiradas del informe. Salen de \cod{resumen.json}, de
+\cod{supervisor.csv} (50~Hz) y de \cod{registro.csv} de la carpeta de cada tirada, y en el nivel~1 también de la regla
+del operador. Cada carpeta trae además un \cod{metricas.json} con estos valores.
 
 \begin{table}[H]
 \centering
-\caption{Métricas de la tirada del informe del nivel 1 (robot real, 11 de diciembre de 2026).}
+\caption{Métricas de las tiradas del informe en el robot real. N1: \cod{nivel1_final_robot_20261211_035709};
+N2: \cod{nivel2_final_robot_20261217_090432}; N3: \cod{nivel3_parcial_robot_20261217_093536}.}
 \label{tab:metricas}
 \renewcommand{\arraystretch}{1.15}
-{\small
+{\footnotesize
 \rowcolors{2}{fila}{white}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.6cm}X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.0cm}YY}
 \toprule
-\textbf{Métrica} & \textbf{Valor} \\ \midrule
-Error de posición (regla), medio y máximo & $<$ 1~cm en las cuatro dianas (la regla no resolvió el
-milímetro) \\ 
-Dianas reconocidas / intentadas / tocadas a la primera & 4 / 4 / 4 \\ 
-Tiempo por diana & ${\sim}$60~s (245~s las cuatro) \\ 
-Pasos (huellas) & 0; desplazamiento máximo de una junta de la pierna: 0.02$^\circ$ \\ 
-Giro máximo del yaw de la IMU & 5.1$^\circ$, por deriva (1.35$^\circ$/min con las piernas quietas) \\ 
-Roll / pitch máximos & 0.72$^\circ$ / 0.12$^\circ$ \\ 
-Error de seguimiento máximo del brazo & 3.7$^\circ$ \\ 
-Fuerza máxima de contacto del índice & 42--91~gf \\ 
-Fuerza máxima por dedo en toda la tirada & izquierda: 249, 248, 218, 131, 114 y 0~gf; derecha: 243, 523, 239, 404,
-206 y 0~gf (meñique, anular, medio, índice, flexión y rotación del pulgar). Todas por debajo del corte de 1200~gf; los
-523~gf son del anular derecho, con el sensor desviado \\ 
-Contactos no previstos con la mesa & 0 \\ 
-Intervenciones del instructor o del operador & 0 \\ \bottomrule
+\textbf{Métrica} & \textbf{Nivel 1} & \textbf{Nivel 2} & \textbf{Nivel 3 (parcial)} \\ \midrule
+Error de posición (regla) & $<$ 1~cm en las 4 dianas (la regla no resolvió el milímetro) & --- & --- \\
+Reconocidos / intentados / a la primera / colocados & 4 / 4 / 4 / 4 dianas & 4 / 4 / 4 / 4 & 4 / 4 / 4 / 4 (más un trozo
+sin nombre, que no se coge) \\
+Tiempo por objeto & ${\sim}$60~s (245~s en total) & 125--144~s (610~s en total, con 39~s de cambio de bandejas) &
+118--144~s (556~s en total) \\
+Pasos & 0 (pierna 0.02$^\circ$) & 0 (pierna 1.6$^\circ$) & 0 (pierna 1.3$^\circ$) \\
+Giro máximo & 5.1$^\circ$ por la deriva de la IMU & 0.10$^\circ$ & 0.13$^\circ$ \\
+Roll / pitch máximos & 0.72 / 0.12$^\circ$ & 0.29 / 0.54$^\circ$ & 0.31 / 0.54$^\circ$ \\
+Seguimiento máximo del brazo & 3.7$^\circ$ & 5.3$^\circ$ & 6.0$^\circ$ \\
+Fuerza máxima por dedo (izquierda) & 249~gf (contacto: 42--91) & 764~gf (anular, al cerrar sobre el cubo) & 805~gf
+(índice, al cerrar sobre el cilindro) \\
+Contactos no previstos con la mesa & 0 & 0 que pararan la tirada & 0 que pararan la tirada \\
+Salidas seguras & 1, al terminar (deriva de la IMU) & 0 & 0 \\
+Intervenciones & 0 & Cambio de bandejas pedido por el programa & Cambio de bandejas; objetos movidos a propósito \\
+\bottomrule
 \end{tabularx}}
 \end{table}
 
-\paragraph{Ingeniería del software.} Arquitectura de la sección~5 con un bloque Cuerpo añadido; configuración separada
-en \cod{config/reto.yaml}; 59 pruebas automáticas sin robot; percepción probada sobre datos grabados
-(\cod{FuenteDataset}) con el mismo código que en vivo; herramientas para evaluar la detección sobre fotos etiquetadas
-(\cod{evaluar_deteccion.py}) y para medir el alcance del plan (\cod{mapa_plan.py}).
+La percepción contra la regla se midió en el nivel~1 para la cadena completa (cámara, calibración y brazo). En el
+gemelo, con la verdad conocida, el error de posición de los objetos fue de 0.13~cm de media y 0.43~cm de máximo
+(sección~\ref{sec:percepcion}). En los niveles~2 y~3 no se midió con regla, pero hay un dato indirecto: la mano llegó
+junto a cada objeto a menos de 0.5~cm de lo planificado, o se afinó con la cámara antes de cerrar, y los ocho agarres
+salieron al primer intento. Los pasos se cuentan por las juntas de las piernas, porque los pies no se marcaron con
+huellas. Con el robot sostenido por el Cuerpo, una pierna que se apartara más de 5$^\circ$ de su postura sería un paso,
+y el supervisor pararía.
 
-\paragraph{Reproducibilidad.} El apéndice~\ref{sec:reproducir} da los comandos y los ficheros para repetir la tirada:
+\paragraph{Ingeniería del software.}
+\begin{itemize}
+  \item Arquitectura de la sección~5, con un bloque Cuerpo añadido.
+  \item Configuración separada en \cod{config/reto.yaml}.
+  \item 59 pruebas automáticas sin robot (\cod{./pc.sh -m pytest tests/}).
+  \item Percepción probada sobre datos grabados (\cod{FuenteDataset}) con el mismo código que en vivo.
+  \item Herramientas para evaluar la detección sobre fotos etiquetadas (\cod{evaluar_deteccion.py}), medir el alcance
+        del plan (\cod{mapa_plan.py}), probar un agarre con la mano sola (\cod{nivel2.py --probar-agarre}) y ver en vivo
+        lo que ve el robot (\cod{ver_camara.py}).
+\end{itemize}
+
+\paragraph{Reproducibilidad.} El apéndice~\ref{sec:reproducir} da los comandos y los ficheros para repetir cada tirada:
 el código, la configuración exacta usada, la pose de la cámara (\cod{datos/camara_provisional.json}) y los registros.

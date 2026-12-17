@@ -16,8 +16,8 @@ Bloques e interfaces: `docs/INTERFACES.md`. Configuración separada: `config/ret
 
 ## 2. Desviaciones y seguridad (PDF §10)
 Tabla completa en `docs/CUMPLIMIENTO.md`. Puntos a declarar:
-1. rt/lowcmd + modo Debug en lugar de FSM 201 + rt/arm_sdk: con FSM 201 el robot daba pasos al mover los brazos (11
-   intentos de referencia). Autorizado por el instructor **[adjuntar la autorización]**.
+1. rt/lowcmd + modo Debug en lugar de FSM 201 + rt/arm_sdk: con FSM 201 la política reacciona a los brazos dando
+   pasos. Autorizado por el instructor **[adjuntar la autorización]**.
 2. Salida segura: congelar → **subir 10 cm → abrir** → espera → devolver (el PDF: abrir y luego subir). Abrir a 1 cm
    de la mesa hacía que los dedos golpearan el tablero (gemelo: 1152 gf).
 3. Corte a 1200 gf medidos; el programa reacciona antes (950 gf: suelta y reintenta) para no perder la tirada.
