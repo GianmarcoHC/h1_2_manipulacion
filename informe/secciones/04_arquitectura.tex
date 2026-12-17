@@ -104,6 +104,10 @@ Antes de arrancar escucha 1~s: si otro programa publica, no arranca. \\
 Manos (Modbus TCP) & \cod{pymodbus} a 192.168.124.211:6000 (izquierda): FORCE\_SET 1498, ángulo pedido 1486, ángulo
 medido 1546, fuerza 1582, borrar error 1004. Cada grupo de registros se lee por separado. \\ 
 Mando & En Debug el control de Unitree no atiende L2\,+\,B: el Cuerpo lo lee en \cod{rt/lowstate} y amortigua. \\ 
+Ganancias & Piernas kp 200 / 250 / 250 / 400 / 80 / 40 y kd 5 / 6 / 6 / 10 / 2 / 1 (cadera guiñada,
+cabeceo y alabeo, rodilla, tobillo pitch y roll); cintura kp 300, kd 5; brazos kp 120 (hombro y codo) y 60
+(muñeca), kd 3 y 1.5. El estabilizador de tobillos añade un par con la inclinación de la IMU: en pitch kp 100,
+kd 16 y ki 20 (el integral solo suma con la cuerda floja, con tope de 25~N\,m); en roll kp 50 y kd 8. \\ 
 Cámara y brazos (locales) & TCP 127.0.0.1:5556 para los fotogramas; UDP 127.0.0.1:5620 para prestar, mover y el latido. \\ \bottomrule
 \end{tabularx}}
 \end{table}
