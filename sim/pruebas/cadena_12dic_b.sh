@@ -3,7 +3,7 @@
 set -u
 R=$(cd "$(dirname "$0")/../.." && pwd); cd "$R"
 S=sim/pruebas/salida
-until [ -f $S/companeros2/FIN ]; do sleep 20; done
+until [ -f $S/alternativos2/FIN ]; do sleep 20; done
 mkdir -p $S/cubo_estrecha; rm -f $S/cubo_estrecha/FIN $S/cubo_estrecha/resultados.txt
 for s in 1 2 3 4; do
   ( r=$(timeout 900 ./pc.sh sim/pruebas/banco_ciclo.py $s --lados izquierda --objetos cubo --friccion 0.5 \

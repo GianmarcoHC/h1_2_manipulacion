@@ -14,8 +14,8 @@ que hay que responder con datos (§6). ✅ = cumplido y probado; 🟡 = hecho en
 | Percepción y planificación sin robot | ✅ dianas; objetos 80/80 | ❌ | Grabar los objetos reales (`grabar_dataset.py`) y probar `nivel2.py --solo-plan` sobre ellos |
 | Hito 3: simulacro + salida segura | ✅ tapar / giro, 6/6 con la izquierda | ❌ | Mano abriendo y cerrando en el aire; un movimiento a la pose de observación; tapar la cámara y `--simular-giro` |
 | Nivel 1 (8 pts) | ✅ izquierda 58/58, ≤ 1.5 cm | ❌ | Tiradas con regla (`metricas.py`) |
-| Nivel 2 (10 pts) | 🟡 izquierda, A y B: 7/8 colocados, 0 cortes (`docs/NIVEL2.md`) | ❌ | Tabla de los objetos reales; con la izquierda solo A y B (la derecha tiene el pulgar averiado) |
-| Nivel 3 (12 pts) | ❌ | ❌ | Dos manos; no es viable con la derecha sin pulgar |
+| Nivel 2 (10 pts) | ✅ ROBOT 17 dic: izquierda, A y B en 2 rondas, 4/4 al 1.er intento (`datos/informe/nivel2_final_robot_20261217_090432`) | ❌ | Tabla de los objetos reales; con la izquierda solo A y B (la derecha tiene el pulgar averiado) |
+| Nivel 3 (12 pts) | 🟡 PARCIAL robot 17 dic: solo izquierda, 4/4 a la vez con objetos movidos (`datos/informe/nivel3_parcial_robot_20261217_093536`) | ❌ | Dos manos; no es viable con la derecha sin pulgar |
 | Nivel 4 (mérito) | ❌ | ❌ | Orientación con el giro de la muñeca |
 
 ## 1. Seguridad (§10) — eliminatoria
@@ -35,7 +35,7 @@ que hay que responder con datos (§6). ✅ = cumplido y probado; 🟡 = hecho en
 | Salida segura ante paso, yaw > 5°, roll/pitch > 10°, choque, fuerza, cámara, mano, excepción, Ctrl+C | `reto/supervisor.py` (Hito 3) + vigilante de `cuerpo.py` | 🟡 probado en el gemelo (tapar, giro) |
 | Salida segura = congelar, **abrir**, **subir**, bajar el peso | Hacemos congelar, **subir 10 cm**, **abrir**, espera, devolver: abrir a 1 cm de la mesa hacía que los dedos golpearan el tablero (1152 gf en el gemelo, 8 dic) | ⚠️ orden cambiado a propósito |
 | Tirada interrumpida → explicarla con el registro | `eventos.csv`, `registro.csv`, `supervisor.csv` de cada programa | ✅ |
-| Solo rt/arm_sdk y Modbus; prohibido ReleaseMode y rt/lowcmd | **Usamos rt/lowcmd + ReleaseMode**: autorizado por el instructor (como al equipo anterior): con FSM 201 + arm_sdk el robot daba pasos en los 11 intentos del equipo anterior (`docs/INTERFACES.md`) | ⚠️ AUTORIZADO, tenerlo por escrito |
+| Solo rt/arm_sdk y Modbus; prohibido ReleaseMode y rt/lowcmd | **Usamos rt/lowcmd + ReleaseMode**: autorizado por el instructor: con FSM 201 + arm_sdk el robot daba pasos en los 11 intentos de referencia (`docs/INTERFACES.md`) | ⚠️ AUTORIZADO, tenerlo por escrito |
 | No modificar ~/robotics40; carpeta propia | Todo en `~/retos_Pastor_Humpiri/manipulacion` | ✅ |
 
 **Lo que hay que llevar al instructor:** (1) la autorización de rt/lowcmd por escrito; (2) el orden subir→abrir de la

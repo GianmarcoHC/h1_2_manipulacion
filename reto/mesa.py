@@ -1,7 +1,7 @@
 """Medir la mesa con la camara (Hito 1, PDF §6.1.2): plano del tablero, marco de la mesa y lo que ve la camara.
 
 Metodo (codigo propio; la idea de usar el plano de la profundidad y los ArUco de las esquinas es la del PDF y la
-del equipo anterior):
+de referencia):
   1. Profundidad -> nube de puntos en el marco optico (intrinsecos del fotograma).
   2. Plano del tablero: RANSAC + minimos cuadrados, solo con los puntos que, con la pose de la camara, caen a
      +-`banda_m` de la altura esperada de la mesa (asi el suelo, los brazos o la pared no compiten).
@@ -60,6 +60,23 @@ CAMARA_PROVISIONAL = "camara_provisional.json"     # en datos/ (el robot solo es
 POSES = ("nominal", "referencia", "provisional", "calibracion")
 
 
+def a_mesa_medida(cfg, xy, med):
+    """Un punto de la mesa (config, marco nominal del torso) llevado a donde la camara ve la mesa (med: Medida)."""
+    if med is None or getattr(med, "centro", None) is None:
+        return tuple(xy)
+    esc = cfg["escena"]
+    c0 = np.array([X_PECHO + esc["d_borde_mesa"] + esc["mesa"]["largo_x"] / 2, 0.0])
+    g = np.radians(med.yaw_deg or 0.0)
+    Rg = np.array([[np.cos(g), -np.sin(g)], [np.sin(g), np.cos(g)]])
+    return tuple(np.asarray(med.centro) + Rg @ (np.asarray(xy) - c0))
+
+
+def centro_tablero(cfg, med=None):
+    """Centro del tablero en el torso (el medido si hay medida; si no, el de la config)."""
+    esc = cfg["escena"]
+    return a_mesa_medida(cfg, (X_PECHO + esc["d_borde_mesa"] + esc["mesa"]["largo_x"] / 2, 0.0), med)
+
+
 def pose_camara(cfg, cual="nominal", x_puntera=None):
     """Con la correccion mano-ojo (camara.correccion_torso_m: traslacion en el torso, medida tocando la mesa en el
     robot) sumada a t, SOLO en la provisional (la que usa el robot hasta el Hito 2)."""
@@ -72,12 +89,12 @@ def pose_camara(cfg, cual="nominal", x_puntera=None):
 
 def _pose_camara(cfg, cual="nominal", x_puntera=None):
     """(R, t) marco optico -> torso. "nominal": la del PDF §3 (config camara); "referencia": la calibrada por el
-    equipo anterior (config camara.referencia_equipo_anterior), solo para comparar; "provisional": la del Hito 1
+    referencia (config camara.referencia_aruco), solo para comparar; "provisional": la del Hito 1
     (plano + regla, datos/camara_provisional.json, la escribe herramientas/medir_mesa.py --regla)."""
     if cual == "nominal":
         return geometria.pose_camara_nominal(cfg, x_puntera)
     if cual == "referencia":
-        r = cfg["camara"]["referencia_equipo_anterior"]
+        r = cfg["camara"]["referencia_aruco"]
         return np.array(r["R"], float), np.array(r["t"], float)
     if cual == "provisional":
         import json

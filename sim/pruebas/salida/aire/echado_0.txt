@@ -1,0 +1,2 @@
+programa salio 1
+registro: datos/nivel2_20261212_002325_sim_d7

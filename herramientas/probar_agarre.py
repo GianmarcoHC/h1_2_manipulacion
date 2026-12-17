@@ -64,7 +64,7 @@ def linea():
 
 def calibrar_vacio(m, a, ag, fuerza, c):
     """Cierra 3 veces en el AIRE (sin objeto) con la preforma, el cierre, la fuerza y la velocidad de ese objeto: el
-    angulo donde se para cada dedo (tope) y su fuerza (residuo). Equipo anterior (robot, nov 2026): con el pulgar
+    angulo donde se para cada dedo (tope) y su fuerza (residuo). referencia (robot, nov 2026): con el pulgar
     enfrente, el indice choca con su punta y se para a ~450-500 con ~200 gf: sin esto, 'lleno' sin objeto."""
     import json
     input("CALIBRAR EN VACIO: la mano cerrara 3 veces en el aire. Que no haya nada entre los dedos. Enter: ")

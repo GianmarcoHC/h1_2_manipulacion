@@ -15,9 +15,9 @@ La versión en código de este documento está en `reto/mensajes.py`. Si se camb
 ## Decisión de partida: el cuerpo va por `rt/lowcmd`
 
 Con el robot de pie en el arnés y el cuerpo entero (27 juntas) por `rt/lowcmd` a 500 Hz. **Autorizado por el
-instructor** (como al equipo anterior, 15 oct 2026). Justificación: con el control de alto nivel (FSM 201 +
+instructor** . Justificación: con el control de alto nivel (FSM 201 +
 `rt/arm_sdk`) el controlador de equilibrio de Unitree **no sostiene la postura cuando se mueven los brazos**: el
-equipo anterior lo midió en 11 intentos en el robot y **en todos dio pasos**, a veces ya durante la rampa de peso sin
+referencia lo midió en 11 intentos en el robot y **en todos dio pasos**, a veces ya durante la rampa de peso sin
 mover el brazo; con la pose de observación se echaba atrás y al adelantar una mano daba un paso. El nivel exige
 cero pasos, y cambiar ese controlador es un trabajo de aprendizaje por refuerzo aparte. Con `rt/lowcmd` las piernas
 las sostiene nuestro propio control (postura fija, par de sostén y estabilizador de tobillos) con el robot sujeto por

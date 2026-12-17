@@ -1,0 +1,34 @@
+[   0.1s] cuerpo: prestados True, de pie True, congelado False
+[   0.1s] manos conectadas: izquierda, derecha
+1797111105.764100 [7]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[   0.6s] -> MIRAR
+[   0.6s] EN EL AIRE: prisma ECHADO (eje a 0 grados) virtual en (0.40, +0.12), mesa virtual a z -0.079 del torso (sin camara); mano izquierda
+[   1.6s] -> PLANIFICAR
+[   2.0s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -80 (relevo: psi -80); holgura de paso 17.5 cm (0.4 s)
+[supervisor    1.5s] vigilando desde aqui: yaw +3.73 grados, camara 5 fotogramas, giro por la mesa no (piernas + IMU)
+[   2.1s] -> PLANIFICAR (prisma)
+[   2.4s]   plan prisma: mano izquierda, dedos 30 grados abajo, psi -80 (relevo: psi -80); holgura de paso 17.5 cm (0.3 s)
+[   2.4s] -> PREFORMA (prisma)
+[   4.1s] -> APROXIMAR (prisma)
+[   4.1s] prisma: mano izquierda sobre el sitio del objeto (8.0 s)
+[  13.8s] -> BAJAR (prisma)
+[  13.8s] prisma: bajando (en el aire) (8.0 s)
+[  23.4s] -> COLOCAR (prisma)
+
+>>> Pon prisma entre los dedos COMO SI ESTUVIERA EN LA MESA (apoyado en tu mano, como si fuera el tablero) y pulsa Enter: la mano cierra. [  23.4s] -> CERRAR (prisma)
+[  30.0s] EN EL AIRE prisma: al cerrar NO agarrado: angulos [0, 0, 0, 0, 0, 0] fuerzas [8, -6, 9, -2, 7, -3] gf -> pulgar NO, 0 dedos con algo
+>>> Pon tu mano DEBAJO del objeto y pulsa Enter: la mano abre. [  30.0s] -> ABRIR (prisma)
+[  32.0s] -> RETIRAR (prisma)
+[  32.0s] prisma: subiendo sin el objeto (16.0 s)
+[  53.9s] -> ESPERA (prisma)
+[  53.9s] brazos a la pose de espera (8.0 s)
+[  69.7s] EN EL AIRE prisma (izquierda): no agarrado; fuerza max por dedo [13, 15, 15, 13, 14, 14] gf
+[  69.7s] -> FIN
+[  69.7s] brazos a la pose de espera (8.0 s)
+[  88.3s] brazos devueltos al operador
+[  89.3s] gemelo: cubo -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  89.3s] gemelo: esfera -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  89.3s] gemelo: cilindro -> NO colocado: a (-31.6, -163.7) cm del centro de B2, inclinado 0 grados, velocidad 0.000 m/s
+[  89.3s] gemelo: prisma -> NO colocado: a (-21.3, -129.3) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+[  89.3s] gemelo (arbitro): pie movido 0.0 cm, giro 0.18 grados, fuerza de dedo 19 gf, contactos no previstos 0
+Registro en /home/utec/unitree_scripts/reto_manipulacion/datos/nivel2_20261212_163145_sim_d7

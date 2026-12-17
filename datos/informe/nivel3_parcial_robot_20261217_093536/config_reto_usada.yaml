@@ -1,0 +1,531 @@
+# Configuracion del reto de manipulacion (R40-RT-H1_2-0002).
+# Regla: ningun numero de este fichero se escribe tambien en el codigo. El codigo lo lee con
+# reto/config.py. Lo que se mida en el robot se cambia AQUI y se anota en docs/BITACORA.md.
+
+# --- Red: igual codigo en simulador y robot, solo cambia esto -------------------------------
+red:
+  sim:   {dominio: 1, interfaz: lo}     # unitree_mujoco en la laptop
+  robot: {dominio: 0, interfaz: eth0}   # en el PC del robot (cable interno)
+  manos:
+    izquierda: 192.168.124.211          # al reves que en la doc de Unitree (PDF §7)
+    derecha:   192.168.124.210
+    puerto: 6000
+    # Manos MONTADAS en el robot: solo esas se conectan y se usan (nivel 1, calibracion, comprobar). 8 dic 2026:
+    # la derecha la desmontaron para arreglar el pulgar -> [izquierda]. Cuando vuelva: [izquierda, derecha].
+    conectadas: [izquierda, derecha]   # 9 dic: las dos (la derecha con el pulgar averiado: agarre propio). Solo izquierda: [izquierda]
+
+# --- Frecuencias (Hz) ------------------------------------------------------------------------
+frecuencias:
+  lowcmd: 500          # hilo que escribe rt/lowcmd (cuerpo entero)
+  supervisor: 50
+  registro: 50         # minimo que pide el PDF (§5)
+
+# --- Limites de seguridad: PDF del reto §10 (no se pueden relajar, solo endurecer) -----------
+# 11 dic: con el anular derecho arreglado, la pinza lateral derecha cierra los CUATRO dedos (cerrar [0,0,0,0,1000,1000];
+# banco rozamiento 0.5: esfera 6/6 y cilindro 2/6, igual que con dos; en el real, mas dedos = mas sujecion)
+# Ajustes por mano real (11 dic, herramientas/probar_dedo.py): el ANULAR derecho (DOF 1) lee ~350 gf de fuerza moviendose
+# en vacio (los demas dedos 50-120): con FORCE_SET 300 se paraba en 950-970 ("no llega a senalar"); con 800 cierra
+# hasta 0. Minimo de FORCE_SET para ese dedo (el tope sigue siendo seguridad.force_set_max_gf).
+manos_ajuste:
+  # sin_ordenes: DOF que nunca reciben angulo (-1). Pulgar derecho (4 flexion, 5 giro) atorado: no tocarlo (11 dic)
+  derecha: {force_set_min: [0, 650, 0, 0, 0, 0], sin_ordenes: [4, 5]}
+
+seguridad:
+  duracion_min_movimiento_s: 8.0     # y nunca menos que la minima medida en la curva de pasos (§6.3)
+  velocidad_articular_max: 0.5       # rad/s
+  kp_brazo_max: 150.0
+  force_set_max_gf: 800              # por dedo, escrito antes de cada cierre
+  corte_fuerza_gf: 1200              # fuerza medida que dispara la salida segura
+  yaw_max_deg: 5.0                   # giro del cuerpo desde el inicio de la tirada
+  roll_pitch_max_deg: 10.0
+  palabra_confirmacion: MOVER        # hay que teclearla antes de mover nada (§10)
+  dt_tope_s: 0.05                    # "reloj real": avance maximo del tiempo por vuelta
+
+# --- Escena (medidas del PDF §4; la distancia d se elige en el Hito 1) -----------------------
+escena:
+  mesa: {largo_x: 0.50, ancho_y: 0.80, alto: 0.86}   # tablero 80x50 cm, a 86 cm (MEDIDO 8 dic: 50x80x86, labio 2 cm)
+  # Colores (r g b, 0-1). La mesa REAL es NEGRA (el PDF dice blanco mate): importa para la camara virtual.
+  color_mesa: [0.07, 0.07, 0.07]
+  zona_visible: false            # la zona de recogida en verde en el gemelo (en la mesa real no esta pintada)
+  # Dianas del nivel 1 como las de la mesa real: dos tiras de cinta masking cruzadas a 90 grados.
+  # Medidas en la mesa real: 6 dic cinta de 2.4 cm y tiras de 10 cm; 8 dic (las de ahora): 2 cm de ancho, tiras de 5 cm.
+  diana: {ancho_cinta: 0.02, largo_tira: 0.05, color: [0.90, 0.86, 0.74]}
+  d_borde_mesa: 0.17                                 # 8 dic: la mesa real se fijo a 17 cm (limite del muslo; mejor alcance con una mano). Rango 0.10-0.35
+  zona_recogida: {x: 0.25, y: 0.40}                  # 40x25 cm, centrada en el tablero
+  prisma_de_pie: true          # gemelo: el prisma DE PIE (4 x 4 x 10 cm de alto), como lo ponen en el robot (11 dic)
+  # Bandejas: dos a cada lado, centro a 30 cm de la linea media (PDF). La x no la fija el PDF: se elige por alcance
+  # (Hito 1, mapa del 7 dic): en la linea y = +-0.30 la mano de su lado llega con la palma abajo hasta x = 0.55
+  # (con cualquier d) -> B y D en 0.53 (2 cm de margen); A y C 16 cm mas cerca. En el marco del torso.
+  bandeja: {lado: 0.12, borde: 0.045, y_centro: 0.30, x_cerca: 0.37, x_lejos: 0.53}
+  # Bandejas REALES (10 dic): cada una del color de su objeto, 12.5 x 12.5 (se deja lado 0.12) y alto distinto:
+  # blanca (cubo) 3.5 cm, naranja (prisma) 2.5, azul (cilindro) 4.5, roja (esfera) 4.5. La altura va con el OBJETO
+  # (su bandeja es la de su color, este donde este: nivel2.bandejas). borde: la mayor, para lo que no sabe de quien es.
+  bandeja_por_objeto:
+    cubo: {alto: 0.035, rgba: "0.95 0.95 0.95 1"}
+    prisma: {alto: 0.025, rgba: "0.95 0.45 0.05 1"}
+    cilindro: {alto: 0.045, rgba: "0.10 0.30 0.85 1"}
+    esfera: {alto: 0.045, rgba: "0.85 0.10 0.10 1"}
+  # Carrito real (negro, con labio y asas; el PDF dice tablero liso). Medidas de REFERENCIA:
+  # labio de ~2.5 cm alrededor, asas laterales hasta ~15 cm sobre el tablero a +-0.47 m del eje. VERIFICAR con
+  # regla. Son obstaculos para el antebrazo: entran en el gemelo y en el mapa de alcance. carrito: false = tablero liso.
+  # MEDIDO 8 dic: asas de ~48 cm de largo, su centro a 50 cm del centro de la mesa, 10 cm sobre el tablero, 4 cm de
+  # diametro. El tablero tiene 6 recuadros moldeados de 18 x 20 cm (24 cm entre centros): no se modelan (no influyen).
+  carrito: {activo: true, labio_alto: 0.02, labio_grosor: 0.01, asa_y: 0.50, asa_alto: 0.10, asa_radio: 0.02}
+  # Marcadores ArUco de las cuatro esquinas del tablero (PDF §3: 4 cm, diccionario 4x4). Diccionario 4X4_50: con
+  # el 4X4_250 la referencia tuvo un falso ID. Centro de cada marcador a `desde_borde` de los dos bordes del
+  # tablero (por dentro del labio). IDs: ver `ids` abajo (la mesa real: 4 y 2 al fondo).
+  aruco:
+    diccionario: DICT_4X4_50
+    lado: 0.06                  # m, el cuadrado negro (sin el margen blanco). MEDIDO 8 dic: 6 cm (papel 7 cm)
+    margen: 0.083               # margen blanco alrededor, en fraccion del lado: (7 - 6) / 2 / 6
+    desde_borde: 0.045          # m, del centro del marcador a cada borde del tablero
+    # 8 dic, mesa real vista por la camara: al fondo el 4 (izq) y el 2 (der). En la mesa real SOLO hay esos dos (no hay
+    # cercanos). Si se pegan mas: cercana_izq / cercana_der con su ID.
+    ids: {lejana_izq: 4, lejana_der: 2}
+  # Solo para el gemelo: la mesa mal colocada (para probar medir_mesa / colocar_mesa). En la mesa real, 0.
+  mesa_colocacion: {dx: 0.0, dy: 0.0, yaw_deg: 0.0}
+
+# --- Cinematica (fase C) ------------------------------------------------------------------------
+cinematica:
+  # Punto de agarre (TCP) en el marco de la ultima junta de la muneca (wrist_yaw_link): x hacia los dedos.
+  # Entre los dedos y el pulgar; provisional, se ajusta cuando se mida la mano.
+  tcp_izquierda: [0.20, -0.04, 0.02]
+  tcp_derecha:   [0.20,  0.04, 0.02]
+  # Yema del indice estirado (nivel 1), en el marco de wrist_yaw_link: la ultima falange llega a x = 0.268, esta en
+  # z = 0.021..0.034 y su cara de la palma en y = -0.008 (izq) / +0.008 (der) (malla del modelo oficial, 7 dic).
+  tcp_indice_izquierda: [0.258, -0.008, 0.0275]
+  tcp_indice_derecha:   [0.258,  0.008, 0.0275]
+  margen_limites: 0.05          # rad que se dejan sin usar en cada limite de junta (como caja_cuadrado.py)
+  error_posicion_max: 0.005     # m: por encima, la IK no ha llegado
+  error_angulo_max_deg: 5.0
+  # Altura de la pelvis sobre el suelo con el robot de pie. Con rt/lowcmd la DECIDE la postura en que se fijan
+  # las piernas (fase D). Con la postura de pie de FSM 201 (rodillas a 39.5 grados, de referencia)
+  # sale 0.979 m (herramientas/altura_pelvis.py). Con las piernas rectas seria 1.028. Verificar en el robot.
+  altura_pelvis: 0.98
+  # Postura de pie de FSM 201 (piernas izq 0-5, der 6-11 y cintura, grados), de referencia el
+  # 2026-10-13 y hecha simetrica (su config/manipulacion.yaml). Se verifica en este robot con grabar_estado.py.
+  postura_pie_deg: [-0.7, -23.9, -1.5, 39.5, -21.5, -2.0, 0.7, -23.9, 1.5, 39.5, -21.5, 2.0, 0.0]
+
+# --- Camara D435i: punto de partida (PDF §3), medido en el reto del seguidor de linea --------------
+camara:
+  # Correccion mano-ojo (robot 10-11 dic): tocando la mesa, la yema MEDIDA quedaba 3.5-4.3 cm (7 contactos, media 3.9)
+  # SOBRE la mesa que ve la camara: la mesa real esta 3.9 cm mas arriba. Se suma a t (no a la nominal ni la de referencia)
+  # 11 dic, 2a tirada con la z corregida: tocaba bien de altura pero 1-4 cm hacia el robot y a la derecha (regla del
+  # operador) mientras la yema medida decia +0.4 x, +2 y: la camara pone las cruces ~2.7 cm mas cerca y ~4.5 cm mas a
+  # la derecha de donde estan (media de 4 cruces; dispersion ~1 cm). x e y anadidos:
+  # 3a tirada con [0.027, 0.045]: se paso, ~2 cm al reves (lejos e izquierda) en dianas 0 y 1, 1 cm en la 3 -> -1.2 en x e y
+  correccion_torso_m: [0.015, 0.033, 0.039]
+  altura_suelo: 1.66            # m, de pie
+  inclinacion_torso_deg: 52.3   # bajo la horizontal, respecto del torso
+  roll_deg: -0.67
+  # x de la camara en el torso. Antes salia de "la puntera 2 cm por detras de la vertical de la camara" (reto del
+  # seguidor): daba 0.21-0.27 m segun la postura, POR DELANTE del pecho (0.074): imposible. La cara de la cabeza
+  # en la malla del torso esta en x = 0.125 a la altura de la camara (z 0.68-0.70); la camara, detras del cristal,
+  # ~0.11. La referencia la calibro en 0.101 (7 dic 2026). La verdad: calibracion del Hito 2.
+  x_torso: 0.11
+  ancho: 640
+  alto: 480
+  fps: 30
+  puerto: 5556                  # servidor de camara (camara_servidor.py), solo en 127.0.0.1
+  fx: 604.1
+  fy: 603.6
+  cx: 321.3
+  cy: 236.4
+  # Pose de la camara de REFERENCIA (calibracion con los ArUco de las manos, 2026-10-17, 32 poses,
+  # 1.7 mm): solo como REFERENCIA para comparar con la nominal de arriba (difieren ~10 cm en x y ~4 grados).
+  # T_torso_color: columnas = ejes x, y, z del marco optico en el torso; ultima = posicion (m).
+  referencia_aruco:
+    R: [[-0.0090848, -0.7491474, 0.662341], [-0.9993911, 0.0291181, 0.0192265], [-0.0336896, -0.661763, -0.7489557]]
+    t: [0.1011471, 0.0292375, 0.6974092]
+
+# --- herramientas/comprobar.py: umbrales de la comprobacion antes de cada tirada -------------------------
+comprobar:
+  lowstate_hz_min: 100          # en el robot ~500; en el gemelo ~250
+  mode_machine: 6
+  temperatura_motor_aviso: 60   # C
+  temperatura_motor_falla: 75
+  bateria_aviso: 30             # % (SOC)
+  bateria_falla: 15
+  inclinacion_aviso_deg: 10
+  camara_edad_max_s: 0.5
+  profundidad_valida_min: 0.5   # fraccion de pixeles con profundidad
+
+# --- Cuerpo (fase 1, Hito 0): el robot de pie en el arnes por rt/lowcmd ----------------------------------------
+# Orden por pierna: cadera yaw, cadera pitch, cadera roll, rodilla, tobillo pitch, tobillo roll.
+# Ganancias de partida: las que manda el control interno de FSM 201 (leídas en el robot: cadera 250,
+# rodilla 400, tobillo 80/40), con kd algo mas bajo. Brazos: kp <= 150 (PDF §10).
+cuerpo:
+  hz: 500                       # en la laptop Python llega a ~100-200 (reloj real)
+  kp_pierna: [200, 250, 250, 400, 80, 40]
+  kd_pierna: [5, 6, 6, 10, 2, 1]
+  kp_cintura: 300
+  kd_cintura: 5
+  kp_brazo: [120, 120, 120, 120, 60, 60, 60]   # 10 dic robot: 80/40 -> 120/60 (el brazo real se quedaba 2-5 grados atras y a tirones). Tope kp_brazo_max 150
+  kd_brazo: [3, 3, 3, 3, 1.5, 1.5, 1.5]       # 10 dic: x1.5 con el kp (antes 2 y 1)
+  kd_amortiguar: 3              # solo si el lazo falla: amortiguacion de emergencia con este kd
+  t_soltar_s: 0.5               # amortiguar POR PARADA O FALLO (L2+B, [a], excepcion...): kp y par a 0 en este tiempo
+                                # (queda el kd). Corto a proposito: que no siga empujando con la orden que fallo
+  t_soltar_fin_s: 5.0           # al TERMINAR normal (q: colgado, brazos en la pose de soltar): rampa de salida >= 5 s
+                                # como pide el PDF §10 (la referencia, con rt/lowcmd: 3 s normal y 0.5 por fallo)
+  gravedad_brazos: 1.0          # 1 = compensar el peso de los brazos con las masas del URDF; 0 = no
+  sosten_filtro_s: 0.0          # 0 = el sosten usa la inclinacion instantanea. Filtrada (2 s) desestabiliza con estas
+                                # ganancias (gemelo 6 dic: 18° en segundos); la referencia la filtraba (kp 300)
+  t_toma_s: 3                   # kp de 0 a 1 sosteniendo la postura medida. Los 12 s del PDF son para rt/arm_sdk
+                                # (la politica de Unitree daba pasos con una entrada rapida); aqui el robot esta
+                                # COLGADO y no hay politica: 3 s como se hace con rt/lowcmd
+  t_postura_s: 10               # de la postura colgada a la de pie (minima sacudida)
+  # Dos poses de brazos (grados, 14: izquierdo 13-19 y derecho 20-26). En el H1-2 el codo a 0 es la L (antebrazo
+  # adelante, horizontal) y a ~80 el antebrazo cuelga vertical. Distancias medidas en el gemelo, de pie (6 dic).
+  # POSE DE ESPERA: [t] y [v] van aqui. L con el antebrazo 15 grados arriba y el hombro abierto 10: por encima de la
+  # mesa (21 cm del tablero, 16 de los objetos) y lejos del cuerpo (11 cm). De aqui salen y aqui vuelven los
+  # movimientos del reto. La L con todo a 0 quedaba a 6 cm de un objeto y a 6 de la cadera.
+  pose_espera_brazos_deg: [0, 10, 0, -15, 0, 0, 0,  0, -10, 0, -15, 0, 0, 0]
+  # POSE DE SOLTAR: la salida segura [q] va aqui y despues amortigua. Codo 60 y hombro abierto 10, como la "pose
+  # segura neutral" del curso: al soltar, el antebrazo baja solo ~20 grados, frenado, y queda a 8.5 cm de la cadera
+  # (con codo 80 / hombro 5, la referencia, a 0.5 cm). PERO las manos bajan hasta la altura de la mesa
+  # (a 5 cm de una pata): ANTES DE SALIR HAY QUE RETIRAR LA MESA.
+  # Las piernas NO se mueven al salir: estirarlas alarga ~5 cm y los pies vuelven a tocar el suelo (gemelo, 6 dic);
+  # al soltar cuelgan solas, frenadas por el kd.
+  pose_soltar_brazos_deg: [0, 10, 0, 60, 0, 0, 0,  0, -10, 0, 60, 0, 0, 0]
+  carga_salir: 0.20             # [q] solo con la carga estimada de los pies por debajo de esto (colgado). 11 dic: 0.15 -> 0.20 (la estimacion marca 15-20 % colgando)
+  tara_max: 0.15                # la tara (al terminar [t]) solo si la carga estimada sin tara es menor que esto: si
+                                # no, los pies ya tocan el suelo (en el gemelo, normal: +-0.05; con los pies al 48 %: 0.58)
+  tara_min: -0.40               # ...y mayor que esto. NEGATIVA = menos que colgado: los pies NO pueden estar apoyados,
+                                # es desfase del par medido. Robot real 8 dic, colgado: -0.18 estable (antes se
+                                # rechazaba por |valor| > 0.15). Mas negativo que esto: algo raro (sensor, postura)
+  t_carga_s: 5                  # rampa del par de sosten de "colgado" (0) a "de pie" (1)
+  timeout_lowstate_s: 0.1       # sin rt/lowstate durante esto -> CONGELAR (estabilizador sigue, sin integral; manda la
+                                # ultima consigna: los brazos no caen). El operador decide: [c] o [a]
+  lowstate_callado_amortiguar_s: 3  # si el silencio dura mas que esto: AMORTIGUA (parada de emergencia; usuario 7 dic).
+                                    # Antes, congelado: tiempo para que el operador reaccione. 0 = nunca
+  # Vigilante del cuerpo (cada vuelta del lazo). Inclinacion maxima: seguridad.roll_pitch_max_deg (PDF §10).
+  vigilante:
+    error_max_rad: 0.25         # una junta a mas de esto de su consigna...
+    error_tiempo_s: 0.3         # ...durante este tiempo -> congelar (choque o motor que no sigue)
+    dt_aviso_s: 0.05            # vuelta del lazo mas larga que esto -> se cuenta (y se registra)
+    lazo_lento_factor: 0.8      # de pie, si el lazo va por debajo de 0.8 x hz pedido (periodo filtrado)...
+    lazo_lento_s: 0.5           # ...durante esto: estabilizador fuera + congelar (RECUPERABLE: [c], polipasto, [n], [e]).
+                                # Con el lazo lento el estabilizador empuja tarde y el balanceo crece (gemelo 7 dic)
+    lazo_filtro_s: 0.3          # filtro del periodo real del lazo (s)
+    margen_limites_rad: 0.05    # las consignas se recortan a los limites del URDF menos esto
+  # NIVELAR [n]: de pie, pies apoyados, quieto, ANTES de [e]. Mide el desfase de la IMU (lo que marca de mas respecto
+  # a la inclinacion que dan las juntas con los pies planos) y lo suma a la referencia del estabilizador.
+  # (referencia: con la postura de FSM 201 el modelo dice ~6 grados de pitch y la IMU del robot marca ~0)
+  nivelar:
+    t_s: 2.0                    # segundos de medida (media)
+    giro_max_dps: 3.0           # si el giro de la IMU pasa de esto, el robot se movia: repetir
+    oscilacion_max_deg: 0.3     # desviacion tipica maxima del desfase durante la medida
+    dif_pies_max_deg: 1.5       # el pitch que da cada pie: si difieren mas, uno no esta plano
+    desfase_max_deg: 8.0        # un desfase mayor es sospechoso (pies no planos, IMU mal): no se acepta
+  estabilizador:
+    kp: 100                     # N m/rad en cada tobillo (pitch); probado en el gemelo con brazos y empujon
+    kd: 16                      # N m s/rad. Con 8 balanceaba 1-2° pico a pico (0.5 Hz); con 16, 0.1-0.3° (gemelo, 6 dic)
+    ki: 20                      # N m/(rad s). Quita el error fijo (sesgo del tobillo: 2.7° con ki 0). 30+ con kd 8
+                                # balanceaba y 50 era inestable. Referencia: ~30 en el robot real
+    tope_integral: 25           # N m: maximo del termino integral (anti-windup)
+    integral_carga_min: 0.75    # el integral solo suma con la carga estimada de los pies >= esto (cuerda casi floja).
+                                # No 0.9: con las imperfecciones la estimacion da 0.86 con los pies al 100 %
+    aviso_cuerda: 0.7           # de pie, con la carga estimada por debajo de esto: aviso "la cuerda lleva peso"
+    filtro_carga_s: 0.5         # la carga que decide apagar el estabilizador y congelar el integral, filtrada (s)
+    factor_roll: 0.5            # el roll usa kp y kd por este factor, en el tobillo roll
+    tope_par: 50                # N m: maximo que suma el estabilizador en cada tobillo
+    carga_min: 0.4              # [e] solo con los pies llevando entre carga_min y carga_max del peso
+    carga_max: 0.9              #   (cargados, pero con la cuerda aun sosteniendo algo)
+    carga_apagar: 0.35          # de pie, si la carga estimada baja de esto (colgando): estabilizador fuera
+    tope_tobillo_total: 50      # N m: par total del tobillo pitch (sosten + estabilizador); el roll, 0.6 de esto
+
+# --- Brazos prestados (reto/brazos.py): arnes.py presta los brazos a un programa del reto por UDP local --------
+brazos:
+  puerto: 5620                  # en el gemelo se suma dominio - 1
+  latido_s: 2.0                 # si el programa calla esto, los brazos se detienen y vuelven al operador
+
+# --- Nivel 1: tocar dianas con la yema del indice (herramientas/nivel1.py; reto/dianas.py, reto/tocar.py) -----
+nivel1:
+  alto: 0.06                    # 11 dic: otra vez 0.06 (con la altura corregida ya no toca antes; menos bajada = menos deriva). 10 dic: 0.10. m: la yema baja desde aqui sobre cada diana (y vuelve aqui)
+  hundir: 0.02                  # m: el descenso apunta hasta aqui por debajo del tablero; se para al tocar
+  hundir_min: 0.006             # m: al limite del alcance, el fondo puede quedarse en esto
+  holgura: 0.02                 # m: resto de la mano y brazo sobre el tablero en el contacto (1.5: el meñique rozaba)
+  holgura_camino: 0.06          # 10 dic robot: 0.03 -> 0.06 (el brazo real va mas bajo que la consigna?)... m: el brazo sobre el tablero al ir a cada diana
+  desvio_max: 0.002             # m: la yema, como mucho a esto de la vertical de la diana al bajar
+  pasos_bajada: 12              # 10 dic: 6 -> 12 (tramos mas cortos, bajada mas suave)... puntos de paso por IK en la bajada (recta)
+  t_ir_s: 12.0                  # 10 dic, primer dia en el robot: el doble (PDF). Antes 8.0; duracion de ir a cada diana (minimo de seguridad: 8 s)
+  t_bajar_s: 12.0               # primer dia: el doble. Antes 8.0; duracion de la bajada entera (alto -> hundir): la yema llega a la mesa al ~75 %
+  t_subir_s: 12.0               # primer dia: el doble. Antes 8.0
+  # Contacto: lo detecta la propia mano. Con cualquiera de los dos.
+  umbral_tactil: 15             # unidades crudas por encima del reposo en algun taxel de la yema o la punta del indice
+  umbral_tactil_suma: 75        # o la suma de todos (yema + punta) por encima del reposo: menos ruido, ve toques suaves
+                                # (gemelo: ruido de la suma ~19, umbral = 4 sigma; un toque de 20 gf suma ~90). SIN calibrar en la mano real
+  umbral_fuerza_gf: 10          # |FORCE_ACT del indice - reposo| (BAJA al tocar con el indice estirado: referencia,
+                                # robot, nov 2026: -6 a -121 gf; quieto varia 0-1 gf), en `persistencia` lecturas seguidas
+  persistencia: 3
+  usar_tactil: false            # el tactil NO responde por Modbus TCP en el robot (referencia): solo la fuerza
+  limite_posicion_m: 0.010      # respaldo: la yema MEDIDA 1 cm bajo el plano de la mesa -> parar (por si la fuerza no lo nota)
+  # Desfase medido de cada brazo (yema real - yema del modelo, m), 11 dic con regla: la derecha tocaba ~4 cm a la
+  # izquierda (y +) de la cruz cuando el modelo decia -1 a -2 cm; la izquierda < 1 cm. Se apunta a la cruz menos esto
+  correccion_mano_m: {derecha: [-0.006, 0.028, 0.0]}   # 2a vuelta: con 0.040 tocaba 1-1.5 cm a la derecha
+  corregir_retraso: true       # robot 11 dic: sobre la diana, medir cuanto se queda atras el brazo (1-4 cm) y corregirlo
+  t_corregir_s: 8.0
+  umbral_otros_dedos_gf: 200    # 11 dic: un dedo doblado (no el indice) que sube esto al bajar tambien es contacto
+  corregir_cerca_m: 0.02        # 11 dic: segunda correccion a 2 cm de la mesa (el brazo se desvia al bajar)
+  retraso_min_m: 0.004
+  retraso_max_m: 0.06
+  correccion_altura_mesa_m: 0.0 # la D435i pone la mesa ~10 mm BAJA (referencia): medirla tocando y ponerla aqui
+  fuerza_max_gf: 300            # PDF nivel 1: contacto <= 300 gf. Por encima: detener y subir ya
+  force_set_gf: 300             # FORCE_SET de los dedos al formar "senalar" (PDF §5: siempre antes de cerrar)
+
+# --- Hito 2: calibracion camara-torso con los ArUco del dorso (reto/calibracion.py, herramientas/calibrar_camara.py)
+calibracion:
+  diccionario: DICT_4X4_50
+  ids: {izquierda: 0, derecha: 1}  # los de referencia (VERIFICAR que siguen pegados en el robot)
+  marcador_lado: 0.05              # m, cuadrado negro (medir con regla)
+  # Centro del marcador en el marco de wrist_yaw_link (izquierda; la derecha con y cambiada de signo): solo el
+  # punto de partida, la calibracion lo estima. Dorso de la palma en y = 0.027 (malla del modelo oficial).
+  marcador_centro_nominal: [0.13, 0.03, 0.0]
+  poses_por_mano: 15
+  caja_x: [0.28, 0.50]             # m, donde se ponen las manos (marco del torso)
+  caja_y: [0.03, 0.30]             # m, desde la linea media hacia el lado de cada mano
+  altura_sobre_mesa: [0.12, 0.30]  # m, el centro del TCP sobre el tablero
+  inclinacion_max_deg: 30          # el dorso, hasta esto de mirar de frente a la camara
+  angulo_vista_max_deg: 55         # descartar poses con el marcador mas de lado que esto
+  holgura_mesa: 0.05               # m
+  peso_profundidad_px_por_m: 300   # 1 mm de profundidad pesa como 0.3 px
+  t_mover_s: 8.0                   # cada movimiento (minimo de seguridad)
+  t_quieto_s: 1.0                  # espera tras llegar, antes de mirar
+  fotos_por_pose: 3
+
+# --- Hito 3: supervisor de los programas que mueven los brazos (reto/supervisor.py). Los de seguridad: arriba ------
+supervisor:
+  # Giro del cuerpo sin la mesa (los ArUco del fondo no se ven): por las PIERNAS (torso sobre los pies, cinematica de las
+  # juntas medidas; no deriva). La IMU derivaba 1.35 grados/min (robot 11 dic) y paraba el nivel 1 a los ~4 min con las
+  # piernas quietas. La IMU sigue de respaldo con su deriva estimada: si discrepa > discrepancia_imu_deg, manda ella
+  yaw_por_piernas: true
+  discrepancia_imu_deg: 3.0
+  deriva_alfa: 0.005            # por lectura: la deriva de la IMU se sigue en pocos s (un patinazo es mas rapido)
+  paso_deg: 5.0                 # una junta de la pierna se aparta esto de donde estaba al empezar: posible paso
+  seguimiento_deg: 10.0         # consigna - medida en el brazo: choque (arnes congela con su propio limite)
+  persistencia_corte: 3         # el corte de fuerza (1200 gf) pide 3 lecturas seguidas: hay lecturas sueltas corruptas
+  camara_sin_fotos_s: 1.0
+  camara_sin_fotos_factor_sim: 3.0   # solo en el gemelo (camara virtual lenta): limite x3
+  camara_brillo_min: 20         # brillo medio (0-255) por debajo: camara tapada o a oscuras
+  camara_validos_min: 0.20      # profundidad valida por debajo: tapada (a < 10 cm la D435i no mide)
+  lowstate_s: 0.5
+  alto_seguridad: 0.10          # m: la salida segura sube las manos esto antes de ir a la pose de espera
+  hz_registro: 50
+
+# --- Nivel 2: coger y colocar (reto/objetos.py, reto/agarre.py, herramientas/nivel2.py) ---------------------------
+nivel2:
+  # Tabla POR OBJETO (PDF §4: "se admite una tabla de parametros por objeto, medida en el hito 2"). Ahora: los
+  # cuatro objetos de ejemplo del GEMELO (sim/mundo.py, OBJETOS). En el robot: los del instructor, medidos con regla
+  # y bascula; el tono con ver_camara / nivel2.py --solo-plan. bandeja: la que asigna el instructor (A, B izquierda;
+  # C, D derecha). tono: HSV de OpenCV (0..180). Medidas en m.
+  objetos:
+    # agarre (PDF §6.4.1, medido en el banco sim/banco_agarre.py con la mano IZQUIERDA, 8 dic; la derecha usa -psi):
+    # palma abajo, dedos `alfa` grados (o los de `alfas`, en orden) bajo el
+    # horizonte apuntando en planta a `psi` (0 = adelante; en una caja alargada se pone a lo largo de su lado corto);
+    # el TCP `dz` bajo (la parte de arriba - 3 cm) y `dh` mas alla del centro. preforma/cerrar/abrir: ANGLE_SET de los
+    # 6 DOF (menique, anular, medio, indice, pulgar, rotacion del pulgar; 1000 abierto). fuerza_gf: FORCE_SET (<= 800),
+    # uno o uno POR DEDO: los 4 dedos empujan el objeto contra el pulgar y el pulgar recibe la SUMA (con 300 en todos,
+    # ~1100 gf en el pulgar, al borde del corte de 1200): dedos 100-200, pulgar 300. Banco, 8 dic (contacto corregido).
+    # corr_suelta: [dx, dy] m en el torso = MENOS el desfase medio de donde cae el objeto respecto del centro de su bandeja
+    # (gemelo, 9 dic: cubo +1.3/+0.4 cm -> se apoyaba en el reborde, 18-25 grados; prisma -2.1/+0.6; cilindro -2.1/-0.3).
+    # En el robot: medirlo con la regla en las primeras tiradas y ajustarlo aqui.
+    # agarre_derecha: la mano DERECHA (pulgar averiado: abierto, sin rotar, no se mueve): palma casi abajo, dedos
+    # adelante y el objeto `dl` hacia el pulgar: el indice y el medio lo aprietan contra el pulgar fijo (banco, 8 dic:
+    # 100-135 de 486 combinaciones bien por objeto). Cierra SOLO el indice y el medio: el menique y el anular bajaban hacia
+    # la mesa (cortes de 1270-1370 gf) y no sujetan nada (banco, cilindro: 6/8 colocados frente a 3/8 cerrando los cuatro).
+    # Objetos REALES (los del laboratorio, impresos en PLA, medidos y pesados nov 2026): cubo blanco 6 cm 60.5 g;
+    # esfera gris 7 cm ~66 g; cilindro azul 5 x 8 cm 33 g; prisma naranja 10 x 4 x 4 cm TUMBADO 48 g. Blanco y gris:
+    # sin tono (tono: null): se distinguen por la saturacion y el tamano. Los tonos: ajustarlos con imagenes reales.
+    cubo:
+      tono: null
+      saturacion: 15
+      alto: 0.06
+      alto_visto: 0.042         # lo que MIDE la camara (fotos 11 dic: mediana 4.0; robot 17 dic: 4.1-5.0). Solo para reconocerlo
+      ancho: 0.06
+      largo: 0.06
+      forma: caja
+      bandeja: A
+      masa_g: 60.5
+      # 17 dic robot: al soltar, abriendo 400 la mano chocaba con la bandeja (cubo bajo): abre 200 dentro; del todo ya arriba
+      # 17 dic robot (usuario): quedaba descentrado en A -> corr_suelta [+0.03, -0.03] (3 cm al frente y 3 a la derecha).
+      # Lo empujaba contra el fondo y al abrir la mano caia: con holgura 0 no tocaba al final de lo planificado y seguia
+      # ~2.5-3 cm mas hasta +160 gf -> holgura_suelta -0.015 (planifica 1.5 cm mas abajo, vigilando el contacto),
+      # bajar_extra 0.025, contacto 140 gf (antes del contacto el indice oscila hasta +110) y sube 1.5 cm antes de abrir.
+      # Despues (usuario: aun empujaba la mesa): bajar_extra 0 -> al final de lo planificado el cubo queda ~1.5 cm sobre el
+      # fondo (054139: tocaba tras ~1.6 cm de bajada extra) y se suelta ahi, sin apretar
+      # 12 dic banco: sin corr_suelta (la del 8 dic llevaba el cubo contra la pared de la bandeja: se ladeaba): 6/8 (antes 3/8)
+      agarre: {alfa: 30, alfas: [30, 40], psi: 0, psi_desvios: [10, 20], psi_minimo_giro: true, dz: 0.02, dh: 0.02, altura_dedos: 0.50, altura_de: pinza, abrir_suelta_delta: 200, preforma: [800, 800, 800, 800, 1000, 0], cerrar: [0, 0, 0, 0, 0, 0], abrir: [1000, 1000, 1000, 1000, 1000, 0], fuerza_gf: [200, 200, 200, 200, 400, 400], subir_antes_de_abrir: 0.015, corr_suelta: [0.03, -0.03], holgura_suelta: -0.015, bajar_extra_m: 0.0, contacto_suelta_gf: 140}
+      agarre_derecha: {pinza: lateral, alfa: 0, alfas: [0, 10], psi: 0, dz: 0.02, dh: 0.01, dl: 0.03, subir_antes_de_abrir: 0.03, preforma: [1000, 1000, 1000, 1000, 1000, 1000], cerrar: [0, 0, 0, 0, 1000, 1000], abrir: [1000, 1000, 1000, 1000, 1000, 1000], fuerza_gf: [150, 150, 150, 150, 300, 300]}
+    esfera:
+      # 17 dic: la esfera gris salia "cubo" -> el usuario le pega STICKERS ROJOS por encima. Tono rojo (OpenCV ~0-5 / 175-180;
+      # el tono sale solo de los pixeles saturados = los stickers). saturacion: la MEDIANA de todos sus pixeles (gris + rojo),
+      # PROVISIONAL: medirla con ver_camara.py --objetos (muestra sat y tono). Del prisma naranja (tono 13) la separan
+      # ademas el alto (visto ~6 frente a 10 de pie) y la cara redonda. Antes (gris): tono 102, saturacion 65
+      tono: 3
+      saturacion: 120
+      alto: 0.07
+      alto_visto: 0.061         # lo que MIDE la camara (fotos 11 dic: 5.7-6.3 cm). Solo para reconocerla
+      ancho: 0.07
+      largo: 0.07
+      forma: esfera
+      bandeja: B
+      masa_g: 62.3
+      # 17 dic robot (2 pruebas): cogida solo con indice, medio y pulgar (anular y menique cerraban en vacio: 1-32) y una
+      # se cayo al levantar -> la mano 1.2 cm hacia el menique (dl: la esfera bajo medio/anular; en el TCP el indice esta
+      # a y +1.2, medio -0.8, anular -2.9, menique -5.0) y mas baja (altura_dedos 0.20 -> 0.08 -> 0.02, usuario: el dedo mas bajo a
+      # ~0.5 cm de la mesa en el robot). Despues (usuario): la mano quedaba ATRAS y los dedos bajaban sobre la esfera y la
+      # hacian rodar -> dh 0.02 -> 0.035 (1.5 cm mas adelante); al soltar tocaba los bordes de la bandeja -> se suelta a
+      # 2.5 cm del fondo (holgura_suelta 0.015 -> 0.025). Luego (robot, x 0.49): el MEDIO toco la mesa y se escapo, y
+      # la mano quedaba a la IZQUIERDA de la esfera -> altura_dedos 0.02 -> 0.06, dl 0.012 -> 0.022 (1 cm mas a la derecha). Al soltar abre solo 200 (no 400) dentro de la bandeja; del todo ya arriba
+      # 12 dic: agarre envolvente: los dedos a medio cerrar ENVUELVEN la esfera, se cierra primero el MENIQUE (que no se escape) y luego toda la mano. Banco: 7/8 (el anterior 6/8)
+      # 12 dic (gemelo): la esfera NO se apoya hasta tocar: con el agarre que envuelve, los dedos van bajo su ecuador y quedaban atrapados contra el fondo (1281-1515 gf, corte). Se suelta a 1.5 cm del fondo, sin subir antes de abrir
+      agarre: {alfa: 45, alfas: [45, 40], psi: 0, dz: 0.01, dh: 0.035, dl: 0.022, altura_dedos: 0.06, abrir_suelta_delta: 200, preforma: [800, 800, 800, 800, 1000, 0], fases_cierre: [[0, 800, 800, 800, 1000, 0]], cerrar: [0, 0, 0, 0, 0, 0], abrir: [1000, 1000, 1000, 1000, 1000, 0], fuerza_gf: [200, 200, 200, 200, 450, 450], subir_antes_de_abrir: 0.0, holgura_suelta: 0.025, bajar_extra_m: 0.0}  # 11 dic: pulgar 450 (con 300 el pulgar no apretaba: 7/11 en la mano)  # 12 dic banco: alfa 45 (dedos mas hacia abajo) 10/12 frente a 2/4 con 30 (la esfera rodaba al tocarla)
+      agarre_derecha: {pinza: lateral, alfa: 0, alfas: [0, 10], psi: 0, dz: 0.0, dh: 0.01, dl: 0.03, subir_antes_de_abrir: 0.03, preforma: [1000, 1000, 1000, 1000, 1000, 1000], cerrar: [0, 0, 0, 0, 1000, 1000], abrir: [1000, 1000, 1000, 1000, 1000, 1000], fuerza_gf: [150, 150, 150, 150, 300, 300]}
+    cilindro:
+      tono: 104                 # 11 dic, fotos reales: 102-104
+      saturacion: 200
+      alto: 0.08
+      ancho: 0.05
+      largo: 0.05
+      forma: cilindro
+      bandeja: C
+      masa_g: 32.9
+      # 12 dic (gemelo): apoyado en el fondo, los dedos quedaban a la altura de las paredes de la bandeja (4.5 cm) y al abrir las empujaban (1303 gf, corte): se suelta a 1.5 cm del fondo (cae de pie)
+      # 12 dic (gemelo, semilla 9): con 100/200 gf se escapaba al levantarlo (2 dedos y el pulgar): 250/400 como el cubo
+      agarre: {alfa: 30, alfas: [30, 40], psi: 0, dz: 0.0, dh: 0.02, altura_dedos: 0.50, altura_de: pinza, abrir_suelta_delta: 200, preforma: [750, 750, 750, 750, 1000, 0], cerrar: [0, 0, 0, 0, 0, 0], abrir: [1000, 1000, 1000, 1000, 1000, 0], fuerza_gf: [250, 250, 250, 250, 400, 400], holgura_suelta: 0.015, bajar_extra_m: 0.0}
+      agarre_derecha: {pinza: lateral, alfa: 0, alfas: [0, 10], psi: 0, dz: 0.0, dh: 0.01, dl: 0.02, preforma: [1000, 1000, 1000, 1000, 1000, 1000], cerrar: [0, 0, 0, 0, 1000, 1000], abrir: [1000, 1000, 1000, 1000, 1000, 1000], fuerza_gf: [300, 300, 300, 300, 300, 300], corr_suelta: [0.021, 0.003]}  # 12 dic, banco (4 dedos, bandeja 4.5 cm): fuerza 300 -> 5/8 (150: 3/8, 500: 2/8; se ladeaba en la mano y caia tumbado). dl 0.02 (9 dic, banco, rozamiento 0.5): 5/5; con 0.03, 0/8
+    prisma:
+      orientaciones: [{alto: 0.10, ancho: 0.04, largo: 0.04}]   # DE PIE (robot 11 dic: casi siempre lo ponen asi)
+      # agarre del prisma DE PIE (orientacion 1; solo mano izquierda): como el cilindro de pie, desde arriba con los dedos 30 grados abajo, el TCP 3 cm bajo su cara de arriba; fuerza como el cubo
+      agarre_orientaciones: [{alfa: 30, alfas: [30, 40], psi: 0, psi_desvios: [10, 20], psi_minimo_giro: true, dz: 0.0, dh: 0.02, altura_dedos: 0.50, altura_de: pinza, abrir_suelta_delta: 200, preforma: [750, 750, 750, 750, 1000, 0], cerrar: [0, 0, 0, 0, 0, 0], abrir: [1000, 1000, 1000, 1000, 1000, 0], fuerza_gf: [200, 200, 200, 200, 400, 400], subir_antes_de_abrir: 0.005}]
+      tono: 13
+      saturacion: 220
+      alto: 0.04
+      ancho: 0.04
+      largo: 0.1
+      forma: caja
+      bandeja: D
+      masa_g: 47.8
+      agarre: {psi_desvios: [10, 20, 30], alfa: 30, alfas: [30, 40], psi: 0, dz: 0.03, dh: 0.02, preforma: [1000, 1000, 1000, 1000, 1000, 0], cerrar: [0, 0, 0, 0, 0, 0], abrir: [1000, 1000, 1000, 1000, 1000, 0], fuerza_gf: [150, 150, 150, 150, 250, 250], corr_suelta: [0.0, 0.0]}  # dz 0.03 (9 dic, gemelo): con 0.01 el pulgar apoyaba al bajar sobre el prisma tumbado (4 cm): 0/8 y cortes; con 0.03, 3/3
+      agarre_derecha: {pinza: lateral, alfa: 0, alfas: [0, 10], psi: 0, dz: -0.01, dh: 0.0, dl: 0.03, preforma: [1000, 1000, 1000, 1000, 1000, 1000], cerrar: [0, 0, 0, 0, 1000, 1000], abrir: [1000, 1000, 1000, 1000, 1000, 1000], fuerza_gf: [150, 150, 150, 150, 300, 300]}
+  # Alcance para COGER (mapa del 8 dic, palma abajo, mano izquierda, d = 0.17): hasta x = 0.52-0.53 m del torso, el 73 %
+  # de la mitad izquierda de la zona; la franja del fondo (x 0.55-0.62) no se alcanza. El gemelo pone ahi los objetos.
+  alcance_x_max: 0.52
+  # Trayectorias (PDF §5: ningun punto de paso bajo la altura de seguridad salvo los descensos finales)
+  altura_seguridad: 0.12   # 11 dic robot: 0.08 rozaba la bandeja (el brazo cae ~2 cm). Antes 0.08
+  holgura_vecinos: 0.01        # m: la mano abierta, al llegar y al bajar, a no menos de esto de OTRO objeto (nivel 3)
+  correccion_altura_mesa_m: -0.005  # 17 dic, robot (--calibrar-altura, 4 paradas): el INDICE real queda +0.5 cm sobre el modelo (+0.25..+0.72); el PULGAR real +3.2..+4.3 cm (no cuelga bajo el indice como en el modelo: por eso los agarres miden con indice y medio, altura_de: pinza). Solo nivel 2
+  preforma_estrecha_dedos: 650  # 12 dic: si la mano ABIERTA no cabe entre los vecinos, se prueba con los 4 dedos a 650 (medio abiertos)
+  holgura_paso_min: 0.03        # m: brazo y mano sobre el tablero en los puntos de paso (no en los descensos)
+  alto_aproximacion: 0.12       # m: la mano empieza a bajar desde aqui sobre el agarre
+  levantar: 0.15   # 11 dic robot: 0.12 se quedaba bajo. Antes 0.12
+  corregir_retraso: true        # 11 dic: como el nivel 1, sobre el objeto y sobre la bandeja se mide cuanto se queda atras
+  afinar_abajo: true            # 17 dic robot: tras bajar, la mano real seguia 1.0-1.6 cm a la IZQUIERDA (3 de 5): se afina en horizontal
+                                # junto al objeto (antes de cerrar) y a afinar_suelta_m sobre el fondo de la bandeja (nivel2.py afinar)
+  afinar_min_m: 0.005
+  afinar_max_m: 0.04
+  afinar_suelta_m: 0.03
+  correccion_bandeja_m: {B: [0.0, -0.03]}   # 17 dic robot: en B la mano dejaba el objeto 3 cm a la IZQUIERDA (esfera, cilindro); A bien
+  limites_juntas_deg:           # 17 dic robot: limites reales mas estrechos que el URDF (solo nivel 2). Juntas: 0 hombro pitch,
+    izquierda: {1: [-5, null]}  # 1 hombro roll, 2 hombro yaw, 3 codo, 4-6 muneca. Hombro roll izq >= -5: con -15 (esfera en
+                                # y 0.02) el brazo real se quedaba 5 cm corto hacia dentro; con -3 y +11..+23 bien
+  remirar: 2                    # 17 dic: si al ir a por un objeto no se ve, se mira otra vez (y luego se usa la posicion memorizada)
+  memoria_max_m: 0.06           # uno visto a mas de esto de lo memorizado y con conf < memoria_conf_min no se cree
+  memoria_conf_min: 0.2
+  afinar_sobre_objeto_m: 0.015   # 17 dic: al coger, se centra con los dedos a esto SOBRE el objeto y luego se baja en vertical
+  t_afinar_s: 3.0
+  retraso_min_m: 0.004          # el brazo (1.5-2.4 cm en el robot) y se corrige cada punto de la bajada
+  retraso_max_m: 0.06
+  t_corregir_s: 4.0
+  fondo_bandeja: 0.004          # m: grosor del fondo de la bandeja
+  borde_bandeja: 0.045          # m: alto del borde si el objeto no esta en escena.bandeja_por_objeto (alli el de cada bandeja real). PDF: 2 cm
+  holgura_suelta: 0.0           # 12 dic (usuario): el objeto BAJA HASTA TOCAR el fondo de la bandeja (se detecta por la fuerza de los dedos, vigilar_suelta) y ahi se suelta. Antes 0.02 / 0.035 (caia y la esfera rebotaba)
+  t_mover_s: 8.0                # cada movimiento: >= 8 s (PDF §10); el primer dia en el robot, el doble
+  t_bajar_s: 8.0
+  t_subir_s: 16.0               # primer dia: el doble. Antes 8.0
+  t_cerrar_s: 2.0               # (antiguo; ahora se espera a que se paren, hasta t_cerrar_max_s)
+  t_cerrar_max_s: 10.0          # s: como mucho, esperando a que los dedos se paren (robot: ~6 s a velocidad 100-150)
+  velocidad_cerrar: 150         # SPEED_SET al cerrar (robot, referencia: el sobreimpulso crece con la velocidad;
+                                # indice FORCE_SET 500: 54 gf a 25, ~3000 gf a 750). Antes cerrabamos a 1000
+  fuerza_suelta_abs_gf: 1000    # bajando a la bandeja: parar tambien si un dedo pasa de esto (corte 1200)
+  fuerza_subir_max_gf: 1100     # subiendo con el objeto antes de abrir: parar y abrir si un dedo pasa de esto (corte 1200)
+  fuerza_abrir_max_gf: 600     # al ABRIR, un dedo que empuja mas (el pulgar contra la pared de la bandeja) se queda quieto
+  escape_frac: 0.25             # en el transporte: todos los dedos que cierran por debajo de esto de su FORCE_SET -> escapo
+  t_abrir_s: 1.5
+  subir_antes_de_abrir: 0.005   # 12 dic: tocando el fondo, medio cm arriba (que los dedos no rocen el fondo al abrir) y abrir
+  abrir_suelta_delta: 400       # 12 dic: al soltar, cada dedo abre 400 cuentas desde donde esta (no del todo: chocaba con
+                                # las paredes de la bandeja y tumbaba el objeto); del todo al salir. 0 = abrir del todo
+  bajar_extra_m: 0.03            # 12 dic: si al final de la bajada a la bandeja no ha tocado, sigue bajando despacio hasta 3 cm
+  t_bajar_extra_s: 5.0           # mas hasta notar el contacto (el objeto puede ir en la mano mas arriba de lo que cree el modelo)
+                                # (6 cm) 3 cm (con 1.5 los dedos barrian el fondo); los ALTOS 1.5 (con 3 caen y se tumban)
+  velocidad_abrir: 300          # SPEED_SET al soltar (despacio: el objeto no sale empujado)
+  contacto_suelta_gf: 160       # 17 dic robot: 250 apretaba el cubo contra el fondo y movia la bandeja (antes del contacto el indice oscila hasta +110).
+                                # al bajar a la bandeja, un dedo con esto MAS que al empezar a bajar: apoyado; se para y abre
+  fuerza_bajada_max_gf: 600     # al bajar con la mano abierta, un dedo con mas que esto: tropezo con algo, se para ahi
+  fuerza_reintento_gf: 950     # al cerrar o levantar, un dedo por encima: se suelta y se reintenta (antes del corte de 1200)
+  intentos: 2                   # por objeto, si el agarre no se comprueba
+  comprobacion:                 # PDF §6.4.3: un dedo parado lejos de cerrado con fuerza tiene algo delante
+    angulo_min: 80              # ANGLE_ACT por encima: no llego a cerrar
+    fuerza_min_gf: 60           # FORCE_ACT por encima: empuja algo
+    dedos_min: 2                # ademas del pulgar
+    fuerza_pulgar_min_gf: 190   # el pulgar tiene que APRETAR (robot 11 dic, izquierda: fallos 118-120 gf; agarres
+                                # buenos 269-767 gf; residuo en vacio 87)
+  comprobacion_derecha:         # la derecha (pulgar averiado, de tope fijo): no se exige fuerza en el pulgar
+    angulo_min: 80
+    fuerza_min_gf: 60
+    dedos_min: 3                # 11 dic robot: con 1 dio AGARRADO con el cilindro apenas rozado ([1, 102, 253, 98]);
+    margen_tope: 100            # agarres buenos en la mano: los 4 dedos parados a 160-380 (vacio: 1, 1, 1, 76)
+    pulgar: false
+  # ASIGNACION objeto -> bandeja (A, B: mano izquierda; C, D: mano derecha). La decide el equipo (sin instructor) y
+  # se declara en el informe. Cambiarla aqui (o en una tirada: nivel2.py --bandejas cilindro=C,esfera=D,...).
+  # En el gemelo, los objetos se colocan al azar en el lado de SU bandeja segun esta linea.
+  # ELEGIDA (9 dic, gemelo, dos manos, 3 escenas por asignacion): cubo A, prisma B (izquierda: lo alto y estrecho va a la
+  # mano con pulgar), cilindro C, esfera D (derecha, pulgar averiado: lo redondo). 9/12 colocados y 0 cortes; la de
+  # antes (cubo A, esfera B, cilindro C, prisma D) dejaba el prisma a la derecha (1/4). Comparativa: docs/NIVEL2.md.
+  # Objetos reales (9 dic, banco 8 semillas): esfera y prisma con la IZQUIERDA, cubo y cilindro con la DERECHA: 25/32
+  # (78 %) frente a 20/32 con cubo A, prisma B, cilindro C, esfera D
+  # 9 dic, ronda 3 (banco, rozamiento 0.5 = PLA): cubo con la IZQUIERDA y mas fuerza 26/32 (cubo 8/8); con la derecha
+  # (sin pulgar) el cubo 1/8
+  bandejas: {cubo: A, esfera: B, cilindro: C, prisma: D}   # robot 11 dic: izquierda cubo+esfera (la derecha no coge la esfera)
+  # SOLO MANO IZQUIERDA (decidido 11 dic: la derecha no tiene pulgar): dos RONDAS con las dos bandejas de la izquierda
+  # (A cerca, B lejos). Ronda 1: los dos primeros objetos a A y B (sus bandejas de color). Despues el operador cambia las
+  # bandejas (quita las dos con sus objetos y pone las de los otros dos colores) y ronda 2: los otros dos a A y B.
+  # Los 4 objetos tienen que estar al alcance de la izquierda (de la linea media hacia la izquierda, y >= -0.06).
+  solo_izquierda:
+    activo: true
+    rondas: [[cubo, esfera], [prisma, cilindro]]   # [objeto -> A, objeto -> B] en cada ronda
+    # gemelo: los objetos en el TORSO x_min..x_max, y_min..y_max (mapa de plan de la izquierda, 11 dic: plan completo en
+    # x 0.34-0.52, y -0.12..+0.26; la camara real no ve por debajo de x ~0.36), a separacion_sim entre centros
+    x_min_sim: 0.38             # (el gemelo pone la mesa con el robot ya de pie: --mesa-despues)
+    x_max_sim: 0.51
+    y_min_sim: -0.10
+    y_max_sim: 0.18             # mas a la izquierda, junto a la bandeja B: la deteccion lo toma por su borde
+    separacion_sim: 0.12        # 12 dic: con 10 cm la mano abierta no cabia entre dos objetos (sin plan por vecinos)
+    zona_tapada_sim: [0.44, 0.17]   # gemelo: nada con x < 0.44 e y > 0.17 (lo tapa el antebrazo izquierdo: 12 dic)
+  percepcion:
+    paso_px: 2                  # la nube cada 2 px
+    alto_min: 0.012             # m sobre el tablero: menos es ruido de la profundidad o la cinta
+    alto_max: 0.20              # m: mas alto es el brazo
+    margen_zona: 0.05           # m alrededor de la zona de recogida
+    margen_bandeja: 0.035       # m alrededor de cada bandeja: fuera (su borde no es un objeto)
+    radio_mano: 0.09            # m: esferas sobre la palma y la muneca que se ignoran (la mano no es un objeto)
+    puntos_min: 40
+    saturacion_min: 60          # pixeles mas grises que esto no cuentan para el tono
+    # relleno 0.3 y alto 2.0 (robot 11 dic): el cubo blanco al fondo daba relleno 0.76 (la profundidad de su cara de
+    # arriba es irregular) y salia "esfera"; con estos pesos aciertan las 2 fotos reales y la del gemelo
+    # 11 dic noche: rejilla sobre 84 fotos reales etiquetadas (datos/serie_*): 76/84 bien (cubo 38/41, esfera 31/34,
+    # cilindro 33/33, prisma de pie 35/35). Antes (alto 2.0, sat 0.3, coste_max 3): 29/88
+    pesos: {tono: 1.0, saturacion: 1.0, alto: 1.0, ancho: 0.6, largo: 0.4, relleno: 0.3}
+    coste_max: 4.0              # por encima, el objeto queda sin nombre ("?")
+
+# --- Nivel 3: clasificar (herramientas/nivel2.py --nivel3) ----------------------------------------------------------
+nivel3:
+  # Puntos de RELEVO (marco nominal del torso, sobre el tablero): cerca del robot y del centro, donde llegan las dos manos
+  # (mapa de alcance cruzado del 9 dic: cada mano coge en la mitad contraria hasta y ~0.05-0.14 m, si x <= 0.46).
+  # Se usa el primero libre (ningun objeto a menos de relevo_libre_m).
+  relevos: [[0.42, 0.0], [0.40, 0.06], [0.40, -0.06]]
+  relevo_libre_m: 0.09
+  vueltas_max: 12               # acciones como mucho (4 objetos, con relevos y reintentos)
+  intentos_max: 2               # acciones fallidas por objeto antes de abandonarlo
+  holgura_vecinos_relajada: -0.015   # si TODOS estan bloqueados por vecinos: se acepta rozar uno hasta 1.5 cm (empujarlo)
+  contrarios_sim: 0             # SOLO gemelo: cuantos objetos se colocan en el lado contrario a su bandeja (nivel 3: >= 2)

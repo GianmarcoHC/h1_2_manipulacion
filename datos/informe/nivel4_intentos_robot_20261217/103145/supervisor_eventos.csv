@@ -1,0 +1,8 @@
+t,evento
+8.910,"vigilando desde aqui: yaw -75.72 grados, camara 268 fotogramas, giro por la mesa no (piernas + IMU)"
+78.922,SALIDA SEGURA: Ctrl+C
+78.933,1. brazos congelados donde estan
+79.010,3. mano izquierda no responde: mano izquierda: error escribiendo 1498: Modbus Error: [Input/Output] No Response received from the remote slave/Unable to decode response
+79.120,3. mano derecha abierta
+80.133,4. brazos en la pose de espera (16.0 s)
+96.243,5. brazos devueltos al operador (arnes.py los sostiene)

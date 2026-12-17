@@ -1,0 +1,186 @@
+{
+ "tirada": "nivel2_20261217_093536 (--nivel3)",
+ "modo": "nivel 3 PARCIAL, solo mano izquierda (A y B, 2 rondas)",
+ "vistos_al_empezar": [
+  "cilindro",
+  "?",
+  "prisma",
+  "cubo",
+  "esfera"
+ ],
+ "colocados_segun_robot": [
+  "cilindro",
+  "cubo",
+  "esfera",
+  "prisma"
+ ],
+ "tiempo_por_objeto_s": {
+  "cubo": 117.5,
+  "esfera": 119.7,
+  "cilindro": 127.3,
+  "prisma": 143.7
+ },
+ "tiempo_total_s": 556.2,
+ "objetos_movidos_por_el_operador": {
+  "cilindro": [
+   "vuelta_1->vuelta_2: 10.1 cm",
+   "vuelta_2->vuelta_3: 14.4 cm"
+  ],
+  "prisma": [
+   "vuelta_2->vuelta_3: 11.7 cm",
+   "vuelta_4->vuelta_5: 10.1 cm"
+  ],
+  "esfera": [
+   "vuelta_1->vuelta_2: 14.7 cm"
+  ]
+ },
+ "posiciones_vistas": {
+  "cilindro": [
+   [
+    "mesa_inicio",
+    0.518,
+    0.048
+   ],
+   [
+    "vuelta_1",
+    0.517,
+    0.048
+   ],
+   [
+    "vuelta_2",
+    0.505,
+    0.148
+   ],
+   [
+    "vuelta_3",
+    0.408,
+    0.041
+   ],
+   [
+    "vuelta_4",
+    0.409,
+    0.041
+   ]
+  ],
+  "prisma": [
+   [
+    "mesa_inicio",
+    0.39,
+    0.158
+   ],
+   [
+    "vuelta_1",
+    0.388,
+    0.158
+   ],
+   [
+    "vuelta_2",
+    0.381,
+    0.172
+   ],
+   [
+    "vuelta_3",
+    0.486,
+    0.12
+   ],
+   [
+    "vuelta_4",
+    0.486,
+    0.122
+   ],
+   [
+    "vuelta_5",
+    0.476,
+    0.021
+   ]
+  ],
+  "cubo": [
+   [
+    "mesa_inicio",
+    0.379,
+    0.022
+   ],
+   [
+    "vuelta_1",
+    0.38,
+    0.022
+   ]
+  ],
+  "esfera": [
+   [
+    "mesa_inicio",
+    0.514,
+    0.15
+   ],
+   [
+    "vuelta_1",
+    0.512,
+    0.152
+   ],
+   [
+    "vuelta_2",
+    0.414,
+    0.043
+   ]
+  ]
+ },
+ "fuerza_max_por_dedo_gf": {
+  "izquierda": [
+   318,
+   702,
+   538,
+   805,
+   483,
+   230
+  ],
+  "derecha": [
+   17,
+   246,
+   33,
+   0,
+   0,
+   0
+  ]
+ },
+ "fuerza_max_por_objeto_gf": {
+  "cubo": [
+   294,
+   702,
+   500,
+   455,
+   472,
+   230
+  ],
+  "esfera": [
+   318,
+   603,
+   269,
+   270,
+   455,
+   213
+  ],
+  "cilindro": [
+   308,
+   324,
+   538,
+   805,
+   409,
+   216
+  ],
+  "prisma": [
+   291,
+   289,
+   342,
+   320,
+   452,
+   214
+  ]
+ },
+ "yaw_max_deg": 0.13,
+ "roll_max_deg": 0.31,
+ "pitch_max_deg": 0.54,
+ "pierna_max_deg": 1.33,
+ "seguimiento_max_deg": 6.01,
+ "salida_segura": null,
+ "error": null
+}

@@ -74,7 +74,7 @@ def test_mide_la_mesa_con_la_camara_virtual(dx, dy, yaw):
 
 
 def test_plano_y_regla_corrigen_la_camara():
-    """Camara verdadera = la del equipo anterior (imperfecciones robot_real, con ruido de profundidad): con la nominal
+    """Camara verdadera = la de referencia (imperfecciones robot_real, con ruido de profundidad): con la nominal
     la mesa sale ~5 cm desplazada; el plano y la regla (d, lateral, giro) recuperan la camara."""
     cs = pytest.importorskip("camara_servidor")
     cfg = config.cargar()

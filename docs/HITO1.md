@@ -16,7 +16,7 @@ y a la izquierda, z arriba; origen en la pelvis, que coincide con `torso_link` c
 | Pose de la cámara | Posición (m) | Inclinación | De dónde sale |
 |---|---|---|---|
 | Nominal (`camara` en `reto.yaml`) | (0.110, 0, 0.680) | 52.3° | Altura e inclinación del reto del seguidor; x de la malla de la cabeza |
-| Referencia (equipo anterior) | (0.101, 0.029, 0.697) | 48.5° | Su calibración con los ArUco de las manos (32 poses, 1.7 mm) |
+| Referencia (referencia) | (0.101, 0.029, 0.697) | 48.5° | Su calibración con los ArUco de las manos (32 poses, 1.7 mm) |
 | Provisional (Hito 1) | se mide | se mide | `medir_mesa.py --ajustar-plano --regla` (abajo) |
 
 La x nominal antigua ("la puntera 2 cm detrás de la vertical de la cámara") daba 0.21–0.27 m: por delante del pecho
@@ -84,7 +84,7 @@ con la palma abajo.
   cualquier d (es el brazo, no la mesa). La mano contraria **no llega** a las bandejas del otro lado con ninguna d
   (pregunta del PDF §4).
 - La franja útil en x es **0.40–0.55**: abajo empieza lo que ve el color, arriba acaba el alcance con la palma abajo
-  (lo más lejano solo se coge de lado). El equipo anterior midió 0.40–0.52 en el robot.
+  (lo más lejano solo se coge de lado). La referencia midió 0.40–0.52 en el robot.
 
 ![mapa d = 0.20](hito1/mapa_d20_camara_referencia.png)
 
@@ -92,7 +92,7 @@ con la palma abajo.
 
 - **d = 0.20 m** (borde cercano en x = 0.274):
   - la zona útil es la misma entre 0.12 y 0.20 (68 % con la cámara de referencia) y baja a partir de 0.22;
-  - por abajo limita el **muslo contra el carrito**: el equipo anterior lo midió en el robot real en x ≥ 0.24 m
+  - por abajo limita el **muslo contra el carrito**: se midió en el robot real en x ≥ 0.24 m
     (d ≥ 0.17; el modelo, con un tablero liso de 3 cm, no lo ve). 0.20 deja 3 cm de margen;
   - dentro de 10–35 cm (PDF).
 - **Bandejas**: y = ±0.30 (PDF); en x, **B y D en 0.53** (2 cm dentro del alcance de 0.55) y **A y C en 0.37**
@@ -115,7 +115,7 @@ Después: `./pc.sh herramientas/mapa_alcance.py --camara provisional --d 0.17 0.
 ## 7. Límites conocidos
 
 - La percepción usa solo el **color** (y la profundidad alineada a él): no ve los ArUco cercanos. El IR ve más cerca
-  (el equipo anterior leía el 4 y el 5 en el IR); se puede añadir al servidor de cámara si hace falta.
+  (la referencia leía el 4 y el 5 en el IR); se puede añadir al servidor de cámara si hace falta.
 - El giro por el borde (cuando solo hay un ArUco) puede errar ~1.5° en el gemelo en marcha.
 - La pre-calibración atribuye a la cámara todo lo que el plano tenga de inclinado: necesita la IMU bien (`--imu`) y
   la mesa a nivel.

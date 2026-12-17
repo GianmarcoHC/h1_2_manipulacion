@@ -47,3 +47,14 @@ def proyectar(p_torso, R, t, cfg):
         v = c["fy"] * p_cam[:, 1] / z + c["cy"]
     dentro = (z > 0.05) & (u >= 0) & (u < c["ancho"]) & (v >= 0) & (v < c["alto"])
     return np.stack([u, v], axis=1), dentro
+
+
+def visible(xy, z, R, t, cfg, margen_px=50):
+    """Si el punto (x, y) de la mesa (altura z, torso) cae en la imagen con al menos margen_px de los bordes (un objeto
+    alli se ve entero: robot 17 dic, la esfera pegada al borde de abajo no se detectaba). Devuelve (bool, (u, v))."""
+    uv, dentro = proyectar(np.array([[xy[0], xy[1], z]]), R, t, cfg)
+    u, v = float(uv[0, 0]), float(uv[0, 1])
+    c = cfg["camara"]
+    ok = bool(dentro[0]) and margen_px <= u <= c["ancho"] - margen_px and margen_px <= v <= c["alto"] - margen_px
+    return ok, (u, v)
+

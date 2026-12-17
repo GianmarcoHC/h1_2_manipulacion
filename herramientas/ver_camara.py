@@ -4,6 +4,8 @@
     ./ejecutar.sh herramientas/ver_camara.py                 # ROBOT: http://192.168.0.143:5002 desde la laptop
     ... --dianas --camara provisional                        # con las dianas detectadas encima (nivel 1)
     ... --objetos --camara provisional                       # con los objetos detectados encima (nivel 2), cada ~1.5 s
+    ... --nivel4 --camara provisional                        # NIVEL 4: objetos + la cruz del centro elegida + los
+                                                             # puntos intermedios (verde libre, naranja ocupado)
 
 Lee del servidor de camara (./camara.sh o ./camara.sh sim), que admite varios clientes: se puede tener abierto a
 la vez que medir_mesa.py o nivel1.py. No mueve nada. Ctrl+C para terminar.
@@ -57,6 +59,59 @@ def dibujar_aruco(img, cfg):
     return img
 
 
+def dibujar_nivel4(img, cfg, R, t, res_o, res_d, med):
+    """NIVEL 4: las cruces vistas (rojo), la del CENTRO que usaria nivel2.py --nivel4 (magenta, grande), el centro del
+    tablero (blanco) y los puntos intermedios donde se gira el objeto (verde = libre, naranja = ocupado)."""
+    from reto import dianas, geometria
+    c4 = cfg["nivel4"]
+    img = dianas.dibujar(img, res_d)
+    n = np.asarray(res_o.normal_torso, float)
+
+    def px(xy):
+        z = res_o.z_mesa_torso - (n[0] * xy[0] + n[1] * xy[1]) / n[2]
+        uv, dentro = geometria.proyectar(np.array([[xy[0], xy[1], z]]), R, t, cfg)
+        return (int(uv[0, 0]), int(uv[0, 1])) if dentro[0] else None
+
+    centro = mesa.centro_tablero(cfg, med)
+    p = px(centro)
+    if p:
+        cv2.drawMarker(img, p, (255, 255, 255), cv2.MARKER_TILTED_CROSS, 14, 2)
+    d, dist = dianas.cruz_central(res_d.dianas, res_o.objetos, centro, c4.get("cruz_buscar_m", 0.10))
+    y_txt = img.shape[0] - 46
+    if d is None:
+        _texto(img, f"NIVEL 4: {dist} (x = centro del tablero)", (8, y_txt), (0, 0, 255), 0.55)
+        cruz = None
+    else:
+        cruz = d.p[:2]
+        u, v = int(round(d.uv[0])), int(round(d.uv[1]))
+        cv2.circle(img, (u, v), 22, (255, 0, 255), 3)
+        _texto(img, f"NIVEL 4: cruz en ({cruz[0]:.3f}, {cruz[1]:+.3f}), a {dist * 100:.1f} cm del centro del tablero",
+               (8, y_txt), (255, 0, 255), 0.55)
+    libre_m = c4.get("intermedio_libre_m", 0.10)
+    libres, fuera = 0, 0
+    for xy in c4.get("intermedios", []):
+        P = mesa.a_mesa_medida(cfg, xy, med)
+        zP = res_o.z_mesa_torso - (n[0] * P[0] + n[1] * P[1]) / n[2]
+        vis, (u, v) = geometria.visible(P, zP, R, t, cfg, c4.get("intermedio_margen_px", 50))
+        if not vis:
+            fuera += 1                                  # nivel2.py no lo usa: alli no se volveria a ver bien
+            if 0 <= u < img.shape[1] and 0 <= v < img.shape[0]:
+                cv2.circle(img, (int(u), int(v)), 9, (150, 150, 150), 2)
+                _texto(img, "borde", (int(u) + 11, int(v) + 4), (150, 150, 150), 0.4)
+            continue
+        # (el objeto que se va a girar tambien cuenta aqui; nivel2.py no lo cuenta si es el que esta encima)
+        ocupado = any(np.hypot(P[0] - o.p[0], P[1] - o.p[1]) < libre_m for o in res_o.objetos) or (
+            cruz is not None and np.hypot(P[0] - cruz[0], P[1] - cruz[1]) < libre_m)
+        libres += not ocupado
+        q = px(P)
+        if q:
+            cv2.circle(img, q, 9, (0, 140, 255) if ocupado else (0, 220, 0), 2)
+    _texto(img, f"intermedios libres {libres}/{len(c4.get('intermedios', []))} (verde libre, naranja ocupado"
+                + (f"; {fuera} gris: en el borde o fuera de la imagen, no se usa" if fuera else "") + ")",
+           (8, y_txt + 20), (255, 255, 255), 0.45)
+    return img
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--puerto", type=int, help="puerto del servidor de camara (por defecto el de config)")
@@ -67,6 +122,8 @@ def main():
     ap.add_argument("--objetos", action="store_true", help="detectar y dibujar los objetos del nivel 2 (cada ~1.5 s), "
                     "como nivel2.py: nombre, confianza y (x, y) en el torso; en rojo los que estan demasiado al fondo")
     ap.add_argument("--camara", choices=mesa.POSES, default="provisional", help="--dianas/--objetos: pose de la camara")
+    ap.add_argument("--nivel4", action="store_true", help="NIVEL 4: objetos + cruces; marca la cruz del centro del "
+                    "tablero que usaria nivel2.py --nivel4 y los puntos intermedios (libres u ocupados)")
     ap.add_argument("--aruco", action="store_true", help="dibujar los ArUco con su ID y su sitio segun la config "
                     "(con --dianas siempre)")
     args = ap.parse_args()
@@ -76,6 +133,8 @@ def main():
     except OSError:
         pass
     cfg = config.cargar()
+    if args.nivel4:                                   # objetos y cruces, cada ~1.5 s, con la misma eleccion que nivel2
+        args.objetos, args.dianas = True, False
     fuente = FuenteServidor(args.puerto or cfg["camara"]["puerto"])
     vista = Vista(args.vista, refresco_ms=150)
     print(f"Camara en vivo en http://<esta maquina>:{args.vista} (en el robot: http://192.168.0.143:{args.vista}). "
@@ -96,6 +155,9 @@ def main():
         x_lejos = cfg["nivel2"].get("x_comodo_max", 0.50)
     res, t_dianas, recientes = None, 0.0, []
     res_o, t_obj = None, 0.0
+    res_d, med_n4 = None, None
+    if args.nivel4:
+        from reto import dianas as dianas_n4
     t_fps, n_fps, fps = time.monotonic(), 0, 0.0
     try:
         while True:
@@ -131,15 +193,19 @@ def main():
                 if ahora - t_obj >= 1.5:
                     pl, motivo = _dianas._plano(recientes, cfg, R, t)
                     res_o = objetos.detectar(recientes, cfg, R, t, excluir=excl, plano=pl) if pl is not None else motivo
+                    if args.nivel4 and pl is not None:
+                        res_d, med_n4 = dianas_n4.detectar(recientes, cfg, R, t), pl[3]
                     t_obj = time.monotonic()
                 if isinstance(res_o, str):
                     _texto(img, f"no se ve la mesa: {res_o}", (8, 44), (0, 0, 255))
                 elif res_o is not None:
                     img = objetos.dibujar(img, res_o)
+                    if args.nivel4 and res_d is not None:
+                        img = dibujar_nivel4(img, cfg, R, t, res_o, res_d, med_n4)
                     for k, o in enumerate(res_o.objetos):
                         lejos = o.p[0] > x_lejos
                         _texto(img, f"{o.nombre:8s} conf {o.confianza:.2f}  x {o.p[0]:.2f} y {o.p[1]:+.2f}  alto "
-                                    f"{o.alto * 100:.1f}" + ("  DEMASIADO AL FONDO" if lejos else ""),
+                                    f"{o.alto * 100:.1f}  sat {o.saturacion:.0f} tono {o.tono:.0f}" + ("  DEMASIADO AL FONDO" if lejos else ""),
                                (8, 44 + 18 * k), (0, 0, 255) if lejos or o.nombre == "?" else (0, 255, 0))
             texto = (f"#{f.n}  edad {f.edad() * 1000:.0f} ms  {fps:.1f} fps  profundidad valida {f.validos() * 100:.0f} %"
                      + (f"  dianas {len(res.dianas)}" if res is not None else ""))

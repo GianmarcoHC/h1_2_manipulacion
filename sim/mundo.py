@@ -37,9 +37,9 @@ GROSOR_TABLERO = 0.03
 # Objetos de ejemplo (el instructor elige los reales al empezar el Hito 1):
 # nombre, tipo MuJoCo, medidas (semiejes / radio, semialto), posicion relativa al centro del tablero (dx, dy),
 # color, masa (kg). Rigidos, 30-300 g, 3-8 cm de ancho, colores distintos (PDF §4).
-OBJETOS = [   # los REALES del equipo anterior (nov 2026); el prisma TUMBADO (lado largo en y, como antes)
+OBJETOS = [   # los REALES de referencia (nov 2026); el prisma TUMBADO (lado largo en y, como antes)
     ("cubo", "box", "0.03 0.03 0.03", (-0.05, 0.10), "0.95 0.95 0.95 1", 0.0605),
-    ("esfera", "sphere", "0.035", (0.06, 0.03), "0.45 0.55 0.62 1", 0.0623),   # gris azulado, como la real (11 dic)
+    ("esfera", "sphere", "0.035", (0.06, 0.03), "0.85 0.12 0.10 1", 0.0623),   # ROJA: la real lleva stickers rojos desde el 17 dic (antes gris azulado "0.45 0.55 0.62 1")
     ("cilindro", "cylinder", "0.025 0.04", (-0.04, -0.05), "0.10 0.30 0.80 1", 0.0329),
     ("prisma", "box", "0.02 0.05 0.02", (0.05, -0.13), "0.95 0.45 0.05 1", 0.0478),
 ]
@@ -182,7 +182,11 @@ def posiciones_objetos(cfg=None, semilla=0):
                 off = (0.074 + esc_["d_borde_mesa"] + esc_["mesa"]["largo_x"] / 2) - (cx + col.get("dx", 0.0))
                 for _ in range(300):
                     x = rng.uniform(si.get("x_min_sim", 0.38), si.get("x_max_sim", 0.49)) - off
-                    y = rng.uniform(si.get("y_min_sim", -0.06), si.get("y_max_sim", hy))
+                    if nombre in contrarios:        # nivel 3: en la mitad DERECHA (contraria a las bandejas A y B),
+                        # hasta donde llega la izquierda (mapa de plan, 11 dic: y -0.12)
+                        y = rng.uniform(si.get("y_min_contra_sim", -0.12), -0.03)
+                    else:
+                        y = rng.uniform(si.get("y_min_sim", -0.06), si.get("y_max_sim", hy))
                     xt, yt = x + off, y                     # en el torso
                     zt = si.get("zona_tapada_sim")          # [x_max, y_min]: bajo el antebrazo izquierdo, la camara no ve
                     if zt and xt < zt[0] and yt > zt[1]:

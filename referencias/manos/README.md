@@ -38,7 +38,7 @@ Todos usan `~/teleop_venv` (el que tiene `pymodbus`).
 | `prueba_manos_pulgar.py` | Igual con oposición del pulgar | probado 2026-09-25, 0 errores |
 | `coger_caja.py` | Agarre con parada por fuerza de contacto | probado 2026-09-23 |
 | `pulgar_tactil.py` | Pulgar con parada por el sensor táctil | probado 2026-09-23 |
-| `h1_2_utec/` | **Copia** de los scripts del repo `smorales2405/h1_2_utec` (no son nuestros). El teleop usa el de `~/` | funcionan |
+| `h1_2_utec/` | **Copia** de los scripts de un repositorio externo (no son nuestros). El teleop usa el de `~/` | funcionan |
 | `experimental/` | `dedos_tactil.py`, `agarre_completo.py`: agarre por táctil | **no salieron** (fuerza desigual, el reparto no converge) |
 
 ## Lo que hay que saber

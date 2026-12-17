@@ -95,7 +95,7 @@ cae en la bandeja.
 - Comprobación del agarre más estricta (el pulgar tiene que apretar > 190 gf).
 
 ## El cilindro en el robot (pendiente: en simulación es el punto débil)
-En el gemelo se gira o se escapa en la mano (2/6); los compañeros sí lo llevan en el robot real (más rozamiento real).
+En el gemelo se gira o se escapa en la mano (2/6); en el robot real hay más rozamiento (más rozamiento real).
 Probarlo por etapas, solo él en la mesa, del lado izquierdo, y mirar si SE GIRA EN LA MANO:
 ```bash
 ./ejecutar.sh herramientas/probar_agarre.py --robot --mano izquierda --objeto cilindro      # en la mano: ¿lo aprieta? tirar suave

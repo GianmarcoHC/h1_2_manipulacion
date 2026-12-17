@@ -1,0 +1,46 @@
+[   0.0s] cuerpo: prestados True, de pie True, congelado False
+[   0.0s] manos conectadas: izquierda, derecha
+1797052827.924005 [7]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[   0.3s] -> MIRAR
+[   0.3s] EN EL AIRE: cilindro virtual en (0.40, +0.12), mesa virtual a z -0.079 del torso (sin camara); mano izquierda
+[   0.7s] -> PLANIFICAR
+[   0.8s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (relevo: psi +0); holgura de paso 12.0 cm (0.0 s)
+[supervisor    0.6s] vigilando desde aqui: yaw +5.00 grados, camara 3 fotogramas, giro por la mesa no (piernas + IMU)
+[   0.8s] -> PLANIFICAR (cilindro)
+[   0.9s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (relevo: psi +0); holgura de paso 12.0 cm (0.0 s)
+[   0.9s] -> PREFORMA (cilindro)
+[   2.2s] -> APROXIMAR (cilindro)
+[   2.2s] cilindro: mano izquierda sobre el sitio del objeto (8.0 s)
+[  10.3s] -> BAJAR (cilindro)
+[  10.3s] cilindro: bajando (en el aire) (8.0 s)
+[  18.4s] -> COLOCAR (cilindro)
+
+>>> Pon cilindro entre los dedos COMO SI ESTUVIERA EN LA MESA (apoyado en tu mano, como si fuera el tablero) y pulsa Enter: la mano cierra. [  18.4s] -> CERRAR (cilindro)
+[  29.0s] EN EL AIRE cilindro: al cerrar AGARRADO: angulos [0, 0, 513, 583, 990, 0] fuerzas [2, 0, 258, 290, 587, -3] gf -> pulgar si, 2 dedos con algo
+>>> RETIRA tu mano de debajo (pero cerca, por si cae) y pulsa Enter: lo levanta. [  29.0s] -> LEVANTAR (cilindro)
+[  29.0s] cilindro: levantando (16.0 s)
+[  48.4s] EN EL AIRE cilindro: arriba, 3 s despues, YA NO LO SUJETA: angulos [0, 0, 0, 2, 447, 0] fuerzas [0, 0, 0, -10, -5, 1] gf -> pulgar NO, 0 dedos con algo
+[  48.4s] -> BAJAR_SUELTA (cilindro)
+Traceback (most recent call last):
+  File "/home/utec/unitree_scripts/reto_manipulacion/herramientas/nivel2.py", line 1208, in main
+    resumen = prog.correr()
+  File "/home/utec/unitree_scripts/reto_manipulacion/herramientas/nivel2.py", line 765, in correr
+    return self.correr_en_el_aire(resumen, ch, res)
+  File "/home/utec/unitree_scripts/reto_manipulacion/herramientas/nivel2.py", line 995, in correr_en_el_aire
+    self.camino([self.q14(lado, q) for q in list(reversed(plan.subida))[1:] + [bajada[-1]]],
+NameError: name 'bajada' is not defined
+[  48.4s] FALLO: NameError("name 'bajada' is not defined")
+[  48.4s] -> SALIDA_SEGURA (cilindro)
+[supervisor   48.1s] SALIDA SEGURA: NameError("name 'bajada' is not defined")
+[supervisor   48.1s] 1. brazos congelados donde estan
+[supervisor   48.3s] 3. mano izquierda abierta
+[supervisor   48.4s] 3. mano derecha abierta
+[supervisor   49.4s] 4. brazos en la pose de espera (16.0 s)
+[supervisor   65.4s] 5. brazos devueltos al operador (arnes.py los sostiene)
+[  65.7s] salida segura hecha (NameError("name 'bajada' is not defined"))
+[  66.7s] gemelo: cubo -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  66.7s] gemelo: esfera -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  66.7s] gemelo: cilindro -> NO colocado: a (-35.2, -163.1) cm del centro de B2, inclinado 0 grados, velocidad 0.000 m/s
+[  66.7s] gemelo: prisma -> NO colocado: a (-24.2, -129.0) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+[  66.7s] gemelo (arbitro): pie movido 0.0 cm, giro 0.17 grados, fuerza de dedo 923 gf, contactos no previstos 0
+Registro en /home/utec/unitree_scripts/reto_manipulacion/datos/nivel2_20261212_002027_sim_d7

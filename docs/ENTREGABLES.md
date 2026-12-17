@@ -72,7 +72,7 @@ giro máximo, fuerza máxima por dedo, contactos no previstos con la mesa, inter
 | Ingeniería del software | 5 |
 | Informe y registros (reproducibilidad) | 5 |
 
-## No lo pide el PDF, pero el equipo anterior lo hizo
+## No lo pide el PDF, pero la referencia lo hizo
 
 - Presentación en la socialización de los retos (24 diapositivas: interpretación del reto, arquitectura, plan,
   hitos 0–3, resultados, síntesis).

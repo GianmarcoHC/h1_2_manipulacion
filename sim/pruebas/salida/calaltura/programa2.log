@@ -1,0 +1,66 @@
+[   0.0s] cuerpo: prestados True, de pie True, congelado False
+[   0.0s] manos conectadas: izquierda, derecha
+1797112582.703183 [7]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[   0.5s] -> MIRAR
+/home/utec/unitree_scripts/reto_manipulacion/reto/objetos.py:188: RuntimeWarning: All-NaN slice encountered
+  prof = np.nan_to_num(np.nanmedian(pila, axis=0), nan=0.0)
+[   1.4s] mesa_inicio: 0 objetos: 
+[   2.5s] -> PLANIFICAR
+[supervisor    2.0s] vigilando desde aqui: yaw -9.08 grados, camara 7 fotogramas, giro por la mesa SI (ArUco [2, 4])
+[   4.2s] CALIBRAR ALTURA con la pose de agarre de cubo (alfa 30, preforma [800, 800, 800, 800, 1000, 0]); mesa de la camara a z -0.124 del torso; alturas del PULGAR [5.0, 3.0, 1.5] cm
+[   4.2s] -> APROXIMAR (punto (0.42, +0.10))
+[   4.2s] mano sobre (0.42, +0.10) (8.0 s)
+[  12.5s] calibrar: corrige el retraso del brazo sobre 5.0 cm (+0.1, -0.4, +0.7 cm) (8.0 s)
+[  20.6s] -> BAJAR (punto (0.42, +0.10))
+[  20.6s] pulgar a 5.0 cm (8.0 s)
+[  29.0s]   (0.42, +0.10), pulgar pedido a 5.0 cm. MODELO (juntas medidas): pulgar 5.9, indice 8.2, medio 7.8, anular 8.3, menique 9.1 cm
+>>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. '1.8 4.0' (Enter = saltar): [  29.2s] calibrar: retraso del brazo sobre 3.0 cm 0.3 cm: no se corrige
+[  29.2s] -> BAJAR (punto (0.42, +0.10))
+[  29.2s] pulgar a 3.0 cm (8.0 s)
+[  37.5s]   (0.42, +0.10), pulgar pedido a 3.0 cm. MODELO (juntas medidas): pulgar 3.2, indice 5.3, medio 5.0, anular 5.4, menique 6.3 cm
+>>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. '1.8 4.0' (Enter = saltar): [  37.7s] calibrar: retraso del brazo sobre 1.5 cm 0.3 cm: no se corrige
+[  37.7s] -> BAJAR (punto (0.42, +0.10))
+[  37.7s] pulgar a 1.5 cm (8.0 s)
+[  46.0s]   (0.42, +0.10), pulgar pedido a 1.5 cm. MODELO (juntas medidas): pulgar 1.7, indice 3.8, medio 3.5, anular 3.9, menique 4.8 cm
+>>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. '1.8 4.0' (Enter = saltar): [  46.1s] -> SUBIR (punto (0.42, +0.10))
+[  46.1s] subiendo (16.0 s)
+[  62.3s] -> APROXIMAR (punto (0.48, +0.10))
+[  62.3s] mano sobre (0.48, +0.10) (8.0 s)
+[  70.5s] calibrar: corrige el retraso del brazo sobre 5.0 cm (+0.5, +0.3, +0.4 cm) (8.0 s)
+[  78.6s] -> BAJAR (punto (0.48, +0.10))
+[  78.6s] pulgar a 5.0 cm (8.0 s)
+[  86.9s]   (0.48, +0.10), pulgar pedido a 5.0 cm. MODELO (juntas medidas): pulgar 5.5, indice 7.7, medio 7.5, anular 7.9, menique 8.8 cm
+>>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. '1.8 4.0' (Enter = saltar): [  87.1s] calibrar: retraso del brazo sobre 3.0 cm 0.4 cm: no se corrige
+[  87.1s] -> BAJAR (punto (0.48, +0.10))
+[  87.1s] pulgar a 3.0 cm (8.0 s)
+[  95.5s]   (0.48, +0.10), pulgar pedido a 3.0 cm. MODELO (juntas medidas): pulgar 3.2, indice 5.3, medio 5.0, anular 5.4, menique 6.3 cm
+>>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. '1.8 4.0' (Enter = saltar): [  95.6s] calibrar: corrige el retraso del brazo sobre 1.5 cm (-0.2, -0.6, -0.2 cm) (8.0 s)
+[ 103.7s] -> BAJAR (punto (0.48, +0.10))
+[ 103.7s] pulgar a 1.5 cm (8.0 s)
+[ 112.0s]   (0.48, +0.10), pulgar pedido a 1.5 cm. MODELO (juntas medidas): pulgar 1.4, indice 3.4, medio 3.1, anular 3.5, menique 4.4 cm
+>>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. '1.8 4.0' (Enter = saltar): [ 112.1s] -> SUBIR (punto (0.48, +0.10))
+[ 112.1s] subiendo (16.0 s)
+[ 128.2s] -> APROXIMAR (punto (0.42, +0.00))
+[ 128.2s] mano sobre (0.42, +0.00) (8.0 s)
+[ 136.4s] calibrar: corrige el retraso del brazo sobre 5.0 cm (-0.8, -1.5, +0.4 cm) (8.0 s)
+[ 144.6s] -> BAJAR (punto (0.42, +0.00))
+[ 144.6s] pulgar a 5.0 cm (8.0 s)
+[ 152.8s]   (0.42, +0.00), pulgar pedido a 5.0 cm. MODELO (juntas medidas): pulgar 6.1, indice 8.8, medio 8.6, anular 9.0, menique 10.0 cm
+>>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. '1.8 4.0' (Enter = saltar): [ 153.0s] calibrar: corrige el retraso del brazo sobre 3.0 cm (-2.5, -2.5, -1.2 cm) (8.0 s)
+[ 161.1s] -> BAJAR (punto (0.42, +0.00))
+[ 161.1s] pulgar a 3.0 cm (8.0 s)
+[ 169.4s]   (0.42, +0.00), pulgar pedido a 3.0 cm. MODELO (juntas medidas): pulgar 3.3, indice 5.7, medio 5.4, anular 5.9, menique 6.9 cm
+>>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. '1.8 4.0' (Enter = saltar): [ 169.7s] calibrar: corrige el retraso del brazo sobre 1.5 cm (-3.6, -2.7, -2.0 cm) (8.0 s)
+[ 177.8s] -> BAJAR (punto (0.42, +0.00))
+[ 177.8s] pulgar a 1.5 cm (8.0 s)
+[ 186.2s]   (0.42, +0.00), pulgar pedido a 1.5 cm. MODELO (juntas medidas): pulgar 1.5, indice 3.7, medio 3.5, anular 4.0, menique 5.0 cm
+>>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. '1.8 4.0' (Enter = saltar): [ 186.3s] -> SUBIR (punto (0.42, +0.00))
+[ 186.3s] subiendo (16.0 s)
+[ 202.4s] -> ESPERA (punto (0.42, +0.00))
+[ 202.4s] brazos a la pose de espera (8.0 s)
+[ 210.5s] CALIBRAR ALTURA, pulgar: medido - modelo = -2.06 cm de media (max 4.37, 2 medidas)
+[ 210.5s] CALIBRAR ALTURA, indice: medido - modelo = -2.23 cm de media (max 4.67, 2 medidas)
+[ 210.5s] -> FIN
+[ 210.6s] brazos a la pose de espera (8.0 s)
+[ 219.5s] brazos devueltos al operador
+Registro en /home/utec/unitree_scripts/reto_manipulacion/datos/nivel2_20261212_165622_sim_d7

@@ -42,8 +42,7 @@ Leyenda: ✅ cumple · ⚠️ cumple a medias / falta un dato · ❌ falta.
 
 ## Seguridad (§10)
 - Desviaciones declaradas (`rt/lowcmd` en modo Debug, sin FSM 201, orden "subir y luego abrir" en la salida
-  segura): ✅ están en la tabla de §9. ⚠️ Conviene poner **quién autorizó y cuándo** (el informe del compañero
-  pone "autorización del instructor, 15 de octubre"); si hay un correo o mensaje, citarlo.
+  segura): ✅ están en la tabla de §9. ⚠️ Conviene poner **quién autorizó y cuándo** ; si hay un correo o mensaje, citarlo.
 
 ## Lo más rentable para la próxima sesión en el robot (orden sugerido)
 1. Hito 3 en el robot (tapar la cámara, simular giro): 10 min, sin objetos.

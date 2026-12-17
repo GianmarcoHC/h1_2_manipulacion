@@ -18,7 +18,7 @@ Registro: <carpeta>/supervisor.csv a ~50 Hz (yaw, roll, pitch, piernas, seguimie
 <carpeta>/supervisor_eventos.csv. Las metricas (§9) salen de aqui (herramientas/metricas.py).
 
 "Paso": con rt/lowcmd las piernas estan sostenidas en una postura fija; un paso o un pie que resbala aparece como una
-junta de la pierna que se aparta de donde estaba al empezar (el equipo anterior lo detectaba igual: rodilla 6-9°).
+junta de la pierna que se aparta de donde estaba al empezar (la referencia lo detectaba igual: rodilla 6-9°).
 "Bajar el peso a 0" (arm_sdk) aqui es devolver los brazos al operador (arnes.py los sostiene en la pose de espera).
 """
 import csv
@@ -363,11 +363,22 @@ class Supervisor:
                 self.evento(f"3. mano {ld} NO se abre: esta a {h * 100:.1f} cm de la mesa y no se pudo subir (los "
                             f"dedos golpearian el tablero)")
                 continue
-            try:
-                mano.preforma(ABIERTA, self.cfg["nivel1"]["force_set_gf"], 500)
-                self.evento(f"3. mano {ld} abierta")
-            except Exception as ex:  # noqa: BLE001
-                self.evento(f"3. mano {ld} no responde: {ex}")
+            # Robot 17 dic (nivel 4): el Ctrl+C corto una lectura Modbus a medias y la respuesta pendiente hizo fallar la
+            # orden de abrir ("No Response / Unable to decode"): la mano se quedo cerrada. Reconectar y reintentar
+            for k in range(3):
+                try:
+                    if k:
+                        try:
+                            mano.c.close()
+                        except Exception:  # noqa: BLE001
+                            pass
+                        time.sleep(0.5)
+                        mano.c.connect()
+                    mano.preforma(ABIERTA, self.cfg["nivel1"]["force_set_gf"], 500)
+                    self.evento(f"3. mano {ld} abierta" + (f" (al {k + 1}.o intento, reconectando)" if k else ""))
+                    break
+                except Exception as ex:  # noqa: BLE001
+                    self.evento(f"3. mano {ld} no responde (intento {k + 1}/3): {ex}")
         if subido and espera14 is not None:
             try:
                 time.sleep(1.0)                                    # que la mano termine de abrirse arriba
@@ -422,7 +433,7 @@ class Supervisor:
 
     def _fuerza_seguida(self, encima):
         """El corte de fuerza pide `persistencia_corte` lecturas seguidas por encima: en el robot hay lecturas sueltas
-        corruptas (3187, 1873 gf: equipo anterior, nov 2026) y una sola dispararia la salida segura sin motivo."""
+        corruptas (3187, 1873 gf: referencia, nov 2026) y una sola dispararia la salida segura sin motivo."""
         self._n_fuerza = getattr(self, "_n_fuerza", 0) + 1 if encima else 0
         return self._n_fuerza >= self.cfg["supervisor"].get("persistencia_corte", 3)
 

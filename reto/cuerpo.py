@@ -343,7 +343,7 @@ class Cuerpo:
 
     # --- nivelar ------------------------------------------------------------------------------------------------
     # La IMU del robot real no marca la inclinacion que dice la geometria (montaje, calibracion: ~ -5.4 grados en
-    # pitch segun el equipo anterior). Si el estabilizador usara la referencia del modelo, llevaria el torso a una
+    # pitch segun la referencia). Si el estabilizador usara la referencia del modelo, llevaria el torso a una
     # inclinacion equivocada. NIVELAR, de pie con los pies apoyados y quieto (antes de encender el estabilizador):
     #   inclinacion geometrica = la que dan los angulos MEDIDOS de las juntas si los pies estan planos
     #   desfase = IMU - inclinacion geometrica          (media de unos segundos)
@@ -394,7 +394,7 @@ class Cuerpo:
         orden con kp)."""
         if self.hilo is not None and not self.amortiguado:
             # Fin normal (robot colgado, brazos ya en la pose de soltar): rampa larga, como la salida de 5 s del PDF
-            # §10 (y la de 3 s del equipo anterior con rt/lowcmd)
+            # §10 (y la de 3 s de referencia con rt/lowcmd)
             self.amortiguar("fin del programa", self.c.get("t_soltar_fin_s", self.c["t_soltar_s"]))
         if self.hilo is not None:
             t0 = time.monotonic()
@@ -560,7 +560,7 @@ class Cuerpo:
         roll, pitch, gx, gy = e.imu.roll, e.imu.pitch, e.imu.gyro[0], e.imu.gyro[1]
         # Sosten con la inclinacion FILTRADA (paso bajo de sosten_filtro_s). Con la instantanea, el sosten se
         # recalcula a cada balanceo y le quita al robot la "vuelta" que hace la gravedad: el conjunto queda casi
-        # sin amortiguar y el balanceo crece (equipo anterior, 15 oct; aqui, gemelo 6 dic). 0 = instantanea.
+        # sin amortiguar y el balanceo crece (referencia, 15 oct; aqui, gemelo 6 dic). 0 = instantanea.
         T = self.c.get("sosten_filtro_s", 0.0)
         if self.rp_sosten is None or T <= 0:
             self.rp_sosten = np.array([roll, pitch])
@@ -574,7 +574,7 @@ class Cuerpo:
             es = self.e
             err = pitch - self.ref_pitch
             # El integral solo suma con la cuerda floja (pies con casi todo el peso): si la cuerda lleva peso, el
-            # integral se carga peleando contra ella (gemelo 6 dic: -13 N m con los pies al 60 %; equipo anterior,
+            # integral se carga peleando contra ella (gemelo 6 dic: -13 N m con los pies al 60 %; referencia,
             # 16 oct) y al aflojarla empuja de golpe. Mientras tanto se queda donde esta.
             if es["ki"] and self.carga_est >= es["integral_carga_min"] and not self.sin_lowstate:
                 # tope del termino integral en N m (anti-windup): ki * integral nunca pasa de tope_integral

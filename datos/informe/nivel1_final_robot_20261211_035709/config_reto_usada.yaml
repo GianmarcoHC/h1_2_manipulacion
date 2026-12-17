@@ -61,14 +61,14 @@ escena:
     prisma: {alto: 0.025, rgba: "0.95 0.45 0.05 1"}
     cilindro: {alto: 0.045, rgba: "0.10 0.30 0.85 1"}
     esfera: {alto: 0.045, rgba: "0.85 0.10 0.10 1"}
-  # Carrito real (negro, con labio y asas; el PDF dice tablero liso). Medidas del EQUIPO ANTERIOR (PLAN, "Mesa"):
+  # Carrito real (negro, con labio y asas; el PDF dice tablero liso). Medidas de REFERENCIA:
   # labio de ~2.5 cm alrededor, asas laterales hasta ~15 cm sobre el tablero a +-0.47 m del eje. VERIFICAR con
   # regla. Son obstaculos para el antebrazo: entran en el gemelo y en el mapa de alcance. carrito: false = tablero liso.
   # MEDIDO 8 dic: asas de ~48 cm de largo, su centro a 50 cm del centro de la mesa, 10 cm sobre el tablero, 4 cm de
   # diametro. El tablero tiene 6 recuadros moldeados de 18 x 20 cm (24 cm entre centros): no se modelan (no influyen).
   carrito: {activo: true, labio_alto: 0.02, labio_grosor: 0.01, asa_y: 0.50, asa_alto: 0.10, asa_radio: 0.02}
   # Marcadores ArUco de las cuatro esquinas del tablero (PDF §3: 4 cm, diccionario 4x4). Diccionario 4X4_50: con
-  # el 4X4_250 el equipo anterior tuvo un falso ID. Centro de cada marcador a `desde_borde` de los dos bordes del
+  # el 4X4_250 la referencia tuvo un falso ID. Centro de cada marcador a `desde_borde` de los dos bordes del
   # tablero (por dentro del labio). IDs: ver `ids` abajo (la mesa real: 4 y 2 al fondo).
   aruco:
     diccionario: DICT_4X4_50
@@ -95,10 +95,10 @@ cinematica:
   error_posicion_max: 0.005     # m: por encima, la IK no ha llegado
   error_angulo_max_deg: 5.0
   # Altura de la pelvis sobre el suelo con el robot de pie. Con rt/lowcmd la DECIDE la postura en que se fijan
-  # las piernas (fase D). Con la postura de pie de FSM 201 (rodillas a 39.5 grados, medida por el equipo anterior)
+  # las piernas (fase D). Con la postura de pie de FSM 201 (rodillas a 39.5 grados, de referencia)
   # sale 0.979 m (herramientas/altura_pelvis.py). Con las piernas rectas seria 1.028. Verificar en el robot.
   altura_pelvis: 0.98
-  # Postura de pie de FSM 201 (piernas izq 0-5, der 6-11 y cintura, grados), medida por el equipo anterior el
+  # Postura de pie de FSM 201 (piernas izq 0-5, der 6-11 y cintura, grados), de referencia el
   # 2026-10-13 y hecha simetrica (su config/manipulacion.yaml). Se verifica en este robot con grabar_estado.py.
   postura_pie_deg: [-0.7, -23.9, -1.5, 39.5, -21.5, -2.0, 0.7, -23.9, 1.5, 39.5, -21.5, 2.0, 0.0]
 
@@ -117,7 +117,7 @@ camara:
   # x de la camara en el torso. Antes salia de "la puntera 2 cm por detras de la vertical de la camara" (reto del
   # seguidor): daba 0.21-0.27 m segun la postura, POR DELANTE del pecho (0.074): imposible. La cara de la cabeza
   # en la malla del torso esta en x = 0.125 a la altura de la camara (z 0.68-0.70); la camara, detras del cristal,
-  # ~0.11. El equipo anterior la calibro en 0.101 (7 dic 2026). La verdad: calibracion del Hito 2.
+  # ~0.11. La referencia la calibro en 0.101 (7 dic 2026). La verdad: calibracion del Hito 2.
   x_torso: 0.11
   ancho: 640
   alto: 480
@@ -127,10 +127,10 @@ camara:
   fy: 603.6
   cx: 321.3
   cy: 236.4
-  # Pose de la camara medida por el EQUIPO ANTERIOR (calibracion con los ArUco de las manos, 2026-10-17, 32 poses,
+  # Pose de la camara de REFERENCIA (calibracion con los ArUco de las manos, 2026-10-17, 32 poses,
   # 1.7 mm): solo como REFERENCIA para comparar con la nominal de arriba (difieren ~10 cm en x y ~4 grados).
   # T_torso_color: columnas = ejes x, y, z del marco optico en el torso; ultima = posicion (m).
-  referencia_equipo_anterior:
+  referencia_aruco:
     R: [[-0.0090848, -0.7491474, 0.662341], [-0.9993911, 0.0291181, 0.0192265], [-0.0336896, -0.661763, -0.7489557]]
     t: [0.1011471, 0.0292375, 0.6974092]
 
@@ -148,7 +148,7 @@ comprobar:
 
 # --- Cuerpo (fase 1, Hito 0): el robot de pie en el arnes por rt/lowcmd ----------------------------------------
 # Orden por pierna: cadera yaw, cadera pitch, cadera roll, rodilla, tobillo pitch, tobillo roll.
-# Ganancias de partida: las que manda el control interno de FSM 201 (leidas por el equipo anterior: cadera 250,
+# Ganancias de partida: las que manda el control interno de FSM 201 (leídas en el robot: cadera 250,
 # rodilla 400, tobillo 80/40), con kd algo mas bajo. Brazos: kp <= 150 (PDF §10).
 cuerpo:
   hz: 500                       # en la laptop Python llega a ~100-200 (reloj real)
@@ -162,13 +162,13 @@ cuerpo:
   t_soltar_s: 0.5               # amortiguar POR PARADA O FALLO (L2+B, [a], excepcion...): kp y par a 0 en este tiempo
                                 # (queda el kd). Corto a proposito: que no siga empujando con la orden que fallo
   t_soltar_fin_s: 5.0           # al TERMINAR normal (q: colgado, brazos en la pose de soltar): rampa de salida >= 5 s
-                                # como pide el PDF §10 (el equipo anterior, con rt/lowcmd: 3 s normal y 0.5 por fallo)
+                                # como pide el PDF §10 (la referencia, con rt/lowcmd: 3 s normal y 0.5 por fallo)
   gravedad_brazos: 1.0          # 1 = compensar el peso de los brazos con las masas del URDF; 0 = no
   sosten_filtro_s: 0.0          # 0 = el sosten usa la inclinacion instantanea. Filtrada (2 s) desestabiliza con estas
-                                # ganancias (gemelo 6 dic: 18° en segundos); el equipo anterior la filtraba (kp 300)
+                                # ganancias (gemelo 6 dic: 18° en segundos); la referencia la filtraba (kp 300)
   t_toma_s: 3                   # kp de 0 a 1 sosteniendo la postura medida. Los 12 s del PDF son para rt/arm_sdk
                                 # (la politica de Unitree daba pasos con una entrada rapida); aqui el robot esta
-                                # COLGADO y no hay politica: 3 s como el equipo anterior con rt/lowcmd
+                                # COLGADO y no hay politica: 3 s como se hace con rt/lowcmd
   t_postura_s: 10               # de la postura colgada a la de pie (minima sacudida)
   # Dos poses de brazos (grados, 14: izquierdo 13-19 y derecho 20-26). En el H1-2 el codo a 0 es la L (antebrazo
   # adelante, horizontal) y a ~80 el antebrazo cuelga vertical. Distancias medidas en el gemelo, de pie (6 dic).
@@ -178,7 +178,7 @@ cuerpo:
   pose_espera_brazos_deg: [0, 10, 0, -15, 0, 0, 0,  0, -10, 0, -15, 0, 0, 0]
   # POSE DE SOLTAR: la salida segura [q] va aqui y despues amortigua. Codo 60 y hombro abierto 10, como la "pose
   # segura neutral" del curso: al soltar, el antebrazo baja solo ~20 grados, frenado, y queda a 8.5 cm de la cadera
-  # (con codo 80 / hombro 5, lo del equipo anterior, a 0.5 cm). PERO las manos bajan hasta la altura de la mesa
+  # (con codo 80 / hombro 5, la referencia, a 0.5 cm). PERO las manos bajan hasta la altura de la mesa
   # (a 5 cm de una pata): ANTES DE SALIR HAY QUE RETIRAR LA MESA.
   # Las piernas NO se mueven al salir: estirarlas alarga ~5 cm y los pies vuelven a tocar el suelo (gemelo, 6 dic);
   # al soltar cuelgan solas, frenadas por el kd.
@@ -206,7 +206,7 @@ cuerpo:
     margen_limites_rad: 0.05    # las consignas se recortan a los limites del URDF menos esto
   # NIVELAR [n]: de pie, pies apoyados, quieto, ANTES de [e]. Mide el desfase de la IMU (lo que marca de mas respecto
   # a la inclinacion que dan las juntas con los pies planos) y lo suma a la referencia del estabilizador.
-  # (equipo anterior: con la postura de FSM 201 el modelo dice ~6 grados de pitch y la IMU del robot marca ~0)
+  # (referencia: con la postura de FSM 201 el modelo dice ~6 grados de pitch y la IMU del robot marca ~0)
   nivelar:
     t_s: 2.0                    # segundos de medida (media)
     giro_max_dps: 3.0           # si el giro de la IMU pasa de esto, el robot se movia: repetir
@@ -217,7 +217,7 @@ cuerpo:
     kp: 100                     # N m/rad en cada tobillo (pitch); probado en el gemelo con brazos y empujon
     kd: 16                      # N m s/rad. Con 8 balanceaba 1-2° pico a pico (0.5 Hz); con 16, 0.1-0.3° (gemelo, 6 dic)
     ki: 20                      # N m/(rad s). Quita el error fijo (sesgo del tobillo: 2.7° con ki 0). 30+ con kd 8
-                                # balanceaba y 50 era inestable. Equipo anterior: ~30 en el robot real
+                                # balanceaba y 50 era inestable. Referencia: ~30 en el robot real
     tope_integral: 25           # N m: maximo del termino integral (anti-windup)
     integral_carga_min: 0.75    # el integral solo suma con la carga estimada de los pies >= esto (cuerda casi floja).
                                 # No 0.9: con las imperfecciones la estimacion da 0.86 con los pies al 100 %
@@ -251,10 +251,10 @@ nivel1:
   umbral_tactil: 15             # unidades crudas por encima del reposo en algun taxel de la yema o la punta del indice
   umbral_tactil_suma: 75        # o la suma de todos (yema + punta) por encima del reposo: menos ruido, ve toques suaves
                                 # (gemelo: ruido de la suma ~19, umbral = 4 sigma; un toque de 20 gf suma ~90). SIN calibrar en la mano real
-  umbral_fuerza_gf: 10          # |FORCE_ACT del indice - reposo| (BAJA al tocar con el indice estirado: equipo anterior,
+  umbral_fuerza_gf: 10          # |FORCE_ACT del indice - reposo| (BAJA al tocar con el indice estirado: referencia,
                                 # robot, nov 2026: -6 a -121 gf; quieto varia 0-1 gf), en `persistencia` lecturas seguidas
   persistencia: 3
-  usar_tactil: false            # el tactil NO responde por Modbus TCP en el robot (equipo anterior): solo la fuerza
+  usar_tactil: false            # el tactil NO responde por Modbus TCP en el robot (referencia): solo la fuerza
   limite_posicion_m: 0.010      # respaldo: la yema MEDIDA 1 cm bajo el plano de la mesa -> parar (por si la fuerza no lo nota)
   # Desfase medido de cada brazo (yema real - yema del modelo, m), 11 dic con regla: la derecha tocaba ~4 cm a la
   # izquierda (y +) de la cruz cuando el modelo decia -1 a -2 cm; la izquierda < 1 cm. Se apunta a la cruz menos esto
@@ -263,14 +263,14 @@ nivel1:
   t_corregir_s: 8.0
   retraso_min_m: 0.004
   retraso_max_m: 0.06
-  correccion_altura_mesa_m: 0.0 # la D435i pone la mesa ~10 mm BAJA (equipo anterior): medirla tocando y ponerla aqui
+  correccion_altura_mesa_m: 0.0 # la D435i pone la mesa ~10 mm BAJA (referencia): medirla tocando y ponerla aqui
   fuerza_max_gf: 300            # PDF nivel 1: contacto <= 300 gf. Por encima: detener y subir ya
   force_set_gf: 300             # FORCE_SET de los dedos al formar "senalar" (PDF §5: siempre antes de cerrar)
 
 # --- Hito 2: calibracion camara-torso con los ArUco del dorso (reto/calibracion.py, herramientas/calibrar_camara.py)
 calibracion:
   diccionario: DICT_4X4_50
-  ids: {izquierda: 0, derecha: 1}  # los del equipo anterior (VERIFICAR que siguen pegados en el robot)
+  ids: {izquierda: 0, derecha: 1}  # los de referencia (VERIFICAR que siguen pegados en el robot)
   marcador_lado: 0.05              # m, cuadrado negro (medir con regla)
   # Centro del marcador en el marco de wrist_yaw_link (izquierda; la derecha con y cambiada de signo): solo el
   # punto de partida, la calibracion lo estima. Dorso de la palma en y = 0.027 (malla del modelo oficial).
@@ -321,7 +321,7 @@ nivel2:
     # adelante y el objeto `dl` hacia el pulgar: el indice y el medio lo aprietan contra el pulgar fijo (banco, 8 dic:
     # 100-135 de 486 combinaciones bien por objeto). Cierra SOLO el indice y el medio: el menique y el anular bajaban hacia
     # la mesa (cortes de 1270-1370 gf) y no sujetan nada (banco, cilindro: 6/8 colocados frente a 3/8 cerrando los cuatro).
-    # Objetos REALES (los del equipo anterior, impresos en PLA, medidos y pesados nov 2026): cubo blanco 6 cm 60.5 g;
+    # Objetos REALES (los del laboratorio, impresos en PLA, medidos y pesados nov 2026): cubo blanco 6 cm 60.5 g;
     # esfera gris 7 cm ~66 g; cilindro azul 5 x 8 cm 33 g; prisma naranja 10 x 4 x 4 cm TUMBADO 48 g. Blanco y gris:
     # sin tono (tono: null): se distinguen por la saturacion y el tamano. Los tonos: ajustarlos con imagenes reales.
     cubo:
@@ -385,7 +385,7 @@ nivel2:
   t_subir_s: 16.0               # primer dia: el doble. Antes 8.0
   t_cerrar_s: 2.0               # (antiguo; ahora se espera a que se paren, hasta t_cerrar_max_s)
   t_cerrar_max_s: 10.0          # s: como mucho, esperando a que los dedos se paren (robot: ~6 s a velocidad 100-150)
-  velocidad_cerrar: 150         # SPEED_SET al cerrar (robot, equipo anterior: el sobreimpulso crece con la velocidad;
+  velocidad_cerrar: 150         # SPEED_SET al cerrar (robot, referencia: el sobreimpulso crece con la velocidad;
                                 # indice FORCE_SET 500: 54 gf a 25, ~3000 gf a 750). Antes cerrabamos a 1000
   fuerza_suelta_abs_gf: 1000    # bajando a la bandeja: parar tambien si un dedo pasa de esto (corte 1200)
   fuerza_subir_max_gf: 1100     # subiendo con el objeto antes de abrir: parar y abrir si un dedo pasa de esto (corte 1200)

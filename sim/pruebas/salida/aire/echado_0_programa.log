@@ -1,0 +1,38 @@
+[   0.0s] cuerpo: prestados True, de pie True, congelado False
+[   0.0s] manos conectadas: izquierda, derecha
+1797053005.720989 [7]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[   0.4s] -> MIRAR
+[   0.4s] EN EL AIRE: cilindro ECHADO (eje a 0 grados) virtual en (0.40, +0.12), mesa virtual a z -0.079 del torso (sin camara); mano izquierda
+[   0.8s] -> PLANIFICAR
+[   1.0s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi -70 (relevo: psi -70); holgura de paso 9.0 cm (0.1 s)
+[supervisor    0.6s] vigilando desde aqui: yaw +1.31 grados, camara 3 fotogramas, giro por la mesa no (piernas + IMU)
+[   1.0s] -> PLANIFICAR (cilindro)
+[   1.1s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi -70 (relevo: psi -70); holgura de paso 9.0 cm (0.1 s)
+[   1.1s] -> PREFORMA (cilindro)
+[   2.5s] -> APROXIMAR (cilindro)
+[   2.5s] cilindro: mano izquierda sobre el sitio del objeto (8.0 s)
+[  10.6s] -> BAJAR (cilindro)
+[  10.6s] cilindro: bajando (en el aire) (8.0 s)
+[  18.7s] -> COLOCAR (cilindro)
+
+>>> Pon cilindro entre los dedos COMO SI ESTUVIERA EN LA MESA (apoyado en tu mano, como si fuera el tablero) y pulsa Enter: la mano cierra. [  18.7s] -> CERRAR (cilindro)
+[  19.4s] fuerza 1197 gf en el dedo 4 (> 950): se suelta y se reintenta
+[  19.4s] EN EL AIRE cilindro: al cerrar AGARRADO: angulos [924, 924, 924, 924, 1000, 0] fuerzas [2, 3, -10, -2, 1197, -4] gf -> pulgar si, 4 dedos con algo
+>>> RETIRA tu mano de debajo (pero cerca, por si cae) y pulsa Enter: lo levanta. [  19.4s] -> LEVANTAR (cilindro)
+[  19.4s] cilindro: levantando (16.0 s)
+[  20.2s] SUPERVISOR: fuerza 1222 gf en izquierda 4 (corte 1200, 3 lecturas seguidas)
+[  20.2s] -> SALIDA_SEGURA (cilindro)
+[supervisor   19.8s] SALIDA SEGURA: fuerza 1222 gf en izquierda 4 (corte 1200, 3 lecturas seguidas)
+[supervisor   19.8s] 1. brazos congelados donde estan
+[supervisor   19.8s] 2. brazos subidos a la altura de seguridad (16.0 s)
+[supervisor   36.1s] 3. mano izquierda abierta
+[supervisor   36.3s] 3. mano derecha abierta
+[supervisor   37.3s] 4. brazos en la pose de espera (16.0 s)
+[supervisor   53.3s] 5. brazos devueltos al operador (arnes.py los sostiene)
+[  53.7s] salida segura hecha (fuerza 1222 gf en izquierda 4 (corte 1200, 3 lecturas seguidas))
+[  54.7s] gemelo: cubo -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  54.7s] gemelo: esfera -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  54.7s] gemelo: cilindro -> NO colocado: a (-24.8, -164.5) cm del centro de B2, inclinado 0 grados, velocidad 0.000 m/s
+[  54.7s] gemelo: prisma -> NO colocado: a (-16.0, -129.7) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+[  54.7s] gemelo (arbitro): pie movido 0.0 cm, giro 0.42 grados, fuerza de dedo 2011 gf, contactos no previstos 1
+Registro en /home/utec/unitree_scripts/reto_manipulacion/datos/nivel2_20261212_002325_sim_d7

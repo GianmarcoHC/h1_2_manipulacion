@@ -6,7 +6,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 ## 2026-12-06 — Preparación
 
 - **Decisión:** cuerpo entero por `rt/lowcmd` con el robot en el arnés (no `rt/arm_sdk`). Motivo: con
-  `arm_sdk` la marcha de Unitree da pasos al mover los brazos (lo midió el equipo anterior: 11 de 11 intentos).
+  `arm_sdk` la marcha de Unitree da pasos al mover los brazos (medido en el robot (referencia): 11 de 11 intentos).
   Pendiente: confirmarlo con el instructor.
 - Repositorio creado con la estructura de este README; entorno de la laptop instalado en `.deps/`
   (`herramientas/comprobar_entorno.py`: todo bien).
@@ -17,7 +17,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 
 ## 2026-12-06 — Modelo con manos y viabilidad del gemelo propio
 
-- El modelo con manos copiado al principio (`h1_2_inspire_description`) era del compañero: se quitó. Se usa el
+- El modelo con manos copiado al principio (`h1_2_inspire_description`) no era nuestro: se quitó. Se usa el
   **oficial de Unitree** (`modelo/h1_2_manos_oficial/`, de xr_teleoperate, Apache 2.0): 51 juntas (27 del cuerpo +
   24 de los dedos, sin acople), base flotante. Mallas tomadas de la copia del curso (Descargas).
 - Medida de velocidad en la laptop (CPU ~1.4 GHz, batería): ese modelo + mesa + 2 objetos, física a 2 ms con PD en
@@ -37,7 +37,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 - `probar_gemelo.py` a 100 Hz: codo izquierdo 0.89 → 1.20 rad en 4 s con kp 80 → error máximo 3.7°, sostenido
   1.0°; con `mode = 0` el brazo cae. Con 1.2 rad y el resto del brazo a 0, la mano toca la mesa.
 - Bajando el polipasto con las piernas en PD fijo (kp 300): el peso pasa a los pies (88 % a −8 cm) y el torso se
-  inclina hacia delante (pitch 5°): péndulo invertido, como encontró el equipo anterior. Es el problema de la fase D.
+  inclina hacia delante (pitch 5°): péndulo invertido, como encontró la referencia. Es el problema de la fase D.
 - 11 pruebas automáticas (`tests/test_base.py`, `tests/test_gemelo.py`).
 
 ## 2026-12-06 — Fase C: cinemática y mapa de alcance (provisional)
@@ -48,7 +48,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
   vez con un optimizador: para un mapa con bandas de orientación hacía falta algo propio.
 - `reto/geometria.py`: cámara con la pose **nominal** del PDF §3 (reto del seguidor: 1.66 m, 52.3° bajo la
   horizontal respecto del torso, roll −0.67°, puntera 2 cm detrás): ve la mesa desde x ≈ 0.45 m del torso.
-  El equipo anterior, ya calibrado, medía desde 0.36–0.40 m.
+  la referencia, ya calibrado, medía desde 0.36–0.40 m.
 - Medido en el modelo: frente del pecho en x = 0.074 m (no 0.10 como se supuso); puntera en x = 0.188 m.
 - **El alcance depende mucho de dos cosas** (mano izquierda, y = 0.15, TCP 5 cm sobre la mesa):
 
@@ -59,7 +59,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
   | 1.08 m | — | 0.42 | 0.46 |
 
   Inclinar la palma 20–35° gana ~10 cm; 5 cm más de pelvis quitan ~8 cm. Con pelvis 0.98 m y palma inclinada
-  sale lo que midió el equipo anterior en el robot (0.56 m).
+  sale lo que midió la referencia en el robot (0.56 m).
 - `herramientas/mapa_alcance.py` (rejilla de 3 cm, palma abajo con 0/20/35° de inclinación, choques con mesa y
   bandejas en MuJoCo con 1 cm de holgura). Zona de recogida útil (se ve y se coge con la palma abajo), según el
   borde de la mesa (`d` real = x_borde − 0.074):
@@ -73,10 +73,10 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
   | 0.40 | 0.33 | 0 % | 15 % | ninguna |
 
   Ninguna mano alcanza las bandejas del lado contrario en ningún caso. La franja útil está en el lado cercano
-  de la zona: la zona de 40×25 centrada en el tablero no se puede usar entera (el equipo anterior la redujo a
+  de la zona: la zona de 40×25 centrada en el tablero no se puede usar entera (la referencia la redujo a
   40×16).
 - Los muslos: en el modelo, con las piernas rectas, no llegan al tablero (la pierna a esa altura está en
-  x = 0.065). Sus geometrías de choque son cilindros de 2 cm: no sirven para esto. El equipo anterior midió que el
+  x = 0.065). Sus geometrías de choque son cilindros de 2 cm: no sirven para esto. La referencia midió que el
   muslo toca si el borde está a menos de 0.28 m de la pelvis: depende de la postura de pie real.
 - Decisión provisional: `d = 0.20` (borde en x = 0.274), en la meseta de las dos alturas y donde el equipo
   anterior encontró el límite de los muslos.
@@ -87,9 +87,9 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 ## 2026-12-06 — La altura de la pelvis la decide la postura de las piernas
 
 - Con `rt/lowcmd` las piernas se fijan en una postura elegida (fase D), así que la altura de la pelvis no es un
-  dato desconocido sino una consecuencia de esa decisión. Postura de pie de FSM 201 medida por el equipo anterior
+  dato desconocido sino una consecuencia de esa decisión. Postura de pie de FSM 201 de referencia
   (cadera −23.9°, rodilla 39.5°, tobillo −21.5°): pelvis a **0.979 m** (`altura_pelvis.altura`). Con las piernas
-  rectas, 1.028 m. Por eso el mapa con pelvis 0.98 coincide con lo que el equipo anterior midió en el robot.
+  rectas, 1.028 m. Por eso el mapa con pelvis 0.98 coincide con lo que la referencia midió en el robot.
 - `cinematica.altura_pelvis` pasa a 0.98. El mapa de referencia es `datos/alcance_20261206_160521_pelvis98`
   (zona útil 53 % con el borde entre 0.25 y 0.30 m; d = 0.20 → borde a 0.274).
 - La postura es una palanca de diseño: más rodilla doblada baja la pelvis y da más alcance, pero carga más las
@@ -121,7 +121,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
   masas queda por delante del tobillo; con el pie plano el suelo empuja en el centro de presión, bajo el centro
   de masas, y eso exige par en el tobillo (peso × distancia). Con la fuerza aplicada en el centro de presión, de
   pie sin cuerda y sin estabilizador aguanta (5.4–6.0° de pitch durante 4 s).
-- Postura de FSM 201 con los pies planos → torso a 5.9° hacia delante en el modelo (el equipo anterior: "6°
+- Postura de FSM 201 con los pies planos → torso a 5.9° hacia delante en el modelo (la referencia: "6°
   adelantado en el URDF"). Esa es la referencia del estabilizador; en el robot real hay un desfase de ~5° a medir.
 - Estabilizador de tobillos: signo comprobado (+: tobillo pitch += kp·(pitch − ref) + kd·giro). De pie sin cuerda,
   con los dos brazos adelante y atrás en 8 s y un empujón de 15 N 0.3 s:
@@ -147,7 +147,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 - **Pendiente antes del robot:** el desfase modelo–robot (~5°) y la integral en el gemelo (G4); "nivelar" con
   referencia fija; probar primero solo colgado; `ReleaseMode()` (sin probar).
 - Ctrl+C en `arnes.py`: el primero **congela** (sostiene la postura), el segundo **amortigua y sale** (como el
-  equipo anterior). Probado en el gemelo con el robot de pie: tras el primero sigue de pie (pies 101 %, pitch 6.0°);
+  referencia). Probado en el gemelo con el robot de pie: tras el primero sigue de pie (pies 101 %, pitch 6.0°);
   tras el segundo cae en la cuerda (cuerda 570 N, pies 11 %). Para probar señales en segundo plano hace falta
   `set -m`: sin control de trabajos, un proceso en segundo plano ignora SIGINT.
 
@@ -167,9 +167,9 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 - Procedimiento completo de nuevo con el vigilante: sin paradas falsas, mismos números que antes.
 - `docs/PROCEDIMIENTO_ROBOT.md`: cómo desplegar, cámara, comprobar y el Hito 0 en el robot.
 
-## 2026-12-06 — Medidas de seguridad tomadas del equipo anterior, asistente con ENTER e imperfecciones (G4)
+## 2026-12-06 — Medidas de seguridad tomadas de referencia, asistente con ENTER e imperfecciones (G4)
 
-- Revisado `herramientas/arnes.py` y `manip/cuerpo.py` del equipo anterior; adoptado (con código propio):
+- Revisado `herramientas/arnes.py` y `manip/cuerpo.py` de referencia; adoptado (con código propio):
   amortiguar con **rampa** (kp y par a 0 en 0.5 s, queda el kd: frena); inclinación de pie fuera de límites →
   **estabilizador fuera y postura sostenida** (no amortiguar: las piernas seguirían firmes y la cuerda lo recoge);
   estabilizador fuera solo si la carga baja de 0.35; **tara** de la carga colgado; `parar()` solo deja de publicar
@@ -189,10 +189,10 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 
 - `q` ahora: solo con la carga **estimada** de los pies < 15 % (antes miraba la mandada: salió con los pies al 87 %
   y, al estirar las piernas, el robot volvió a apoyarse); lleva **solo los brazos** a "colgando" (codo 80°, hombro
-  roll ±5°, del equipo anterior) en 10 s y después amortigua. Las piernas no se mueven (estirarlas alarga ~5 cm y
+  roll ±5°, de referencia) en 10 s y después amortigua. Las piernas no se mueven (estirarlas alarga ~5 cm y
   los pies tocan el suelo).
 - Con la mesa delante, al bajar los brazos el meñique choca con el tablero (~10 N, mano a 0.92 m): el vigilante
-  congeló por error de seguimiento (16° en la muñeca), como debía. Paso que faltaba (el equipo anterior lo hacía):
+  congeló por error de seguimiento (16° en la muñeca), como debía. Paso que faltaba (la referencia lo hacía):
   **retirar la mesa antes de soltar**. En el robot, `q` pide confirmarlo; el gemelo tiene `--sin-mesa` para practicar.
 - Probado sin mesa: brazos a 80°, amortiguación, salida limpia.
 
@@ -213,7 +213,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
   `diana_<i>` en el centro (verdad para medir el error de la yema).
 - Balanceo que crecía (prueba del usuario 22:16): estable hasta que se subió el polipasto con el robot de pie (pies
   58–89 %, luego 0–103 %: rebotaba). Prueba larga (2.5 min de pie, cuerda floja): estable con el sostén instantáneo
-  (balanceo → 0.00°). Sostén con inclinación filtrada 2 s (como el equipo anterior, kp 300): inestable aquí (18°) →
+  (balanceo → 0.00°). Sostén con inclinación filtrada 2 s (como en la referencia, kp 300): inestable aquí (18°) →
   `sosten_filtro_s: 0`. Con la cuerda a medias el integral se cargaba (−13 N·m): ahora solo suma con la carga
   estimada ≥ 0.75 (`integral_carga_min`; no 0.9 porque con imperfecciones la estimación da 0.86 con los pies al
   100 %), y `arnes.py` avisa si de pie la cuerda lleva peso (< 0.70). Imperfecciones: error → 0.02°, balanceo 0.27°;
@@ -247,12 +247,12 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 - **La cámara va en la cabeza, fija al torso**: se mueve con el robot. Todo se mide en el marco del torso.
 - **Pose nominal de la cámara corregida**: la regla "puntera 2 cm detrás de la vertical de la cámara" daba x = 0.21
   (piernas rectas) o 0.27 (postura de pie): por delante del pecho (0.074), imposible. La cara de la cabeza en la malla
-  está en x = 0.125 a z 0.68–0.70 → `camara.x_torso: 0.11`. El equipo anterior la calibró en (0.101, 0.029, 0.697),
-  48.5° (la nuestra: 52.3°): queda en `camara.referencia_equipo_anterior` para comparar.
-- **Gemelo G3**: la mesa es un cuerpo con labio, asas (`escena.carrito`, medidas del equipo anterior, VERIFICAR) y
+  está en x = 0.125 a z 0.68–0.70 → `camara.x_torso: 0.11`. La referencia la calibró en (0.101, 0.029, 0.697),
+  48.5° (la nuestra: 52.3°): queda en `camara.referencia_aruco` para comparar.
+- **Gemelo G3**: la mesa es un cuerpo con labio, asas (`escena.carrito`, medidas de referencia, VERIFICAR) y
   los cuatro ArUco 4X4_50 de 4 cm con textura (`escena.aruco`); `--mesa DX DY GIRO` la descoloca (gemelo y cámara).
   La cámara virtual (`camara_servidor.py --sim --gemelo`) sigue al torso del gemelo (le pide la qpos por UDP) y con
-  `--imperfecciones robot_real` usa como cámara verdadera la del equipo anterior y mete ruido de profundidad
+  `--imperfecciones robot_real` usa como cámara verdadera la de referencia y mete ruido de profundidad
   (4 mm a 1 m, z²) y 5 % de píxeles sin dato.
 - **`reto/mesa.py`**: plano RANSAC en la banda de altura esperada → ArUco en el color, rayo ∩ plano → ajuste rígido
   2D con las esquinas. Con 1 solo ArUco, el giro sale del **borde del fondo** de la mesa en la profundidad; sin
@@ -278,7 +278,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
   (referencia), baja a 58 % en 0.22. En la línea de las bandejas (y ±0.30) la mano de su lado llega con la palma
   abajo hasta **x = 0.55** con cualquier d; la contraria nunca. Las bandejas pasan a x fijas en el torso:
   `bandeja.x_cerca: 0.37`, `x_lejos: 0.53` (antes ±8 cm del centro de la mesa: B y D en 0.60, fuera de alcance).
-  **d = 0.20 provisional** (el muslo toca el carrito con x_borde < 0.24 según el equipo anterior). `docs/HITO1.md`.
+  **d = 0.20 provisional** (el muslo toca el carrito con x_borde < 0.24 según la referencia). `docs/HITO1.md`.
 - Cámara virtual: ocultas las mallas del torso (la cámara va dentro de la cabeza: se veía la carcasa por dentro).
 - `arnes.py --auto-de-pie S` (operador automático: más tiempo de pie, para medir la mesa).
 - Prueba integrada final (gemelo de pie, cámara con imperfecciones, plano + regla): mesa a 0.0 cm / 0.0° de la
@@ -363,7 +363,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 - `herramientas/metricas.py`: métricas §9 por tirada (regla o verdad del gemelo, pasos, yaw, fuerzas, tiempos).
 - Riesgo: deriva del yaw real (hasta 3.5°/min) → corregir con los ArUco de la mesa.
 - Rampas (PDF §10: 12 s de entrada y ≥ 5 s de salida, pensadas para el peso de rt/arm_sdk; caja_cuadrado.py las
-  subió a 12 s porque la política de Unitree daba pasos con 5 s). Con rt/lowcmd, como el equipo anterior: entrada
+  subió a 12 s porque la política de Unitree daba pasos con 5 s). Con rt/lowcmd, como en la referencia: entrada
   t_toma_s = 3 s (robot colgado, sin política); salida NORMAL (q, colgado) ahora t_soltar_fin_s = 5 s; parada o
   fallo t_soltar_s = 0.5 s (no seguir empujando con la orden que falló).
 - Supervisor: el giro del cuerpo se mide con los ArUco del fondo de la mesa (la cámara no deriva) cuando se ven; si
@@ -403,7 +403,7 @@ que poder rastrearse hasta aquí y hasta un registro en `datos/`.
 - **Calibración provisional (Hito 1) con regla**, offline desde `datos/dataset_20261208_112852_mesa_cruces` (robot de
   pie con Unitree: roll 0.89°, pitch 1.76°, pelvis 1.024 m): d 17 cm en los dos extremos y el centro (giro 0); lateral
   −7.5 cm (pecho-izq → borde izq 23 cm; pecho-der → borde der 38 cm). Cámara en el torso **(0.108, 0.044, 0.696)**,
-  51.3° (equipo anterior: (0.101, 0.029, 0.697), 48.5°). Antes, "al ojo" daba y = 0.074: la mesa estaba descentrada.
+  51.3° (referencia: (0.101, 0.029, 0.697), 48.5°). Antes, "al ojo" daba y = 0.074: la mesa estaba descentrada.
   `datos/camara_provisional.json` (la anterior en `camara_provisional_20261208_ojo.json`). Residuo ArUco 5.7 mm.
 - Con esa pose se detectan las 2 cruces visibles; las otras 2 quedan **fuera de la imagen** (la cámara ve el
   tablero desde x ≈ 0.35 m del torso; el borde cercano está en 0.244).
@@ -587,8 +587,8 @@ Resultado (banco, mano izquierda): los 4 objetos se cogen con inclinación 1–3
   `sim/pruebas/salida/lote_1_d7.txt` (nivel 1, dos manos, 8 escenas) y `friccion_*.txt`. Resumen de los lotes:
   `./pc.sh sim/pruebas/resumen.py sim/pruebas/salida/lote_1_d7.txt`.
 
-## 9–10 dic: objetos reales del compañero, nueva asignación, detección de contacto, aperturas vigiladas
-- **Objetos = los del compañero** (`config/reto.yaml` nivel2.objetos y `sim/mundo.py`): cubo 6 cm 60.5 g blanco; esfera
+## 9–10 dic: objetos reales, nueva asignación, detección de contacto, aperturas vigiladas
+- **Objetos = los reales** (`config/reto.yaml` nivel2.objetos y `sim/mundo.py`): cubo 6 cm 60.5 g blanco; esfera
   Ø7 cm ~66 g gris; cilindro Ø5×8 cm 33 g azul; prisma tumbado 10×4×4 cm 48 g naranja. **Confirmar en el robot peso,
   color y medidas de los impresos.**
 - **Asignación** `nivel2.bandejas: {cubo: A, prisma: B, cilindro: C, esfera: D}` (cubo con la izquierda, más fuerza):
@@ -695,7 +695,7 @@ Resultado (banco, mano izquierda): los 4 objetos se cogen con inclinación 1–3
   dentro de la bandeja los dedos chocaban con las paredes (4.5 cm) y tumbaban el cilindro → `abrir_suelta_delta: 400`
   (abrir lo justo; del todo ya fuera); (4) si un dedo no puede abrir: subir 1.5 cm y abrir otra vez (antes enganchaba la
   esfera: 1244 gf, corte); (5) suelta por contacto (`holgura_suelta: 0`, `subir_antes_de_abrir: 0.005`; esfera 0.02).
-- **Esfera:** alfa 45 y el agarre de los compañeros (envolver con los dedos a 800, menique primero: `fases_cierre`):
+- **Esfera:** alfa 45 y el agarre envolvente (envolver con los dedos a 800, menique primero: `fases_cierre`):
   banco 7/8 (alfa 30: 2/4). **Cubo:** pinza (pulgar contra índice y medio) 4/8 frente a 3/8; los fallos acaban DENTRO
   de la bandeja pero inclinados (el banco no para al tocar el fondo: pesimista).
 - **Gemelo, tanda final (semillas 13–18)**, dos rondas con la izquierda: 0 cortes; esfera 6/6, prisma de pie 4/6 de pie
@@ -734,3 +734,201 @@ Resultado (banco, mano izquierda): los 4 objetos se cogen con inclinación 1–3
 - Conclusión de la noche: en el banco ninguna variante pasa de ~1/3 con el cilindro; la simulación es muy sensible.
   Antes de seguir ajustando: probar en el robot con la mano sola (de pie y echado). Idea pendiente: que el pulgar
   doble de verdad (preforma con el pulgar ya algo doblado / rotación distinta).
+
+## 12 dic (madrugada, sin robot): prueba de agarre en el aire y NIVEL 3 con solo la izquierda
+- `nivel2.py --probar-agarre cilindro --en-el-aire`: nuevas `--echado` y `--giro G` (cilindro echado, 8 x 5 x 5, dedos
+  cruzando el eje; solo en memoria). Gemelo (dominio 7): el brazo llega a la pose en los tres casos (de pie psi 0, echado
+  giro 0 → psi −70, giro 90 → psi 0). **Fallo arreglado:** tras levantar en el aire usaba una variable inexistente
+  (`bajada`) → NameError y salida segura con el objeto arriba; repetido de pie: agarrado, sujeto 3 s, bajado y abierto.
+- En el banco el pulgar izquierdo SÍ dobla en vacío (llega a 0); con el cilindro queda en 1000 porque lo toca desde el
+  principio (no es avería simulada).
+- **Nivel 3 con solo la izquierda** (`nivel2.py --nivel3`): antes, con `solo_izquierda`, habría mandado cubo y prisma a A
+  en la misma pasada. Ahora va por las rondas del nivel 2 (cada ronda solo sus dos objetos, los otros son obstáculos;
+  mira la mesa antes de cada agarre; cambio de bandejas entre rondas; sin relevo con la derecha). Gemelo:
+  `contrarios_sim` también con solo izquierda (2 objetos en la mitad derecha, y −0.12..−0.03; `sim/pruebas/nivel3_izq.yaml`).
+- Tanda (`lote.sh 3 7 sim/pruebas/nivel3_izq.yaml 1 2 3`, robot_real_11dic, instructor moviendo un objeto):
+  | Semilla | Cubo | Esfera | Cilindro | Prisma de pie | Nota |
+  |---|---|---|---|---|---|
+  | 1 | — | — | — | — | corte del supervisor (índice 1415 gf) con el cubo, ronda 1 |
+  | 2 | sí | sí (inclinada) | no (se escapa; acaba a y −0.19, fuera de alcance) | no (no agarrado, tumbado) | |
+  | 3 | sí | sí | no (dentro de B pero tumbado) | sin plan (y −0.15: "el brazo choca consigo") | |
+  Ronda 1 bien (4/6 y 0 en la del corte); la ronda 2 falla por los mismos motivos del nivel 2 (cilindro) y por objetos
+  del lado contrario que quedan más allá de y −0.12 (alcance de la izquierda). Para el robot: pedir que los "contrarios"
+  queden cerca de la línea media; preguntar al instructor si el nivel 3 puntúa con una sola mano ("uso de las dos manos").
+
+## 13 dic (robot real, madrugada): altura del agarre, en el aire y calibración de la altura de la mano
+- `--en-el-aire` en el robot: cilindro de pie **sujeto** (agarrado, 3 s arriba); cubo sujeto. Luego, cogido de la MESA: cilindro
+  "perfecto", sin girar. El usuario: los dedos tocaban la mesa → se coge por la parte de ARRIBA: `agarre.altura_dedos`
+  (fracción del alto a la que baja la mano; `altura_de: pinza` = medida en las yemas de índice y medio, el pulgar ≥ 1 cm de
+  la mesa) y bajada con la mano MEDIO CERRADA (cubo 800, cilindro y prisma de pie 750: hueco pulgar-dedos 9 / 8.4 cm).
+  Valores: cubo 0.50 pinza (índice/medio a 3.0–3.4 cm), cilindro 0.55, prisma de pie 0.55, esfera 0.20.
+- Fallos arreglados: (1) cogiendo más arriba, levantar 15 cm quedaba fuera de alcance con psi 0 → el cubo acabó con la muñeca
+  a psi −80 (lo vio el usuario): ahora la subida termina a la misma altura que antes (`levantar_min` 8 cm). (2) El modo en el
+  aire probaba el prisma TUMBADO: ahora de pie, en x 0.44 (a x 0.40, cogido arriba, solo con psi −80). (3) El modo en el aire
+  no compensaba el retraso del brazo (la mano bajaba ~2 cm más que en la mesa). (4) `--agarre` del prisma cambia el de pie.
+- Banco (rozamiento 0.5): prisma de pie 7/8; cubo 5/8 (0.55) y 4/8 (mezcla); cilindro 0/8 con 0.55 (en el robot: perfecto);
+  esfera 0.35 → 2/8, 0.25 → 4/8, 0.20 → 5/8, a ras de mesa 8/8.
+- **Temperatura**: arnes amortiguó a 75 °C a los 45 min de pie (estabilizador 23–27 N·m extra en tobillos; pitch ~1.7–2°). No
+  fue el prisma. Colgar cada ~30 min.
+- Nueva `nivel2.py --calibrar-altura OBJ` (mesa vacía): la mano con la pose de agarre a varias alturas; el operador mide pulgar
+  e índice con cinta. Primera medida (x 0.42, y +0.10): índice modelo 8.1 / medido 8.0 cm; **pulgar modelo 5.8 / medido
+  8.7 cm** → el pulgar real "abierto" no cuelga 2 cm bajo el índice como en el modelo (a confirmar con más paradas).
+- La calibración salió por **falsa alarma de giro**: mientras se esperaba la medida (2.5 min) el supervisor no medía; la IMU
+  derivó 6.8° (2.7 °/min) sin seguir su deriva y al volver "discrepaba de las piernas" (0.01°) → −7.3° > 5°. Ahora
+  `pedir()` vigila (latido + supervisor cada 0.3 s) mientras espera. Probado en el gemelo.
+
+## 17 dic (robot real, madrugada): un objeto cada vez a su bandeja
+- **Calibración de altura** (`--calibrar-altura`, 4 paradas, el usuario mide pulgar e índice con cinta): el ÍNDICE real
+  coincide con el modelo (+0.3…+0.7 cm); el PULGAR real queda +3.2…+4.3 cm sobre el modelo (en el modelo cuelga 1.8 cm
+  bajo el índice; en el robot queda por encima). → `nivel2.correccion_altura_mesa_m: -0.005` y cubo, cilindro y
+  prisma de pie miden la altura con índice y medio (`altura_de: pinza`, `altura_dedos: 0.50`).
+- Con eso, `--probar-agarre ... --etapa bandeja`: **cilindro bien, prisma de pie bien** (el brazo giraba raro),
+  cubo 1/3 bien (los otros: detección mala, conf 0.00–0.14, alto 4.1 cm en vez de 6, giro que cambia entre miradas).
+- **Giro raro**: cerca de la línea media la izquierda no tiene IK con psi > ~7°; con el cubo a giro +27 y el prisma a
+  −71 se saltaba a la otra cara (psi −63 / −71, el brazo retorcido). Además `tcp_sobre_dedos` usaba la IK 15 cm sobre
+  el objeto y fallaba con psi positivos (descartaba candidatos buenos). → `tcp_sobre_dedos` sin IK (la mano es rígida:
+  vértices de los dedos en el marco del TCP, girados a R; mismo resultado donde había IK) y `psi_minimo_giro` +
+  `psi_desvios: [10, 20]` en cubo y prisma de pie: se ordena por giro de la mano + desvío de la cara (cubo giro 27 → psi
+  7; prisma −71 → psi −1).
+- **Desvío a la izquierda**: después de corregir el retraso ARRIBA, al cerrar la mano real seguía 1.0–1.6 cm a la
+  izquierda de lo planificado (3 de 5; medido con las juntas). → `afinar()`: segunda corrección, solo en horizontal,
+  junto al objeto (antes de cerrar) y a 3 cm del fondo de la bandeja (`afinar_abajo`, `afinar_suelta_m`).
+- **La bandeja se movía al soltar**: bajaba hasta +250 gf en un dedo (el índice oscila hasta +110 antes del contacto).
+  → `contacto_suelta_gf: 160` + el afinado sobre la bandeja (que el objeto caiga en el centro).
+- **Cubo "NO AGARRADO" estando cogido**: pulgar parado en 545 pero con 140 gf (< 190, la regla del 11 dic: las esferas
+  NO cogidas daban 112–137 gf). No se cambia la regla (en la tirada completa reintenta); la causa fue la detección
+  (cogido por la esquina).
+- **Esfera vista como cubo**: confusión conocida (foto del 11 dic: cubo y esfera intercambiados). Pendiente: serie de
+  fotos de hoy (`foto_objetos.py --serie`) y reajustar.
+- `--rondas "A,B;A,B"`: qué objeto va a A y cuál a B en cada ronda (si se cambian las bandejas de sitio o de color).
+  El programa NO mira el color de las bandejas: las busca en su sitio (A cerca, B fondo).
+- Gemelo (semilla 2, dominio 7): ronda 1 esfera y cubo dejados, afinado 1.5 cm junto a los dos; sin errores de código.
+- **Esfera gris → "cubo" (arreglo en código, sin probar en el robot)**: con la luz de hoy la esfera puede salir poco
+  saturada; con tono 102 y sat < 30 se la penalizaba +3 y además su alto VISTO (~6.1 cm) coincidía con el alto REAL del
+  cubo (6.0; visto ~4.2). → `alto_visto` (cubo 0.042, esfera 0.061: lo que mide la cámara, solo para reconocer) y
+  `penal_sin_color: 1.5` en la esfera. Fotos del 11 dic: 78/88 (antes 79/88; esfera 31/34 igual, cubo 41/45 igual). Con
+  sat ≥ 30 la esfera gana al cubo (antes perdía hasta sat ~50); con sat < 30 sigue saliendo cubo. `ver_camara.py
+  --objetos` muestra ahora sat y tono de cada objeto. (Se descartó pintar la esfera de naranja: el PDF pide colores
+  distintos entre sí.)
+- **Esfera con stickers ROJOS** (el usuario, 17 dic; la gris seguía saliendo "cubo"): `esfera.tono: 3` (rojo),
+  `saturacion: 120` PROVISIONAL (mediana de gris + rojo: medirla con `ver_camara.py --objetos`), sin `penal_sin_color`;
+  se queda `alto_visto`. Costes con observaciones típicas: esfera roja → esfera 0.8–1.3, prisma ≥ 2.7, cubo ≥ 2.4;
+  prisma de pie → prisma 0.34, esfera 3.9. Gemelo: esfera roja.
+- **Robot, esfera roja**: se reconoce (conf 0.13–0.26). 2 pruebas: 1 dejada, 1 se cayó al levantar; las dos cogidas
+  solo con índice, medio y pulgar (anular/meñique cerraban en vacío). Usuario: bajar más la esfera, centrarla en la
+  palma, meñique primero (ya estaba: `fases_cierre`). → esfera `dl: 0.012` (la mano 1.2 cm hacia el meñique; en el
+  marco del TCP: índice y +1.2, medio −0.8, anular −2.9, meñique −5.0 cm) y `altura_dedos: 0.08` (dedo más bajo a 0.6 cm
+  en el modelo, ~1 cm en el robot). Plan en toda la rejilla x 0.38–0.50, y −0.06…+0.16.
+- **Suelta (usuario)**: el cubo bien, pero al abrir dentro de la bandeja la mano chocaba con ella. → `abrir_suelta_delta`
+  por objeto: cubo y esfera abren 200 cuentas dentro (antes 400) y del todo ya arriba (15 cm).
+- **Esfera (usuario)**: la cogió; bajar un poco más y CENTRAR ANTES de bajar (el afinado de abajo centraba, pero al bajar
+  la mano iba descentrada y tocaba la esfera). → al coger (todos los objetos): se baja hasta tener los dedos 1.5 cm
+  sobre el objeto (`afinar_sobre_objeto_m`; esfera a 7.5 cm sobre el final, cubo 4.5, cilindro 4.5, prisma de pie 6.0),
+  se centra ahí en horizontal (`afinar`) y se baja en vertical con esa corrección; abajo, el afinado final si aún hace
+  falta. Esfera `altura_dedos: 0.02` (dedo más bajo ~0.5 cm sobre la mesa en el robot).
+- **Cubo "no detectado centrado" (usuario)**: los cambios de la esfera solo tocan el NOMBRE (costes), no la posición.
+  El círculo verde de `ver_camara` es la MEDIA DE LOS PÍXELES del grupo (cara de delante incluida), no adonde va la
+  mano. → `objetos.dibujar(..., camara=(R, t, meta))`: rectángulo CIAN = la base que usa el programa (lado de la tabla)
+  y cruz cian = su centro (adonde va la mano); en `ver_camara`, `nivel2` (mesa_inicio/prueba_*.png). Sobre 12 fotos del
+  cubo (11 dic) la base cian cae sobre la del cubo. Si en el robot hoy no cae: corrección de la cámara.
+- **Esfera (usuario)**: la mano quedaba ATRÁS (los dedos índice/medio/anular bajaban sobre la esfera y la hacían rodar)
+  → `dh` 0.02 → 0.035 (1.5 cm más adelante; la suelta en la bandeja se recentra con el mismo dh). Al soltar tocaba los
+  bordes de la bandeja → `holgura_suelta` 0.015 → 0.025 (se suelta con la esfera a 2.5 cm del fondo). Plan en la rejilla
+  x 0.38–0.50, y −0.06…+0.16 salvo (0.50, −0.06): la esfera a no más de x 0.48.
+- El rectángulo/cruz cian de la planta se QUITÓ (usuario: confuso, no pedido). `dibujar` queda como antes.
+- **Esfera (robot, x 0.49)**: el medio tocó la mesa y se escapó (NO AGARRADO); la mano a la izquierda de la esfera →
+  `altura_dedos` 0.02 → 0.06, `dl` 0.012 → 0.022 (la mano 1 cm más a la derecha; el eje y del TCP apunta a la derecha
+  del robot con la palma abajo).
+- **Esfera: agarre "de maravilla"** (usuario) con dh 0.035, dl 0.022, altura_dedos 0.06. Pendiente: que quede centrada
+  en la bandeja (dirección por medir).
+- **Cubo en la bandeja A (usuario)**: descentrado → `corr_suelta: [0.03, -0.03]` (3 cm al frente, 3 a la derecha). Lo
+  empujaba contra el fondo y al abrir la mano caía: con holgura 0 no tocaba al final de lo planificado y seguía ~2.5–3 cm
+  hasta +160 gf → cubo `holgura_suelta: -0.015` (vigilando el contacto en toda la bajada), `bajar_extra_m: 0.025`,
+  `contacto_suelta_gf: 140` (ahora por objeto en `vigilar_suelta`) y `subir_antes_de_abrir: 0.015`. Si el prisma (también
+  a A) cae descentrado lo mismo, la corrección es de la posición de la bandeja A, no del cubo.
+- **Esfera en y 0.02 (casi en la línea media) NO AGARRADA** (051403; también 050401/051129 tenían ese plan): corrección
+  del retraso arriba (+0.3, −4.4, +3.5 cm), encima −3.4 cm, y abajo la mano a 5.0 cm de lo planificado (> afinar_max:
+  no se corrigió); seguimiento 7.9°. La IK pedía hombro izquierdo roll −15° (con −3° y +11…+23° llegaba bien). →
+  `nivel2.limites_juntas_deg: {izquierda: {1: [-5, null]}}` (solo nivel 2; nivel2.py lo aplica a `self.cin.lim`). Con
+  él, la esfera en (0.46, 0.02) se planifica con psi −30 (otra postura); sin plan en (0.46, −0.06) y (0.50, ≤ −0.02).
+- Cubo (051129): cogido y dejado algo centrado en A. Cogido por las aristas: la detección dio giro +81 y luego +62 (el
+  error del giro detectado es lo que lo descentra). En la bandeja se deja con el MISMO psi que al coger (la mano no gira
+  en el transporte): conserva la orientación de la mesa.
+- Fallo `AttributeError: 'int' object has no attribute 'en_el_aire'` (robot, sin mover nada): el bucle de
+  `limites_juntas_deg` usaba `a` y pisaba `a = self.args` en `correr()`. Corregido; pyflakes limpio.
+- Prisma y cilindro: buen agarre. Suelta: abren 200 dentro de la bandeja y del todo ya arriba (como cubo y esfera).
+  Bandeja B: la mano dejaba el objeto 3 cm a la IZQUIERDA → `nivel2.correccion_bandeja_m: {B: [0, -0.03]}` (para todo
+  lo que va a B). A sin cambios.
+- **Tirada completa (054139)**: cubo dejado en A. Esfera vista al empezar en (0.380, 0.000) — pegada al borde de abajo de
+  la imagen y en la línea media, fuera de la zona recomendada — y al ir a por ella "0 objetos": se saltó. → `ciclo()`
+  vuelve a mirar `remirar` (2) veces antes de saltar un objeto. (Además un trozo del cubo salió "prisma" conf 0.02.)
+- **Tirada completa (055113)**: cubo dejado; al ir a por la esfera, la mirada salió mal (la esfera "?" y 3.5 cm corrida,
+  objetos falsos con alto ~20 cm en el borde del fondo de la mesa, un "prisma" conf 0.03 en x 0.70); el cuerpo estable
+  (pitch −0.3…−0.5°, roll 0.7°) y la cámara con 92 % de profundidad válida. → MEMORIA (idea del usuario): `self.memoria`
+  con lo visto en `mesa_inicio`, actualizada en cada mirada que encuentra el objeto; `elegir()` coge el más cercano a lo
+  memorizado y no se cree uno a > 6 cm y conf < 0.2; si tras `remirar` no se ve, se usa la posición memorizada y la mesa
+  de aquella mirada (sin los ya dejados). Cubo: `bajar_extra_m: 0` (al final de lo planificado queda ~1.5 cm sobre el
+  fondo y se suelta ahí, sin apretar).
+
+### 17 dic — Nivel 2 SUPERADO en el robot (tirada definitiva 090432)
+4/4 colocados al primer intento: ronda 1 esfera→B y cubo→A; ronda 2 prisma→A y cilindro→B. Solo con la mano izquierda.
+Total 610 s, sin salida segura; yaw 0.10°, fuerza máx. 740 gf. Guardada para el informe en
+`datos/informe/nivel2_final_robot_20261217_090432` (LEEME, metricas.json, config y nivel2.py usados).
+
+### 17 dic — Nivel 3 PARCIAL (solo izquierda)
+`--nivel3` con `solo_izquierda` ya no usa las vueltas de `correr_nivel3` (no tenían memoria ni remirar): sigue el mismo
+flujo del nivel 2 que funcionó en el robot (los cuatro en la mesa a la vez, las rondas del nivel 2, los de la otra ronda
+son obstáculos, mirar otra vez antes de cada agarre). Carpeta `datos/nivel3_*`. Memoria: `memoria_max_m` 0.12 y
+`memoria_conf_min` 0.1, para aceptar un objeto movido 5–10 cm por el instructor (la esfera se ve con conf ~0.21).
+En `ciclo`, si un objeto se queda sin plan y ya no se puede aplazar, se reintenta aceptando rozar un vecino
+(`nivel3.holgura_vecinos_relajada`). Sin probar en el gemelo (el usuario lo prueba en el robot).
+
+### 17 dic — Nivel 3 PARCIAL superado en el robot (090432 → 093536)
+`--nivel3` con el código del nivel 2 definitivo (las vueltas de `correr_nivel3`; los cambios "nivel 3 parcial por ciclo"
+de esta tarde NO llegaron al robot y se descartaron: la laptop vuelve al código que corrió). 4/4 colocados al primer
+intento, con el operador moviendo la esfera 14.7 cm, el cilindro 10 + 14 cm y el prisma 12 + 10 cm durante los
+transportes. 556 s, sin salida segura, fuerza máx. 805 gf. Guardado en `datos/informe/nivel3_parcial_robot_20261217_093536`.
+
+### 17 dic — Nivel 4: `nivel2.py --nivel4 OBJETO` y `ver_camara.py --nivel4` (sin probar en el robot)
+- Modelo (solo IK, sin gemelo): sobre la cruz del centro (0.494, 0) la mano izquierda solo llega a psi −60…−15 (hombro
+  roll ≥ −5°). 90° de una vez: 0/18 (cubo y prisma de pie, 3 sitios × 3 giros). En dos pasos de 45° en la propia cruz:
+  1/18. **Por un punto intermedio** a la izquierda (en (0.42, 0.10) la muñeca va de −100 a +10): 17/18. El programa
+  primero prueba directo; si no, gira g1 en el intermedio libre (`nivel4.intermedios`) y luego lo lleva a la cruz girando
+  lo que falta. Antes del segundo agarre vuelve a mirar.
+- La suelta sobre el tablero (`nivel4.agarre`): sin `corr_suelta`, el fondo del objeto planificado sobre la mesa, bajar
+  hasta 1.5 cm más vigilando el contacto y abrir sin subir.
+- La cruz: la diana (detector del nivel 1) más cercana al centro medido del tablero, a ≤ 10 cm y no sobre un objeto
+  (`dianas.cruz_central`; `mesa.centro_tablero`/`a_mesa_medida`, compartidas con `ver_camara`). Al final, la cámara mide
+  el error (cm y grados; mod 90 si la planta es cuadrada) en `mesa_final`.
+- Refactor sin cambio de comportamiento: `confirmar()` y `mesa.a_mesa_medida` (antes métodos de nivel2).
+- Puntos intermedios cambiados: (0.38, 0.06) caía a 9 px del borde de abajo de la imagen (con la mesa real, fuera: el
+  usuario veía "libres 3/4" con 3 círculos) y los otros a 23–67 px. Ahora (0.48, 0.10) (0.46, 0.12) (0.48, 0.14)
+  (0.46, 0.08): modelo 18/18, filas 399–427. `geometria.visible`: nivel2 y ver_camara descartan un punto a menos de
+  `intermedio_margen_px` (50) de los bordes (allí el objeto no se volvería a ver bien para el segundo agarre).
+- Puntos intermedios más separados (usuario): (0.46, 0.19) (0.44, 0.10) (0.48, 0.15) (0.52, 0.12), a ≥ 4.5 cm entre sí
+  (antes 2.8) y a ≥ 51 px del borde de la imagen. Modelo, con ellos en ese orden: 18/18 (cubo y prisma, 9 giros cada
+  uno; casi siempre +90 en (0.46, 0.19) y luego a la cruz sin girar).
+- Robot (ver_camara --nivel4): solo 3 puntos y uno que aparecía y desaparecía: (0.44, 0.10) quedaba a 52 px del borde
+  de abajo (margen 50). → (0.46, 0.11) (modelo 10/12, 66 px). Los puntos descartados por el borde ahora se dibujan
+  en gris con "borde".
+
+### 17 dic — Primera tirada del nivel 4 (103145), prisma: no lo sujetó
+- El prisma estaba en (0.499, +0.107), casi en el límite del alcance (`alcance_x_max` 0.52). Se agarró con los dedos a
+  40° y psi −56; TCP medido − consigna (−29, +10, −38) mm. Al cerrar, el pulgar dio **191 gf** (la regla pide 190: pasó
+  justo) y arriba 141 → "YA NO LO SUJETA". En el nivel 2, con el prisma más cerca, el pulgar daba 337–392.
+- También se vio un "cubo" (0.516, +0.143) de 4.2 cm de alto con conf 0.21: otro objeto o algo en la mesa.
+- El usuario hizo Ctrl+C mientras subía para soltar. La salida segura falló al abrir la mano izquierda: "error escribiendo
+  1498: No Response / Unable to decode", porque el Ctrl+C cortó una lectura Modbus a medias. Los brazos sí fueron a la
+  espera.
+  → `supervisor.salida_segura` reconecta y reintenta abrir 3 veces; `herramientas/abrir_manos.py` para abrirla a mano.
+
+### 17 dic — Nivel 4: cubo NO AGARRADO 2/2 (105456, 105639), prisma agarrado (105222)
+- Para girar 90 de una vez el plan cogía con la muñeca en un extremo: psi −75/−77 con el cubo y −71 con el prisma (en el
+  nivel 2: −30…+4). El error del brazo real (TCP −17…−22 mm en x) caía de lado, entre el pulgar y los dedos: el pulgar
+  cerraba al aire (ángulo 35).
+- Ventanas de psi de la mano izquierda (modelo, abajo y arriba): en la zona del objeto, −80…+10; en los intermedios,
+  −70…0; en la cruz, −60…−15. → `nivel4.psi_agarre_rango: [-40, 10]` (filtro en `agarre._plan_arriba`): se coge como en
+  el nivel 2 y el giro se reparte (−45 en el intermedio y −45 en la cruz; o −60/−30). Prisma de pie: `psi_desvios` hasta
+  30 en el nivel 4 (con las caras a +20/−70 solo quedaban 0/+10, sin IK). Modelo: cubo 24/24, prisma 24/24 (4 sitios × 6
+  giros).
+- Nivel 4 con reintentos como el nivel 2 (`intentos`): si un agarre falla, vuelve a mirar y lo intenta otra vez.

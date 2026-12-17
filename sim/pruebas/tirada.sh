@@ -11,7 +11,7 @@ R=$(cd "$(dirname "$0")/../.." && pwd); cd "$R"
 O=$R/sim/pruebas/salida/d$DOM; mkdir -p "$O"
 [ -n "$EXTRA" ] && export RETO_CONFIG_EXTRA=$(realpath "$EXTRA")
 PCAM=$((5562 + DOM)); PCTL=$((5589 + DOM))
-case $NIVEL in 1|tapar|giro|pausa|calib) ESC=dianas ;; *) ESC=objetos ;; esac
+case $NIVEL in 1|tapar|giro|pausa|calib) ESC=dianas ;; calaltura) ESC=vacia ;; *) ESC=objetos ;; esac
 IMPA="--imperfecciones ${IMP:-robot_real}"; MESA=${MESA:-"-7.5 0 0"}   # MESA="0 0 0": en su sitio (17 cm)
 while ps -eo args | grep -v grep | grep -q "gemelo.py --dominio $DOM "; do sleep 2; done
 ./sim/gemelo.sh --dominio $DOM --sin-visor --escena $ESC --semilla $SEM $IMPA --mesa $MESA --mesa-despues --hz-lowstate 100 --sincrono 100 > $O/gemelo.log 2>&1 &
@@ -33,6 +33,7 @@ case $NIVEL in
   tapar|giro) PROG="herramientas/nivel1.py --sim --dominio $DOM --camara calibracion --puerto-camara $PCAM" ;;
   2)     PROG="herramientas/nivel2.py --sim --dominio $DOM --camara calibracion --puerto-camara $PCAM" ;;
   3)     PROG="herramientas/nivel2.py --sim --dominio $DOM --camara calibracion --puerto-camara $PCAM --nivel3" ;;
+  calaltura) PROG="herramientas/nivel2.py --sim --dominio $DOM --camara calibracion --puerto-camara $PCAM --calibrar-altura ${OBJ:-cubo} ${AGARGS:-}" ;;
   agarre) PROG="herramientas/nivel2.py --sim --dominio $DOM --camara calibracion --puerto-camara $PCAM --probar-agarre ${OBJ:-cubo} ${AGARGS:-}" ;;
 esac
 timeout 6000 ./pc.sh $PROG < ${ENTRADA:-/dev/null} > $O/programa.log 2>&1 &

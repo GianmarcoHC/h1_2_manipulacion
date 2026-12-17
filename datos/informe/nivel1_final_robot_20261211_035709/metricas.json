@@ -1,0 +1,43 @@
+{
+ "tirada": "nivel1_final_robot_20261211_035709",
+ "camara": "provisional",
+ "dianas_vistas": 4,
+ "con_plan": 4,
+ "intentadas": 4,
+ "contacto_detectado": 4,
+ "fuerza_contacto_max_gf": 90.7,
+ "pasos": 0,
+ "pierna_max_deg": 0.02,
+ "pasos_fuente": "supervisor (juntas de la pierna)",
+ "yaw_max_deg": 5.09,
+ "roll_max_deg": 0.72,
+ "pitch_max_deg": 0.12,
+ "seguimiento_max_deg": 3.71,
+ "fuerza_max_por_dedo_gf": {
+  "izquierda": [
+   249,
+   248,
+   218,
+   131,
+   114,
+   0
+  ],
+  "derecha": [
+   243,
+   523,
+   239,
+   404,
+   206,
+   0
+  ]
+ },
+ "salida_segura": "giro del cuerpo -5.1 grados (max 5.0)",
+ "intervenciones": 0,
+ "tiempo_por_diana_s": {
+  "0": 55.4,
+  "1": 66.8,
+  "3": 53.8,
+  "2": 53.4
+ },
+ "tiempo_total_s": 244.8
+}

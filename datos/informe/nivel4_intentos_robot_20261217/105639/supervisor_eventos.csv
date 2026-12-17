@@ -1,0 +1,9 @@
+t,evento
+8.336,"vigilando desde aqui: yaw -86.64 grados, camara 251 fotogramas, giro por la mesa no (piernas + IMU)"
+63.616,SALIDA SEGURA: Ctrl+C
+63.617,1. brazos congelados donde estan
+63.638,2. brazos subidos a la altura de seguridad (16.0 s)
+79.823,3. mano izquierda abierta
+79.939,3. mano derecha abierta
+80.945,4. brazos en la pose de espera (16.0 s)
+96.980,5. brazos devueltos al operador (arnes.py los sostiene)

@@ -156,7 +156,7 @@ def contenido():
                    "<b>una persona con el mando</b> (L2+B listo, sin otra tarea) y <b>el instructor</b>. La primera vez, "
                    "<b>solo colgado</b>.", ROJO_CLARO, ROJO),
           P("1. Cómo va el código de la laptop al robot", "h1"),
-          P("Es el mismo patrón que el código del curso y que el del equipo anterior: <b>desplegar → (cámara) → "
+          P("Es el mismo patrón que el código del curso y que el de referencia: <b>desplegar → (cámara) → "
             "comprobar → ejecutar → traer datos</b>."),
           diagrama_flujo()]
 
@@ -166,7 +166,7 @@ def contenido():
                  ["☐", "Entrar sin contraseña cada vez", "<font name='DVM'>ssh-copy-id unitree@192.168.0.143</font>"],
                  ["☐", "Primera copia del código", "<font name='DVM'>./desplegar.sh</font>"],
                  ["☐", "¿Qué librerías hay en el robot?", "<font name='DVM'>./ejecutar.sh herramientas/comprobar_entorno.py</font>"],
-                 ["☐", "Si falta pinocchio (lo necesita el cuerpo)", "<font name='DVM'>./instalar_entorno.sh</font> — sin probar: hacerlo con un compañero"]],
+                 ["☐", "Si falta pinocchio (lo necesita el cuerpo)", "<font name='DVM'>./instalar_entorno.sh</font> — sin probar: hacerlo con el instructor"]],
                 [8 * mm, 62 * mm, 104 * mm])]
 
     s += [P("3. Cada sesión, en orden", "h1"),

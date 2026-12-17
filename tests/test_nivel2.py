@@ -34,7 +34,8 @@ def test_desconocido_sin_nombre():
 def test_psi_caja_alineada_y_espejo():
     ag = dict(TABLA["cubo"]["agarre"])
     izq = agarre.psis_candidatos(TABLA["cubo"], 20.0, ag, "izquierda")
-    assert all(abs(((p - 20.0 + 45) % 90) - 45) <= ag.get("psi_desvio", 10) + 1e-6 for p in izq)   # caras del cubo
+    tol = max(ag.get("psi_desvios", [ag.get("psi_desvio", 10)]))
+    assert all(abs(((p - 20.0 + 45) % 90) - 45) <= tol + 1e-6 for p in izq)   # caras del cubo (con sus desvios)
     ag["psi"] = -30
     assert agarre.psis_candidatos(TABLA["esfera"], 0.0, ag, "derecha")[0] == 30     # la derecha es el espejo
 

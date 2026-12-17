@@ -1,0 +1,320 @@
+{
+ "nivel": 4,
+ "objeto": "cubo",
+ "cruz": [
+  0.4571120468401756,
+  0.00357086580576621
+ ],
+ "cruz_como": "vista a 0.6 cm del centro del tablero (conf 0.94)",
+ "p_inicial": [
+  0.387025634765625,
+  0.15514755249023438,
+  -0.051978038921506146
+ ],
+ "giro_inicial": -75.19347381591797,
+ "planta_cuadrada": true,
+ "pasos": [
+  {
+   "objeto": "cubo",
+   "lado": "izquierda",
+   "bandeja": "A",
+   "destino": "punto intermedio",
+   "p_visto": [
+    0.387025634765625,
+    0.15514755249023438,
+    -0.051978038921506146
+   ],
+   "t0": 9.45543091899981,
+   "tcp_error_mm": [
+    -22.2,
+    3.6,
+    -23.5
+   ],
+   "agarre": "angulos [8, 7, 71, 378, 37, 0] fuerzas [241, 208, 74, 193, 316, 62] gf -> pulgar NO, 0 dedos con algo",
+   "resultado": "no agarrado",
+   "paso": 1
+  }
+ ],
+ "con_plan": true,
+ "giro_pedido": 14.806526184082031,
+ "plan": [
+  {
+   "destino": [
+    0.4451198203971121,
+    0.15910014538730427
+   ],
+   "giro": 90
+  },
+  {
+   "destino": [
+    0.4571120468401756,
+    0.00357086580576621
+   ],
+   "giro": 0.0
+  }
+ ],
+ "p_final": [
+  0.3888562316894531,
+  0.14601516723632812,
+  -0.04336379164810768
+ ],
+ "giro_final": -69.64022636413574,
+ "error_cm": 15.8,
+ "error_giro_deg": 5.6,
+ "cumple_segun_camara": false,
+ "supervisor": {
+  "motivo_salida_segura": null,
+  "maximos": {
+   "dyaw_deg": 0.059514833465622176,
+   "roll_deg": 0.90144388434664,
+   "pitch_deg": 0.585066800588152,
+   "pierna_deg": 0.20354305236096498,
+   "seguimiento_deg": 4.310381906838572,
+   "fuerza_gf": {
+    "izquierda": [
+     292.0,
+     269.0,
+     221.0,
+     499.0,
+     434.0,
+     224.0
+    ],
+    "derecha": [
+     37.0,
+     218.0,
+     41.0,
+     4.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "camara_fotogramas": 2898
+ },
+ "error": null,
+ "eventos": [
+  [
+   0.013,
+   "cuerpo: prestados True, de pie True, congelado False"
+  ],
+  [
+   0.013,
+   "manos conectadas: izquierda, derecha"
+  ],
+  [
+   0.342,
+   "-> MIRAR"
+  ],
+  [
+   0.594,
+   "mesa_inicio: 1 objetos: cubo (0.387, +0.155) giro -75 alto 7.3 cm conf 0.13"
+  ],
+  [
+   0.921,
+   "NIVEL 4: cubo a la cruz girado +90 grados (suelta sobre el tablero: {'corr_suelta': [0.0, 0.0], 'holgura_suelta': 0.0, 'bajar_extra_m': 0.015, 'subir_antes_de_abrir': 0.0})"
+  ],
+  [
+   1.144,
+   "cruz: 1 cruces vistas; centro del tablero (0.459, +0.009)"
+  ],
+  [
+   1.144,
+   "cruz en (0.457, +0.004): vista a 0.6 cm del centro del tablero (conf 0.94)"
+  ],
+  [
+   1.144,
+   "cubo: en (0.387, +0.155) giro -75 (planta CUADRADA: la camara no distingue 90 grados; cuenta el giro de la muneca)"
+  ],
+  [
+   1.144,
+   "-> PLANIFICAR (cubo)"
+  ],
+  [
+   2.626,
+   "  cubo: directo a la cruz no (alfa 30 psi 15: sin IK en la bajada; alfa 30 psi 5: sin IK al levantar): por un punto intermedio"
+  ],
+  [
+   2.766,
+   "  plan cubo: mano izquierda, dedos 30 grados abajo, psi -75 (punto intermedio: psi +15); holgura de paso 13.4 cm (0.1 s)"
+  ],
+  [
+   2.967,
+   "  plan cubo: mano izquierda, dedos 30 grados abajo, psi -55 (cruz: psi -55); holgura de paso 13.4 cm (0.2 s)"
+  ],
+  [
+   2.967,
+   "cubo: PLAN NIVEL 4: girar +90 y dejar en (0.45, +0.16); dejar en la cruz"
+  ],
+  [
+   9.455,
+   "cubo: agarre 1/2: a punto intermedio, el objeto gira +90 grados (la muneca de psi -75 a +15)"
+  ],
+  [
+   9.455,
+   "-> PREFORMA (cubo)"
+  ],
+  [
+   10.792,
+   "-> APROXIMAR (cubo)"
+  ],
+  [
+   10.8,
+   "cubo: mano izquierda sobre el objeto (8.0 s)"
+  ],
+  [
+   18.855,
+   "cubo: corrige el retraso del brazo sobre el objeto (+2.5, +1.2, +3.0 cm) (8.0 s)"
+  ],
+  [
+   26.895,
+   "-> BAJAR (cubo)"
+  ],
+  [
+   26.9,
+   "cubo: bajando hasta encima del objeto (8.0 s)"
+  ],
+  [
+   34.995,
+   "cubo: afina encima del objeto (antes de bajar) (-0.8, -1.5 cm) (8.0 s)"
+  ],
+  [
+   43.006,
+   "cubo: bajando en vertical (8.0 s)"
+  ],
+  [
+   51.073,
+   "cubo: junto al objeto, la mano a 0.2 cm en horizontal de lo planificado: no se afina"
+  ],
+  [
+   51.083,
+   "cubo: TCP medido - consigna al cerrar: [-22.2, 3.6, -23.5] mm"
+  ],
+  [
+   51.083,
+   "-> CERRAR (cubo)"
+  ],
+  [
+   54.845,
+   "-> COMPROBAR (cubo)"
+  ],
+  [
+   54.854,
+   "cubo: NO AGARRADO: angulos [8, 7, 71, 378, 37, 0] fuerzas [241, 208, 74, 193, 316, 62] gf -> pulgar NO, 0 dedos con algo"
+  ],
+  [
+   54.854,
+   "-> ABRIR (cubo)"
+  ],
+  [
+   54.873,
+   "cubo: 1.5 cm arriba antes de abrir (8.0 s)"
+  ],
+  [
+   64.523,
+   "-> RETIRAR (cubo)"
+  ],
+  [
+   64.524,
+   "cubo: subiendo sin el objeto (16.0 s)"
+  ],
+  [
+   80.555,
+   "-> ESPERA (cubo)"
+  ],
+  [
+   80.556,
+   "brazos a la pose de espera (8.0 s)"
+  ],
+  [
+   88.632,
+   "cubo: agarre 1: no agarrado: se para (vuelve a lanzarlo)"
+  ],
+  [
+   88.632,
+   "-> MIRAR"
+  ],
+  [
+   88.848,
+   "mesa_final: 2 objetos: cubo (0.389, +0.146) giro -70 alto 8.9 cm conf 0.02; esfera (0.365, +0.144) giro -68 alto 7.6 cm conf 0.42"
+  ],
+  [
+   88.848,
+   "NIVEL 4 (camara): cubo a 15.8 cm de la cruz, giro -70 (pedido +15, error 6 grados, mod 90) -> NO cumple (<= 1.5 cm y <= 15 grados). Compruebalo con la regla."
+  ],
+  [
+   88.848,
+   "-> FIN"
+  ],
+  [
+   88.858,
+   "brazos a la pose de espera (8.0 s)"
+  ],
+  [
+   97.102,
+   "brazos devueltos al operador"
+  ]
+ ],
+ "estados": [
+  [
+   0.342,
+   "MIRAR",
+   ""
+  ],
+  [
+   1.144,
+   "PLANIFICAR",
+   "cubo"
+  ],
+  [
+   9.455,
+   "PREFORMA",
+   "cubo"
+  ],
+  [
+   10.792,
+   "APROXIMAR",
+   "cubo"
+  ],
+  [
+   26.895,
+   "BAJAR",
+   "cubo"
+  ],
+  [
+   51.083,
+   "CERRAR",
+   "cubo"
+  ],
+  [
+   54.845,
+   "COMPROBAR",
+   "cubo"
+  ],
+  [
+   54.854,
+   "ABRIR",
+   "cubo"
+  ],
+  [
+   64.523,
+   "RETIRAR",
+   "cubo"
+  ],
+  [
+   80.555,
+   "ESPERA",
+   "cubo"
+  ],
+  [
+   88.632,
+   "MIRAR",
+   ""
+  ],
+  [
+   88.848,
+   "FIN",
+   ""
+  ]
+ ],
+ "camara": "provisional"
+}

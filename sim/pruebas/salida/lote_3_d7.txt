@@ -1,0 +1,4 @@
+3 1 datos/nivel2_20261212_003526_sim_d7
+3 2 datos/nivel2_20261212_004109_sim_d7
+3 3 datos/nivel2_20261212_005129_sim_d7
+FIN

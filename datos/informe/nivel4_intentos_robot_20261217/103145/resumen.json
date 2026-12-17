@@ -1,0 +1,236 @@
+{
+ "supervisor": {
+  "motivo_salida_segura": null,
+  "maximos": {
+   "dyaw_deg": 0.05335329184473141,
+   "roll_deg": 0.33304162475540844,
+   "pitch_deg": 0.31452909070117646,
+   "pierna_deg": 0.8606670146714293,
+   "seguimiento_deg": 5.200833026348942,
+   "fuerza_gf": {
+    "izquierda": [
+     294.0,
+     289.0,
+     453.0,
+     415.0,
+     390.0,
+     227.0
+    ],
+    "derecha": [
+     19.0,
+     247.0,
+     35.0,
+     3.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "camara_fotogramas": 2885
+ },
+ "error": "Ctrl+C",
+ "eventos": [
+  [
+   0.008,
+   "cuerpo: prestados True, de pie True, congelado False"
+  ],
+  [
+   0.008,
+   "manos conectadas: izquierda, derecha"
+  ],
+  [
+   0.276,
+   "-> MIRAR"
+  ],
+  [
+   0.546,
+   "mesa_inicio: 2 objetos: cubo (0.516, +0.143) giro -2 alto 4.2 cm conf 0.21; prisma (0.499, +0.107) giro +44 alto 10.1 cm conf 0.47"
+  ],
+  [
+   0.865,
+   "NIVEL 4: prisma a la cruz girado +90 grados (suelta sobre el tablero: {'corr_suelta': [0.0, 0.0], 'holgura_suelta': 0.0, 'bajar_extra_m': 0.015, 'subir_antes_de_abrir': 0.0})"
+  ],
+  [
+   1.054,
+   "cruz: 1 cruces vistas; centro del tablero (0.470, +0.014)"
+  ],
+  [
+   1.054,
+   "cruz en (0.473, +0.004): vista a 1.0 cm del centro del tablero (conf 0.73)"
+  ],
+  [
+   1.054,
+   "prisma: en (0.499, +0.107) giro +44 (planta CUADRADA: la camara no distingue 90 grados; cuenta el giro de la muneca)"
+  ],
+  [
+   1.054,
+   "-> PLANIFICAR (prisma)"
+  ],
+  [
+   2.373,
+   "  prisma: directo a la cruz no (alfa 30 psi 44: sin IK arriba; alfa 30 psi 34: sin IK arriba; alfa 30 ): por un punto intermedio"
+  ],
+  [
+   2.84,
+   "  plan prisma: mano izquierda, dedos 40 grados abajo, psi -56 (punto intermedio: psi +34); holgura de paso 16.6 cm (0.5 s)"
+  ],
+  [
+   2.892,
+   "  plan prisma: mano izquierda, dedos 30 grados abajo, psi -46 (cruz: psi -46); holgura de paso 15.2 cm (0.1 s)"
+  ],
+  [
+   2.892,
+   "prisma: PLAN NIVEL 4: girar +90 y dejar en (0.44, +0.20); dejar en la cruz"
+  ],
+  [
+   9.178,
+   "prisma: agarre 1/2: a punto intermedio, el objeto gira +90 grados (la muneca de psi -56 a +34)"
+  ],
+  [
+   9.178,
+   "-> PREFORMA (prisma)"
+  ],
+  [
+   10.511,
+   "-> APROXIMAR (prisma)"
+  ],
+  [
+   10.521,
+   "prisma: mano izquierda sobre el objeto (8.0 s)"
+  ],
+  [
+   18.603,
+   "prisma: corrige el retraso del brazo sobre el objeto (+2.1, +0.2, +3.7 cm) (8.0 s)"
+  ],
+  [
+   26.665,
+   "-> BAJAR (prisma)"
+  ],
+  [
+   26.671,
+   "prisma: bajando hasta encima del objeto (8.0 s)"
+  ],
+  [
+   34.705,
+   "prisma: afina encima del objeto (antes de bajar) (+0.3, -0.7 cm) (8.0 s)"
+  ],
+  [
+   42.74,
+   "prisma: bajando en vertical (8.0 s)"
+  ],
+  [
+   50.78,
+   "prisma: afina junto al objeto (+0.4, -1.2 cm) (8.0 s)"
+  ],
+  [
+   58.795,
+   "prisma: TCP medido - consigna al cerrar: [-28.9, 10.4, -38.4] mm"
+  ],
+  [
+   58.795,
+   "-> CERRAR (prisma)"
+  ],
+  [
+   62.201,
+   "-> COMPROBAR (prisma)"
+  ],
+  [
+   62.204,
+   "prisma: AGARRADO: angulos [2, 1, 535, 538, 465, 0] fuerzas [281, 273, 144, 167, 191, 55] gf -> pulgar si, 3 dedos con algo"
+  ],
+  [
+   62.204,
+   "-> LEVANTAR (prisma)"
+  ],
+  [
+   62.206,
+   "prisma: levantando (16.0 s)"
+  ],
+  [
+   78.23,
+   "-> COMPROBAR_ARRIBA (prisma)"
+  ],
+  [
+   78.234,
+   "prisma: arriba YA NO LO SUJETA: angulos [2, 2, 535, 538, 461, 0] fuerzas [274, 263, 41, 116, 141, 65] gf -> pulgar NO, 2 dedos con algo"
+  ],
+  [
+   78.234,
+   "-> ABRIR (prisma)"
+  ],
+  [
+   78.245,
+   "prisma: 1.5 cm arriba antes de abrir (8.0 s)"
+  ],
+  [
+   79.184,
+   "Ctrl+C: brazos detenidos donde estan"
+  ],
+  [
+   79.189,
+   "-> SALIDA_SEGURA (prisma)"
+  ],
+  [
+   96.511,
+   "salida segura hecha (Ctrl+C)"
+  ]
+ ],
+ "estados": [
+  [
+   0.276,
+   "MIRAR",
+   ""
+  ],
+  [
+   1.054,
+   "PLANIFICAR",
+   "prisma"
+  ],
+  [
+   9.178,
+   "PREFORMA",
+   "prisma"
+  ],
+  [
+   10.511,
+   "APROXIMAR",
+   "prisma"
+  ],
+  [
+   26.665,
+   "BAJAR",
+   "prisma"
+  ],
+  [
+   58.795,
+   "CERRAR",
+   "prisma"
+  ],
+  [
+   62.201,
+   "COMPROBAR",
+   "prisma"
+  ],
+  [
+   62.204,
+   "LEVANTAR",
+   "prisma"
+  ],
+  [
+   78.23,
+   "COMPROBAR_ARRIBA",
+   "prisma"
+  ],
+  [
+   78.234,
+   "ABRIR",
+   "prisma"
+  ],
+  [
+   79.189,
+   "SALIDA_SEGURA",
+   "prisma"
+  ]
+ ],
+ "camara": "provisional"
+}

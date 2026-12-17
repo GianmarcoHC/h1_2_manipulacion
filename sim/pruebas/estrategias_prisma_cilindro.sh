@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Agarres de los companeros frente a los nuestros (mano izquierda, banco, rozamiento 0.5, semillas 1-8), con la suelta
+# Agarres alternativos frente a los nuestros (mano izquierda, banco, rozamiento 0.5, semillas 1-8), con la suelta
 # por contacto (holgura_suelta 0). FIN al terminar.
 set -u
 R=$(cd "$(dirname "$0")/../.." && pwd); cd "$R"
-O=$R/sim/pruebas/salida/companeros2; mkdir -p "$O"; rm -f "$O/FIN" "$O/resultados.txt"
+O=$R/sim/pruebas/salida/alternativos2; mkdir -p "$O"; rm -f "$O/FIN" "$O/resultados.txt"
 declare -A V=(
   [esfera_actual]="esfera|"
   [esfera_envolver_menique]="esfera|esfera.preforma=800:800:800:800:1000:0,esfera.fases_cierre=0:800:800:800:1000:0"

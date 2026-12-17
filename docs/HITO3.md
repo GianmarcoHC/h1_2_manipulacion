@@ -31,7 +31,7 @@ cámara virtual es lenta: 2 falsas salidas en 10 tiradas); en el robot, 1 s. Reg
 En el robot: tapar la cámara con un cartón; `nivel1.py --simular-giro S` (el supervisor ve 6° a los S s).
 
 ## Deriva del yaw de la IMU (resuelto en el gemelo)
-La IMU del robot real deriva hasta 3.5°/min (equipo anterior): en una tirada de 2–4 min pasaría de 5° sin que el
+La IMU del robot real deriva hasta 3.5°/min (referencia): en una tirada de 2–4 min pasaría de 5° sin que el
 cuerpo gire. El supervisor mide el giro con la CÁMARA: el rumbo (desde el torso) de cada ArUco de la mesa visible
 (la mesa no se mueve; basta con uno: la mano izquierda en la pose de espera tapa el 2). Si no ve ninguno, usa la IMU
 menos la deriva estimada. Gemelo: un salto de 6° en la IMU con el cuerpo quieto ya NO para la tirada (cámara 0.48°,

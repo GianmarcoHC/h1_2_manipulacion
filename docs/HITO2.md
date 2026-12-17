@@ -6,7 +6,7 @@ PDF §5: "Calibración: poses de las juntas + detecciones del marcador de la man
 error residual. Fichero de calibración con fecha; el resto del sistema no lleva ninguna transformación en el código".
 
 ## Método (`reto/calibracion.py`, `herramientas/calibrar_camara.py`)
-- ArUco DICT_4X4_50 de 5 cm en el dorso de cada mano (ID 0 izquierda, 1 derecha; los del equipo anterior).
+- ArUco DICT_4X4_50 de 5 cm en el dorso de cada mano (ID 0 izquierda, 1 derecha; los de referencia).
 - ~15 poses por mano, generadas en el momento: dorso hacia la cámara (hasta 30° de inclinación), alcanzables (IK),
   sin choques con la mesa medida (≥ 5 cm) ni con el robot, marcador entero en la imagen; ordenadas por cercanía.
 - En cada pose: 8 s de movimiento, 1 s quieto, juntas **medidas** (no las consignas, PDF §6.1.4) y 3 fotogramas:
@@ -16,7 +16,7 @@ error residual. Fichero de calibración con fecha; el resto del sistema no lleva
 - Salida: `datos/calibracion_<fecha>/calibracion.json` y `datos/calibracion.json` (fecha, R, t, centros de los
   marcadores, residuo en px y mm, muestras). Se usa con `--camara calibracion` en medir_mesa, nivel1 y ver_camara.
 
-## Resultados en el gemelo (cámara verdadera = la del equipo anterior; arranque desde la nominal, 3.5 cm y 4.5° mal)
+## Resultados en el gemelo (cámara verdadera = la de referencia; arranque desde la nominal, 3.5 cm y 4.5° mal)
 | Prueba | Muestras | Error de la cámara | Residuo |
 |---|---|---|---|
 | Sintética (render sin dinámica, 1 mrad de ruido en juntas) | 30/30 | 2.3 mm, 0.11° | 0.49 px, 0.7 mm |

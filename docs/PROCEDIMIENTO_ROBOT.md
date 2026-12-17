@@ -4,7 +4,7 @@ Cómo se sube el código al PC del robot y cómo se ejecuta. Todo se lanza **des
 `~/unitree_scripts/reto_manipulacion/`: los `.sh` que corren en el robot se reenvían solos por SSH
 (`comun.sh`) y ejecutan la copia que hay en el robot, en `~/retos_Pastor_Humpiri/manipulacion/`.
 
-Es el mismo patrón que el código del curso y que el del equipo anterior: **desplegar → (cámara) → ejecutar**.
+Es el mismo patrón que el código del curso y que el de referencia: **desplegar → (cámara) → ejecutar**.
 
 ```
   laptop                                         PC del robot (unitree@192.168.0.143)
@@ -23,7 +23,7 @@ Es el mismo patrón que el código del curso y que el del equipo anterior: **des
 4. `./ejecutar.sh herramientas/comprobar_entorno.py`. Con el python del curso (`teleop_venv`) deberían salir bien
    el SDK, numpy, pymodbus y pyrealsense2; **pinocchio probablemente no** (el bloque Cuerpo lo necesita).
 5. Si falta pinocchio: `./instalar_entorno.sh` (crea `~/retos_Pastor_Humpiri/manipulacion/.venv` con internet en el robot;
-   **sin probar todavía**: hacerlo con un compañero que ya lo haya hecho).
+   **sin probar todavía**: hacerlo con el instructor).
 
 ## Cada sesión
 

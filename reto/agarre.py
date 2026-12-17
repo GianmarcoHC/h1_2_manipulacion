@@ -69,6 +69,52 @@ def _horizontal(psi_deg, n):
     return v / np.linalg.norm(v)
 
 
+_CHOQUES = None
+
+
+def _choques_propio():
+    """Modelo de choques para medir la mano cuando el que llama no pasa uno (banco, pruebas)."""
+    global _CHOQUES
+    if _CHOQUES is None:
+        from reto.choques import Choques
+        _CHOQUES = Choques()
+    return _CHOQUES
+
+
+DEDOS_PINZA = ("index", "middle")        # yemas que pinzan contra el pulgar
+
+
+def tcp_sobre_dedos(cin, ch, lado, R, q_semilla, dedos, n, p_ref=None, solo=None):
+    """Altura del TCP sobre el punto MAS BAJO de la mano (con los dedos en `dedos`), a lo largo de la normal de la mesa,
+    con la mano en la orientacion R. La mano es rigida: no depende de donde este ni de la IK. Se pone el brazo en
+    q_semilla, se pasan los vertices de los dedos al marco del TCP y se giran a R (robot 17 dic: con la IK en p_ref,
+    15 cm sobre el objeto, los psi positivos no tenian IK y se descartaban: el prisma y el cubo girados salian a psi
+    -64/-71, con el brazo retorcido). p_ref: no se usa (compatibilidad)."""
+    import mujoco
+    ch = ch or _choques_propio()
+    q = np.asarray(q_semilla, float)
+    ch.poner({lado: q}, dedos={lado: list(dedos)})
+    T = cin.fk(lado, q)
+    m, d = ch.m, ch.d
+    pref = "L_" if lado == "izquierda" else "R_"
+    V = []
+    for b in range(m.nbody):
+        nombre = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, b) or ""
+        if not (nombre.startswith(pref) and (solo is None or any(dd in nombre for dd in solo))):
+            continue
+        for g in np.where(m.geom_bodyid == b)[0]:
+            if m.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or (m.geom_contype[g] == 0 and m.geom_conaffinity[g] == 0):
+                continue
+            mid = m.geom_dataid[g]
+            Vg = m.mesh_vert[m.mesh_vertadr[mid]:m.mesh_vertadr[mid] + m.mesh_vertnum[mid]]
+            V.append(d.geom_xpos[g] + Vg @ d.geom_xmat[g].reshape(3, 3).T)
+    if not V:
+        return None
+    v_tcp = (np.vstack(V) - T.translation) @ T.rotation          # en el marco del TCP
+    h = (v_tcp @ np.asarray(R, float).T) @ np.asarray(n, float)   # con la mano en R, a lo largo de la normal
+    return float(-h.min())
+
+
 def recta(cin, lado, p0, p1, R, q_semilla, paso=0.015):
     """IK sobre la recta p0 -> p1 (sin p0) con la orientacion R; None si algun punto no tiene IK."""
     n = max(2, int(np.ceil(np.linalg.norm(np.asarray(p1) - p0) / paso)))
@@ -109,6 +155,17 @@ def psis_candidatos(ref, giro_deg, ag, lado):
             out.append(v)
             for d in ds:
                 out += [_ang(v + d), _ang(v - d)]
+        if ag.get("psi_minimo_giro"):
+            # Robot 17 dic: cerca de la linea media la izquierda no llega con psi > ~7 (la muneca); con el cubo a giro +27
+            # y el prisma de pie a -71 se saltaba a la otra cara (psi -63 / -71: el brazo se retorcia). Se ordena por lo
+            # que gira la mano (|psi - tabla|) + lo que se aparta de la cara: primero 20 grados fuera de la cara que 70 de giro
+            coste = {}
+            for v in validas:
+                coste.setdefault(v, abs(_ang(v - base)))
+                for d in ds:
+                    for w in (_ang(v + d), _ang(v - d)):
+                        coste.setdefault(w, abs(_ang(w - base)) + d)
+            out = sorted(dict.fromkeys(out), key=lambda w: coste[w])
         return out
     paso = ag.get("psi_paso", 15)
     out = [base]
@@ -131,7 +188,15 @@ def _plan_arriba(cin, ch, lado, obj, ref, bandeja_xy, z_mesa, q_desde, c, latido
     base = plano(centro[0], centro[1])        # bajo el objeto, en el tablero
     motivos = []
     alto_seg = c["altura_seguridad"]
+    # c["psi_agarre_rango"] = [min, max] (mano izquierda; la derecha en espejo): solo agarres con la muneca ahi. Nivel 4
+    # (robot 17 dic): para soltar girado 90, el plan cogia con psi -71..-77 y el cubo no se agarraba (el error del brazo
+    # caia de lado, entre pulgar y dedos); en el nivel 2 se cogia con psi -30..+4 y salia bien
+    rango = c.get("psi_agarre_rango")
+    if rango is not None and lado == "derecha":
+        rango = (-rango[1], -rango[0])
     for alfa, psi in [(a, ps) for a in ag.get("alfas", [ag["alfa"]]) for ps in psis_candidatos(ref, obj.giro_deg, ag, lado)]:
+        if rango is not None and not (rango[0] <= psi <= rango[1]):
+            continue
         if latido:
             latido()
         R = orientacion(alfa, psi, n)
@@ -139,6 +204,25 @@ def _plan_arriba(cin, ch, lado, obj, ref, bandeja_xy, z_mesa, q_desde, c, latido
         # TCP: (alto - 3 cm + dz) sobre el tablero, dh mas alla en la direccion de los dedos, dl de lado (eje y del TCP:
         # con el pulgar derecho averiado el objeto va hacia el pulgar fijo)
         h_tcp = obj.alto - 0.03 + ag["dz"]                       # altura del TCP sobre el fondo del objeto
+        h_tcp_tabla = h_tcp
+        if ag.get("altura_dedos") is not None:
+            # Robot 12 dic: con el TCP a (alto - 3 cm) la punta del pulgar abierto bajaba hasta la mesa (0.1 cm en el
+            # modelo con el cubo y el cilindro). Ahora la mano baja solo hasta que su punto MAS BAJO (con la preforma de
+            # bajada) queda a `altura_dedos` x alto sobre el tablero: coge el objeto por su parte de arriba y no roza
+            # la mesa, la bandeja ni los objetos vecinos
+            # Robot 13 dic: con la mano a 30 grados el PULGAR cuelga ~2 cm mas que el indice y el medio; medido sobre el
+            # punto mas bajo (el pulgar), el indice y el medio quedaban casi encima del cubo (lo cogian con dos dedos por
+            # el borde y lo giraban). altura_de: "pinza" -> la altura es la de las yemas del INDICE y el MEDIO, y el
+            # pulgar (punto mas bajo de la mano) nunca a menos de `holgura_mesa_dedos` de la mesa
+            p_ref = base + 0.15 * n
+            off = tcp_sobre_dedos(cin, ch, lado, R, q_desde, ag["preforma"], n, p_ref)
+            if off is None:
+                motivos.append(f"alfa {alfa:.0f} psi {psi:.0f}: sin IK para medir la mano")
+                continue
+            h_tcp = ag["altura_dedos"] * obj.alto + off
+            if ag.get("altura_de") == "pinza":
+                off_p = tcp_sobre_dedos(cin, ch, lado, R, q_desde, ag["preforma"], n, p_ref, solo=DEDOS_PINZA)
+                h_tcp = max(ag["altura_dedos"] * obj.alto + off_p, c.get("holgura_mesa_dedos", 0.01) + off)
         pa = base + h_tcp * n + ag["dh"] * h + ag.get("dl", 0.0) * R[:, 1]
         p_alto = pa + c["alto_aproximacion"] * n
         q_alto, ok, _, _ = cin.ik(lado, pin.SE3(R, p_alto), q_desde)
@@ -149,7 +233,11 @@ def _plan_arriba(cin, ch, lado, obj, ref, bandeja_xy, z_mesa, q_desde, c, latido
         if bajada is None:
             motivos.append(f"alfa {alfa:.0f} psi {psi:.0f}: sin IK en la bajada")
             continue
-        p_sub = pa + c["levantar"] * n
+        # Levantar: la mano termina a la MISMA altura que con el agarre de la tabla (robot 13 dic: cogiendo el cubo 3.3 cm
+        # mas arriba, subir otros 15 cm quedaba fuera de alcance con los dedos hacia delante y el plan acababa con la
+        # muneca girada 80 grados); el objeto sube al menos `levantar_min`
+        levantar = max(c["levantar"] - max(h_tcp - h_tcp_tabla, 0.0), c.get("levantar_min", 0.08))
+        p_sub = pa + levantar * n
         subida = recta(cin, lado, pa, p_sub, R, bajada[-1])
         if subida is None:
             motivos.append(f"alfa {alfa:.0f} psi {psi:.0f}: sin IK al levantar")

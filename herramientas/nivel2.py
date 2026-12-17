@@ -27,6 +27,7 @@ seguimiento), una imagen de la camara de cada objeto antes de cogerlo y de la me
 resumen.json. En el gemelo, la verdad: donde quedo cada objeto (dentro de su bandeja, quieto, de pie).
 """
 import argparse
+import copy
 import csv
 import json
 import math
@@ -38,11 +39,12 @@ from contextlib import contextmanager
 
 import cv2
 import numpy as np
+import pinocchio as pin
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reto import agarre, config, dianas, mesa, objetos  # noqa: E402
+from reto import agarre, config, dianas, geometria, mesa, objetos  # noqa: E402
 from reto.brazos import ClienteBrazos, puerto_de  # noqa: E402
 from reto.cinematica import Cinematica  # noqa: E402
 from reto.choques import Choques  # noqa: E402
@@ -63,6 +65,12 @@ class Programa:
         # izquierda); entre rondas el operador cambia las bandejas
         si = self.cfg["nivel2"].get("solo_izquierda") or {}
         self.rondas = si.get("rondas") if si.get("activo") and not args.bandejas else None
+        if getattr(args, "rondas", None):                   # p. ej. "esfera,cubo;cilindro,prisma": [A, B] por ronda
+            self.rondas = [[x.strip() for x in r.split(",")] for r in args.rondas.split(";") if r.strip()]
+            todos = [x for r in self.rondas for x in r]
+            malos = [x for x in todos if x not in self.cfg["nivel2"]["objetos"]]
+            if malos or any(len(r) != 2 for r in self.rondas) or len(set(todos)) != len(todos):
+                raise SystemExit(f"--rondas {args.rondas!r}: cada ronda 'A,B' con objetos de {list(self.cfg['nivel2']['objetos'])}, sin repetir")
         if self.rondas:
             for ronda in self.rondas:
                 for letra, nombre in zip("AB", ronda):
@@ -89,6 +97,9 @@ class Programa:
         lado = lado or LADO_BANDEJA[ref["bandeja"]]
         clave = "agarre_derecha" if lado == "derecha" and ref.get("agarre_derecha") else "agarre"
         ag = ref[clave]
+        if (nombre == "prisma" and lado == "izquierda" and ref.get("agarre_orientaciones")
+                and self.cfg["escena"].get("prisma_de_pie")):
+            clave, ag = "agarre_orientaciones[0] (de pie)", ref["agarre_orientaciones"][0]   # el prisma va DE PIE
         for par in texto.split(","):
             k, _, v = par.partition("=")
             k, v = k.strip(), float(v)
@@ -242,7 +253,7 @@ class Programa:
         return True
 
     def cerrar_mano(self, lado, ag):
-        """Cierra como en el robot real (equipo anterior, nov 2026): FORCE_SET = el del objeto + la fuerza BASE que marca
+        """Cierra como en el robot real (referencia, nov 2026): FORCE_SET = el del objeto + la fuerza BASE que marca
         cada dedo con la mano abierta (el firmware compara con FORCE_ACT en bruto: con base alta un dedo no se mueve),
         hasta 800; velocidad baja (`velocidad_cerrar`: el sobreimpulso crece con la velocidad, ~3000 gf a 750); y
         espera a que los dedos se PAREN (en el robot cierran a ~150 cuentas/s: 6 s), con el limite de fuerza propio.
@@ -268,7 +279,7 @@ class Programa:
                 return False
             ang, _ = self.leer_mano(lado)
             if ang_prev is not None and np.max(np.abs(ang - ang_prev)) <= 6:
-                return True                                   # parados (como el equipo anterior: <= 6 cuentas en 0.3 s)
+                return True                                   # parados (como en la referencia: <= 6 cuentas en 0.3 s)
             ang_prev = ang
         return True
 
@@ -283,7 +294,7 @@ class Programa:
 
     def escapado(self, lado, ag):
         """El objeto se fue de la mano: TODOS los dedos que cierran (los que la preforma deja abiertos) con menos de
-        `escape_frac` de su FORCE_SET (equipo anterior: 0.25), en dos lecturas seguidas."""
+        `escape_frac` de su FORCE_SET (referencia: 0.25), en dos lecturas seguidas."""
         _, f = self.leer_mano(lado)
         fs = getattr(self, "force_set_escrito", np.broadcast_to(np.asarray(ag["fuerza_gf"], float), (6,)))
         cierran = [i for i in range(5) if ag["cerrar"][i] < ag["preforma"][i]]
@@ -372,17 +383,17 @@ class Programa:
 
     def a_mesa_medida(self, xy, med):
         """Un punto de la mesa (config, marco nominal del torso) llevado a donde la camara ve la mesa."""
-        if med is None or med.centro is None:
-            return tuple(xy)
-        esc = self.cfg["escena"]
-        c0 = np.array([mesa.X_PECHO + esc["d_borde_mesa"] + esc["mesa"]["largo_x"] / 2, 0.0])
-        g = np.radians(med.yaw_deg or 0.0)
-        Rg = np.array([[np.cos(g), -np.sin(g)], [np.sin(g), np.cos(g)]])
-        return tuple(np.asarray(med.centro) + Rg @ (np.asarray(xy) - c0))
+        return mesa.a_mesa_medida(self.cfg, xy, med)
 
     def bandejas_torso(self, med):
         """Centro de cada bandeja en el torso: su sitio en la mesa (config) llevado a donde la camara ve la mesa."""
-        return {k: self.a_mesa_medida(v, med) for k, v in mesa.bandejas(self.cfg).items()}
+        out = {k: self.a_mesa_medida(v, med) for k, v in mesa.bandejas(self.cfg).items()}
+        # nivel2.correccion_bandeja_m: {letra: [dx, dy]} en el torso, medido en el robot (17 dic: en B la mano dejaba el
+        # objeto 3 cm a la IZQUIERDA del centro -> B [0, -0.03]). Para todo lo que va a esa bandeja (se suma a corr_suelta)
+        for k, d in (self.c.get("correccion_bandeja_m") or {}).items():
+            if k in out:
+                out[k] = (out[k][0] + float(d[0]), out[k][1] + float(d[1]))
+        return out
 
     def choques(self, res, med):
         mesa_med = {"normal": res.normal_torso, "z": res.z_mesa_torso}
@@ -393,7 +404,8 @@ class Programa:
                             z=float(res.z_mesa_torso - (n[0] * c[0] + n[1] * c[1]) / n[2]))
         return Choques(self.cfg, mesa_med)
 
-    def planificar(self, o, res, med, ch, lado=None, relevo=None, holgura_vecinos=None):
+    def planificar(self, o, res, med, ch, lado=None, relevo=None, holgura_vecinos=None, destino_xy=None, giro_suelta=None,
+                    destino_nombre="cruz"):
         """Plan de un objeto a SU bandeja con la mano de ese lado; o (nivel 3) con `lado` a un punto de RELEVO de la
         mesa (relevo = (x, y) nominal): se deja ahi, sobre el tablero, para que lo coja la otra mano."""
         ref = self.cfg["nivel2"]["objetos"].get(o.nombre)
@@ -403,7 +415,10 @@ class Programa:
         if lado not in self.lados:
             return None, f"sin mano: su bandeja {ref['bandeja']} es de la mano {lado}, que no esta conectada"
         c = self.c if holgura_vecinos is None else dict(self.c, holgura_vecinos=holgura_vecinos)
-        if relevo is not None:
+        if destino_xy is not None:                                    # nivel 4: la cruz (ya en el torso, vista)
+            bxy, destino = tuple(destino_xy), destino_nombre
+            c = dict(c, fondo_bandeja=0.0, borde_bandeja=0.0)        # se deja sobre el tablero
+        elif relevo is not None:
             bxy, destino = self.a_mesa_medida(relevo, med), "relevo"
             c = dict(c, fondo_bandeja=0.0, borde_bandeja=0.0)        # se deja sobre el tablero
         else:
@@ -428,8 +443,12 @@ class Programa:
             obst.append((x.p[0], x.p[1], zb, max(x.ancho, x.largo) / 2 + 0.005, x.alto))
         ch.poner_obstaculos(obst)
         t0 = time.monotonic()
-        plan, motivo = agarre.planificar(self.cin, ch, lado, o, ref, bxy, res.z_mesa_torso, q_desde, c,
-                                         latido=self.latido, normal=res.normal_torso)
+        # nivel2.correccion_altura_mesa_m (robot 17 dic, --calibrar-altura): la mano real quedaba ~2 cm MAS ALTA que lo
+        # que calcula el modelo sobre la mesa de la camara (pulgar +2.2, indice +1.8 cm de media en 4 paradas): se
+        # planifica con la mesa esa cantidad mas abajo
+        plan, motivo = agarre.planificar(self.cin, ch, lado, o, ref, bxy,
+                                         res.z_mesa_torso + c.get("correccion_altura_mesa_m", 0.0), q_desde, c,
+                                         latido=self.latido, normal=res.normal_torso, giro_suelta=giro_suelta)
         if plan is not None:
             plan.destino = destino
             self.evento(f"  plan {o.nombre}: mano {lado}, dedos {plan.alfa_deg:.0f} grados abajo, psi {plan.psi_deg:+.0f} "
@@ -461,11 +480,31 @@ class Programa:
         def vigilar_bajada():
             _, f = self.leer_mano(lado)
             return f.max() > c["fuerza_bajada_max_gf"]                 # choca con algo al bajar: parar ahi
-        fin = self.camino([self.q14(lado, q) for q in bajada], c["t_bajar_s"], f"{o.nombre}: bajando",
-                          vigilar_bajada)
+        # Robot 17 dic (usuario): el afinado de abajo centraba bien, pero al bajar la mano ya iba descentrada y tocaba la
+        # esfera. Se baja hasta tener los dedos ~1.5 cm SOBRE el objeto, se CENTRA ahi (afinar, en horizontal) y se baja
+        # en vertical con esa correccion; abajo, un ultimo afinado si aun hace falta
+        n_m = np.asarray(getattr(self, "normal_mesa", (0.0, 0.0, 1.0)), float)
+        alt = agarre.agarre_de(ref, lado, o)["alto"]                # el de la tabla (el visto sale 1-2 cm bajo)
+        h_pre = alt * (1.0 - (ag.get("altura_dedos") if ag.get("altura_dedos") is not None else 0.5)) \
+            + c.get("afinar_sobre_objeto_m", 0.015)
+        z_fin = self.cin.fk(lado, np.asarray(plan.bajada[-1], float)).translation @ n_m
+        k_af = next((k for k, q in enumerate(plan.bajada)
+                     if self.cin.fk(lado, np.asarray(q, float)).translation @ n_m - z_fin <= h_pre), 0)
+        tramo1, tramo2 = list(bajada[:k_af + 1]), list(bajada[k_af + 1:])
+        fin = self.camino([self.q14(lado, q) for q in tramo1], max(c["t_bajar_s"] * len(tramo1) / len(bajada), 2.0),
+                          f"{o.nombre}: bajando hasta encima del objeto", vigilar_bajada)
+        if fin != "cortado" and tramo2:
+            dq1 = self.afinar(o.nombre, lado, plan.bajada[k_af], "encima del objeto (antes de bajar)", vigilar_bajada)
+            tramo2 = [np.asarray(q, float) + dq1 for q in tramo2]
+            bajada = tramo1 + tramo2
+            fin = self.camino([self.q14(lado, q) for q in tramo2], max(c["t_bajar_s"] * len(tramo2) / len(plan.bajada), 2.0),
+                              f"{o.nombre}: bajando en vertical", vigilar_bajada)
         if fin == "cortado":
             self.brazos.detener()
             self.evento(f"{o.nombre}: la mano toco algo al bajar (fuerza > {c['fuerza_bajada_max_gf']} gf): se cierra ahi")
+        else:
+            dq = self.afinar(o.nombre, lado, plan.bajada[-1], "junto al objeto", vigilar_bajada)
+            bajada = list(bajada[:-1]) + [np.asarray(bajada[-1], float) + dq]
         # Donde quedo la mano DE VERDAD (juntas medidas) frente a la consigna: el error de seguimiento en el TCP
         e = self.estado()
         if e.get("q_med") is not None:
@@ -530,9 +569,23 @@ class Programa:
             _, f = self.leer_mano(lado)
             # +contacto_suelta sobre la fuerza del agarre, o un tope ABSOLUTO por debajo del corte: con el cubo el pulgar ya
             # aguanta ~1000 gf (en su tope, recibe el empuje de los dedos) y +250 pasaba del corte de 1200 (gemelo, 9 dic)
-            return float(np.max(f - f_base)) > c["contacto_suelta_gf"] or float(np.max(f)) > c["fuerza_suelta_abs_gf"]
-        fin = self.camino([self.q14(lado, q) for q in bajada_suelta], c["t_bajar_s"],
+            return float(np.max(f - f_base)) > ag.get("contacto_suelta_gf", c["contacto_suelta_gf"]) \
+                or float(np.max(f)) > c["fuerza_suelta_abs_gf"]                    # por objeto (17 dic: cubo 140)
+        # Se baja hasta `afinar_suelta_m` sobre el final, se afina en horizontal (que el objeto caiga en el CENTRO y no
+        # empuje la pared: robot 17 dic, movia la bandeja) y se sigue bajando con esa correccion
+        n_m = np.asarray(getattr(self, "normal_mesa", (0.0, 0.0, 1.0)), float)
+        z_fin = self.cin.fk(lado, np.asarray(plan.bajada_suelta[-1], float)).translation @ n_m
+        k_af = next((k for k, q in enumerate(plan.bajada_suelta)
+                     if self.cin.fk(lado, np.asarray(q, float)).translation @ n_m - z_fin <= c.get("afinar_suelta_m", 0.03)),
+                    len(bajada_suelta) - 1)
+        tramo1, tramo2 = bajada_suelta[:k_af + 1], bajada_suelta[k_af + 1:]
+        fin = self.camino([self.q14(lado, q) for q in tramo1], c["t_bajar_s"] * len(tramo1) / max(len(bajada_suelta), 1),
                           f"{o.nombre}: bajando a la bandeja", vigilar_suelta)
+        if fin != "cortado" and tramo2:
+            dq = self.afinar(o.nombre, lado, plan.bajada_suelta[k_af], "sobre el fondo de la bandeja", vigilar_suelta)
+            fin = self.camino([self.q14(lado, np.asarray(q, float) + dq) for q in tramo2],
+                              max(c["t_bajar_s"] * len(tramo2) / max(len(bajada_suelta), 1), 2.0),
+                              f"{o.nombre}: bajando al fondo", vigilar_suelta)
         if fin == "cortado":
             self.brazos.detener()
             self.evento(f"{o.nombre}: apoyado en la bandeja (fuerza +{c['contacto_suelta_gf']} gf): se suelta ahi")
@@ -594,7 +647,7 @@ class Programa:
         # Abrir SOLO LO JUSTO dentro de la bandeja (gemelo 12 dic: abriendo del todo los dedos chocaban con las paredes de 4.5
         # cm y tumbaban el cilindro): cada dedo abre `abrir_suelta_delta` cuentas desde donde esta; del todo ya fuera
         ag_suelta = dict(ag)
-        delta = c.get("abrir_suelta_delta", 0)
+        delta = ag.get("abrir_suelta_delta", c.get("abrir_suelta_delta", 0))     # por objeto (17 dic: cubo y esfera 200)
         if delta:
             ang_ahora, _ = self.leer_mano(lado)
             ab = np.array(ag["abrir"], float)
@@ -629,7 +682,8 @@ class Programa:
             self.camino([self.q14(lado, q) for q in plan.subida_suelta], c["t_subir_s"], f"{o.nombre}: subiendo")
         if parados or ag_suelta["abrir"] != list(ag["abrir"]):   # ya fuera de la bandeja: terminar de abrir
             m.preforma(ag["abrir"], ag["fuerza_gf"], c["velocidad_abrir"])
-        r["resultado"] = "dejado en la bandeja" if destino.startswith("bandeja") else "dejado en el relevo"
+        r["resultado"] = ("dejado en la bandeja" if destino.startswith("bandeja") else
+                          "dejado en la cruz" if destino == "cruz" else "dejado en el relevo")
         r["fuerza_max_gf"] = self.f_max.astype(int).tolist()
         r["t_s"] = round(time.monotonic() - self.t0 - r["t0"], 1)
         return r
@@ -668,6 +722,42 @@ class Programa:
                    f"{nombre}: corrige el retraso del brazo {donde} ({err[0] * 100:+.1f}, {err[1] * 100:+.1f}, "
                    f"{err[2] * 100:+.1f} cm)")
         return [np.asarray(q, float) + dq_para(np.asarray(q, float)) for q in puntos]
+
+    def afinar(self, nombre, lado, q_plan, donde, vigilar=None):
+        """Segunda correccion, ABAJO (como el nivel 1 a ~2 cm): la de arriba no basta, al bajar el brazo se vuelve a
+        desviar (robot 17 dic: al cerrar, la mano real 1.0-1.6 cm a la IZQUIERDA de lo planificado en 3 de 5 agarres; el
+        usuario lo vio). Se mide donde esta la mano (juntas medidas) frente al punto PLANIFICADO q_plan (sin corregir) y
+        se mueve solo en horizontal (en el plano de la mesa). Devuelve el dq aplicado (ceros si no se toca)."""
+        c = self.c
+        cero = np.zeros(7)
+        if not c.get("afinar_abajo", True) or self.args.solo_plan:
+            return cero
+        self.esperar_quieto(0.5)
+        e = self.estado()
+        if e.get("q_med") is None:
+            return cero
+        sl = slice(0, 7) if lado == "izquierda" else slice(7, 14)
+        q_obj, q_med = np.array(e["q_obj"])[sl], np.array(e["q_med"])[sl]
+        n = np.asarray(getattr(self, "normal_mesa", (0.0, 0.0, 1.0)), float)
+        err = self.cin.fk(lado, np.asarray(q_plan, float)).translation - self.cin.fk(lado, q_med).translation
+        err = err - (err @ n) * n                                    # solo en el plano de la mesa
+        n_err = float(np.linalg.norm(err))
+        if n_err < c.get("afinar_min_m", 0.005) or n_err > c.get("afinar_max_m", 0.04):
+            self.evento(f"{nombre}: {donde}, la mano a {n_err * 100:.1f} cm en horizontal de lo planificado: no se afina")
+            return cero
+        h, J = 1e-4, np.zeros((3, 7))
+        y0 = self.cin.fk(lado, q_obj).translation
+        for k in range(7):
+            dqk = np.zeros(7)
+            dqk[k] = h
+            J[:, k] = (self.cin.fk(lado, q_obj + dqk).translation - y0) / h
+        dq = np.clip(J.T @ np.linalg.solve(J @ J.T + 0.02 ** 2 * np.eye(3), err), -0.15, 0.15)
+        fin = self.camino([self.q14(lado, q_obj + dq)], c.get("t_afinar_s", 3.0),
+                          f"{nombre}: afina {donde} ({err[0] * 100:+.1f}, {err[1] * 100:+.1f} cm)", vigilar)
+        if fin == "cortado":
+            self.brazos.detener()
+            self.evento(f"{nombre}: al afinar un dedo toco algo: se queda ahi")
+        return dq
 
     def abrir_vigilado(self, lado, ag, velocidad):
         """Abre la mano; un dedo que al ABRIRSE empuja algo (el pulgar contra la pared de la bandeja: 1150-1730 gf en el
@@ -721,6 +811,18 @@ class Programa:
     def correr(self):
         a = self.args
         self.cin = Cinematica(self.cfg)                   # antes de conectar: cargarla no lleva latido
+        # nivel2.limites_juntas_deg: limites MAS ESTRECHOS que el URDF, solo en el nivel 2 (robot 17 dic: con la esfera cerca
+        # de la linea media, y 0.02, la IK pedia el hombro izquierdo en roll -15 grados y el brazo real se quedaba 5 cm
+        # corto hacia dentro, seguimiento 7.9 grados; con roll -3 y +11..+23 llegaba bien)
+        for lado, juntas in (self.c.get("limites_juntas_deg") or {}).items():
+            lo, hi = self.cin.lim[lado]
+            lo, hi = lo.copy(), hi.copy()
+            for j, (l_min, l_max) in juntas.items():          # (no usar `a`: en correr() es self.args)
+                if l_min is not None:
+                    lo[int(j)] = max(lo[int(j)], np.radians(l_min))
+                if l_max is not None:
+                    hi[int(j)] = min(hi[int(j)], np.radians(l_max))
+            self.cin.lim[lado] = (lo, hi)
         self.conectar()
         self.estado_maquina("MIRAR")
         if a.en_el_aire:
@@ -730,6 +832,11 @@ class Programa:
         if self.sup is not None and med is not None and med.ok:
             self.sup.usar_mesa(*mesa.pose_camara(self.cfg, a.camara), mesa.plano_torso(med))
         ch = self.choques(res, med)
+        # MEMORIA de posiciones (robot 17 dic, idea del usuario): lo que se vio al empezar. Si al ir a por un objeto la
+        # camara no lo ve (o lo ve raro), se usa lo memorizado: en el nivel 2 nadie mueve los objetos
+        self.memoria = {o.nombre: (o, res, med) for o in res.objetos if o.nombre != "?"}
+        if a.nivel4:
+            return self.correr_nivel4(res, med, ch)
         self.estado_maquina("PLANIFICAR")
         planes = {}
         for o in res.objetos:
@@ -748,17 +855,12 @@ class Programa:
         resumen = {"vistos": [o.nombre for o in res.objetos], "con_plan": [n for n, (p, _) in planes.items() if p]}
         if a.solo_plan:
             return resumen
-        palabra = self.cfg["seguridad"]["palabra_confirmacion"]
-        if a.robot:
-            # Con latido mientras se escribe (sin el, el cuerpo recuperaba los brazos a los 2 s: robot, nivel 1, 10 dic)
-            with self.latiendo(120.0):
-                conf = input(f"Las manos y los brazos van a moverse. Escribe {palabra} para seguir: ").strip()
-            if conf != palabra:
-                raise Parar("no confirmado")
-        self.sup.empezar()
+        self.confirmar()
         if a.simular_giro:
             self.sup.simular_giro(a.simular_giro)
         resultados = []
+        if getattr(a, "calibrar_altura", None):
+            return self.correr_calibrar_altura(resumen, ch, res, med)
         if a.nivel3:
             return self.correr_nivel3(resumen, ch)
         if a.en_el_aire:
@@ -766,7 +868,7 @@ class Programa:
         if a.probar_agarre:
             return self.correr_probar_agarre(resumen, ch)
         # Los que no tienen plan al principio (p. ej. otro objeto estorba a la mano) se prueban DESPUES de los demas: al
-        # quitar los otros puede salir (como hace el equipo anterior con su "orden de recogida")
+        # quitar los otros puede salir (como un "orden de recogida")
         orden = [n for n, (p, _) in planes.items() if p is not None] + [n for n, (p, _) in planes.items() if p is None]
         hechos = set()
         if self.rondas:
@@ -789,6 +891,17 @@ class Programa:
             resumen["ronda1_gemelo"] = self.ronda1_gemelo
         return resumen
 
+    def confirmar(self):
+        """Palabra de confirmacion (en el robot) y el supervisor empieza a vigilar."""
+        palabra = self.cfg["seguridad"]["palabra_confirmacion"]
+        if self.args.robot:
+            # Con latido mientras se escribe (sin el, el cuerpo recuperaba los brazos a los 2 s: robot, nivel 1, 10 dic)
+            with self.latiendo(120.0):
+                conf = input(f"Las manos y los brazos van a moverse. Escribe {palabra} para seguir: ").strip()
+            if conf != palabra:
+                raise Parar("no confirmado")
+        self.sup.empezar()
+
     def cambiar_bandejas(self, k, siguiente):
         """Entre rondas (solo izquierda): el operador quita las bandejas A y B con sus objetos y pone las de los dos
         siguientes. En el gemelo lo hace su "operador" (mensaje cambiar_bandejas)."""
@@ -808,6 +921,24 @@ class Programa:
                 input(">>> Cuando esten cambiadas (y tus manos fuera de la mesa), pulsa Enter: ")
         self.evento(f"RONDA {k + 1}")
 
+    def elegir(self, nombre, res):
+        """El objeto `nombre` de una mirada. Si hay posicion memorizada, el mas cercano a ella; uno a mas de
+        `memoria_max_m` de lo memorizado y con confianza < `memoria_conf_min` no se cree (robot 17 dic: tras dejar el
+        cubo salio un "prisma" falso de conf 0.03 en el borde del fondo de la mesa)."""
+        cands = [x for x in res.objetos if x.nombre == nombre]
+        mem = getattr(self, "memoria", {}).get(nombre)
+        if not cands:
+            return None
+        if mem is None:
+            return max(cands, key=lambda x: x.confianza)
+        p0 = np.asarray(mem[0].p[:2], float)
+        o = min(cands, key=lambda x: float(np.linalg.norm(np.asarray(x.p[:2]) - p0)))
+        lejos = float(np.linalg.norm(np.asarray(o.p[:2]) - p0))
+        if lejos > self.c.get("memoria_max_m", 0.06) and o.confianza < self.c.get("memoria_conf_min", 0.2):
+            self.evento(f"{nombre}: el visto esta a {lejos * 100:.0f} cm de lo memorizado y con conf {o.confianza:.2f}: no se cree")
+            return None
+        return o
+
     def ciclo(self, pendientes, ch, resultados, hechos):
         """Coge y deja los objetos de `pendientes` en orden (mirando otra vez antes de cada uno). Los que no tienen
         plan se aplazan una vez (al quitar los otros puede salir)."""
@@ -819,7 +950,24 @@ class Programa:
                 # Mirar otra vez antes de cada agarre (el objeto pudo moverse; PDF §6.2.6)
                 self.estado_maquina("MIRAR", nombre)
                 res2, med2, _ = self.mirar(f"antes_{nombre}_{intento}")
-                o = next((x for x in res2.objetos if x.nombre == nombre), None)
+                o = self.elegir(nombre, res2)
+                # Robot 17 dic: la esfera se vio al empezar y no al ir a por ella (0 objetos; otra vez como "?" y 3.5 cm
+                # corrida, con objetos falsos en el borde del fondo): se saltaba. Ahora se vuelve a mirar `remirar` veces
+                # y, si sigue sin verse, se usa la posicion MEMORIZADA (y la mesa de aquella mirada)
+                for k_m in range(1, self.c.get("remirar", 2) + 1):
+                    if o is not None:
+                        break
+                    self.evento(f"{nombre}: no se ve: se mira otra vez ({k_m})")
+                    self.esperar_quieto(1.0)
+                    res2, med2, _ = self.mirar(f"antes_{nombre}_{intento}_otra{k_m}")
+                    o = self.elegir(nombre, res2)
+                if o is None and nombre in getattr(self, "memoria", {}):
+                    o, res2, med2 = self.memoria[nombre]
+                    res2 = copy.copy(res2)                    # sin los ya dejados en su bandeja (no son obstaculos)
+                    res2.objetos = [x for x in res2.objetos if x.nombre not in hechos]
+                    self.evento(f"{nombre}: no se ve: se usa su posicion MEMORIZADA ({o.p[0]:.3f}, {o.p[1]:+.3f})")
+                elif o is not None:
+                    self.memoria[nombre] = (o, res2, med2)
                 if o is None:
                     self.evento(f"{nombre}: ya no se ve: se salta")
                     resultados.append({"objeto": nombre, "resultado": "no se ve"})
@@ -926,19 +1074,48 @@ class Programa:
         a = self.args
         ref = self.cfg["nivel2"]["objetos"][a.probar_agarre]
         lado = a.mano or LADO_BANDEJA[ref["bandeja"]]
-        x, y = (float(v) for v in a.punto.split(",")) if a.punto else (0.40, 0.12 if lado == "izquierda" else -0.12)
+        # El prisma de pie, cogido por arriba, a x 0.40 solo tiene plan con la muneca girada 80 grados (13 dic): mas lejos
+        x0 = 0.44 if a.probar_agarre == "prisma" else 0.40
+        x, y = (float(v) for v in a.punto.split(",")) if a.punto else (x0, 0.12 if lado == "izquierda" else -0.12)
         z = a.z_mesa
-        o = Objeto(a.probar_agarre, (x, y, z + ref["alto"] / 2), 0.0, ref["alto"], ref["ancho"], ref["largo"],
-                   0.0, 0.0, 1.0, 0, (0, 0))
+        k, giro = 0, 0.0
+        if a.probar_agarre == "prisma" and ref.get("orientaciones") and self.cfg["escena"].get("prisma_de_pie"):
+            # Robot 13 dic: el prisma va DE PIE (orientacion 1); antes se probaba tumbado (4 cm, otro agarre)
+            ref = dict(ref, **ref["orientaciones"][0])
+            k = 1
+        if getattr(a, "echado", False):
+            # 12 dic (banco): el cilindro ECHADO se ve como una caja alargada 8 x 5 x 5 (orientacion 1) y se coge con los
+            # dedos cruzando su eje. Solo en memoria, para esta prueba: la tabla de la config no cambia
+            if a.probar_agarre != "cilindro":
+                raise Parar("--echado es solo para el cilindro")
+            ref["orientaciones"] = [{"alto": 0.05, "ancho": 0.05, "largo": 0.08, "forma": "caja"}]
+            ref["agarre_orientaciones"] = [dict(ref["agarre"], psi_desvios=[10, 20])]
+            ref = dict(ref, **ref["orientaciones"][0])
+            k, giro = 1, float(a.giro)
+        o = Objeto(a.probar_agarre, (x, y, z + ref["alto"] / 2), giro, ref["alto"], ref["ancho"], ref["largo"],
+                   0.0, 0.0, 1.0, 0, (0, 0), orientacion=k)
         self.normal_mesa = (0.0, 0.0, 1.0)
-        self.evento(f"EN EL AIRE: {a.probar_agarre} virtual en ({x:.2f}, {y:+.2f}), mesa virtual a z {z:.3f} del torso "
+        self.evento(f"EN EL AIRE: {a.probar_agarre}{' ECHADO (eje a %.0f grados)' % giro if getattr(a, 'echado', False) else (' DE PIE' if k else '')} virtual en ({x:.2f}, {y:+.2f}), mesa virtual a z {z:.3f} del torso "
                     f"(sin camara); mano {lado}")
         return ResultadoObjetos(True, objetos=[o], normal_torso=(0.0, 0.0, 1.0), z_mesa_torso=z)
 
-    def pedir(self, texto):
-        """Espera Enter con latido (hasta 3 min: si no, el cuerpo recupera los brazos)."""
-        with self.latiendo(180.0):
-            return input(texto)
+    def pedir(self, texto, max_s=600.0):
+        """Espera lo que escriba el operador (Enter) SIN dejar de vigilar: latido al cuerpo y el supervisor midiendo cada
+        0.3 s (self.latido). Robot 13 dic: antes, mientras se esperaba, el supervisor no media; la IMU derivo 6.8 grados en
+        2.5 min (2.7 grados/min) sin que se siguiera su deriva, y al volver el giro "por la IMU" dio -7.3 grados con las
+        piernas quietas (0.01): salida segura falsa. Si pasan max_s sin respuesta, se para."""
+        import select
+        print(texto, end="", flush=True)
+        t_fin = time.monotonic() + max_s
+        while time.monotonic() < t_fin:
+            self.latido()
+            self.registrar()
+            if select.select([sys.stdin], [], [], 0.2)[0]:
+                linea = sys.stdin.readline()
+                if not linea:                                   # stdin cerrado (sin terminal): como Enter
+                    return ""
+                return linea.rstrip("\n")
+        raise Parar(f"sin respuesta del operador en {max_s:.0f} s")
 
     def correr_en_el_aire(self, resumen, ch, res):
         """La pose REAL de agarre (palma abajo, como sobre la mesa) pero en el aire: tu pones el objeto entre los dedos,
@@ -963,7 +1140,10 @@ class Programa:
         self.estado_maquina("APROXIMAR")
         self.mover(self.q14(lado, plan.q_alto), c["t_mover_s"], f"{nombre}: mano {lado} sobre el sitio del objeto")
         self.estado_maquina("BAJAR")
-        self.camino([self.q14(lado, q) for q in plan.bajada], c["t_bajar_s"], f"{nombre}: bajando (en el aire)")
+        # Como en la mesa: compensar lo que el brazo real se queda atras/abajo (13 dic: sin esto, en el aire la mano
+        # bajaba ~2 cm mas que en la mesa y los dedos tocaban la mano del operador)
+        bajada = self.corregir_retraso(nombre, lado, plan.q_alto, plan.bajada, "sobre el sitio del objeto")
+        self.camino([self.q14(lado, q) for q in bajada], c["t_bajar_s"], f"{nombre}: bajando (en el aire)")
         self.estado_maquina("COLOCAR")
         self.pedir(f"\n>>> Pon {nombre} entre los dedos COMO SI ESTUVIERA EN LA MESA (apoyado en tu mano, como si fuera "
                    "el tablero) y pulsa Enter: la mano cierra. ")
@@ -1000,6 +1180,293 @@ class Programa:
         self.estado_maquina("FIN", "")
         return resumen
 
+    def correr_calibrar_altura(self, resumen, ch, res, med):
+        """--calibrar-altura OBJ: la mano con la pose y la preforma de agarre de OBJ (palma abajo, dedos alfa grados) va a
+        varios puntos de la mesa VACIA y se para con la punta del PULGAR (lo mas bajo de la mano) a varias alturas sobre la
+        mesa medida por la camara. En cada parada el programa dice a que altura cree el MODELO (juntas MEDIDAS y mesa de la
+        camara) que esta cada yema; el operador mide con una cinta la del pulgar y la del indice y lo escribe. Al final: el
+        error medio (medido - modelo). Es la misma cadena que usa el agarre (camara, mesa, retraso del brazo corregido)."""
+        a, c = self.args, self.c
+        nombre = a.calibrar_altura
+        ref = agarre.agarre_de(self.cfg["nivel2"]["objetos"][nombre], "izquierda", None)
+        ag, lado, m = ref["agarre"], "izquierda", self.manos["izquierda"]
+        n = np.asarray(res.normal_torso, float)
+        n = n / np.linalg.norm(n)
+        z0 = res.z_mesa_torso + c.get("correccion_altura_mesa_m", 0.0)     # la misma correccion que el agarre
+        R = agarre.orientacion(ag["alfa"], ag.get("psi", 0.0), n)
+        puntos = [tuple(float(v) for v in p.split(",")) for p in a.puntos.split(";")]
+        alturas = [float(v) / 100.0 for v in a.alturas.split(",")]
+        dedos = {"pulgar": ("thumb",), "indice": ("index",), "medio": ("middle",), "anular": ("ring",),
+                 "menique": ("pinky",)}
+        salida = open(os.path.join(self.salida, "calibrar_altura.csv"), "w")
+        salida.write("x,y,altura_pedida_cm," + ",".join(f"modelo_{d}_cm" for d in dedos) +
+                     ",medido_pulgar_cm,medido_indice_cm\n")
+        self.lado_activo, self.f_max = lado, np.zeros(6)
+        m.preforma(ag["preforma"], ag["fuerza_gf"], 1000)
+        self.esperar_mano(lado, 1.2)
+        q_prev = self.q_espera[:7]
+        errores = {"pulgar": [], "indice": []}
+
+        def plano(x, y):
+            return np.array([x, y, z0 - (n[0] * x + n[1] * y) / n[2]])
+
+        def tocando():
+            _, f = self.leer_mano(lado)
+            return bool(np.any(f[:5] > c.get("calibrar_altura_toque_gf", 250)))
+        self.evento(f"CALIBRAR ALTURA con la pose de agarre de {nombre} (alfa {ag['alfa']}, preforma {ag['preforma']}); mesa "
+                    f"de la camara a z {z0:.3f} del torso; alturas del PULGAR {[round(h * 100, 1) for h in alturas]} cm")
+        for (x, y) in puntos:
+            base = plano(x, y)
+            with self.latiendo():
+                off = agarre.tcp_sobre_dedos(self.cin, ch, lado, R, q_prev, ag["preforma"], n, base + 0.15 * n)
+            if off is None:
+                self.evento(f"  ({x:.2f}, {y:+.2f}): sin IK: se salta")
+                continue
+            p_alto = base + (max(alturas) + off + 0.06) * n
+            q_alto, ok, _, _ = self.cin.ik(lado, pin.SE3(R, p_alto), q_prev)
+            if not ok:
+                self.evento(f"  ({x:.2f}, {y:+.2f}): sin IK arriba: se salta")
+                continue
+            self.estado_maquina("APROXIMAR", f"punto ({x:.2f}, {y:+.2f})")
+            self.mover(self.q14(lado, q_alto), c["t_mover_s"], f"mano sobre ({x:.2f}, {y:+.2f})")
+            q_ant, p_ant = q_alto, p_alto
+            for h in sorted(alturas, reverse=True):
+                p_h = base + (h + off) * n
+                tramo = agarre.recta(self.cin, lado, p_ant, p_h, R, q_ant)
+                if tramo is None:
+                    self.evento(f"  pulgar a {h * 100:.1f} cm: sin IK: se salta")
+                    continue
+                tramo = self.corregir_retraso("calibrar", lado, q_ant, tramo, f"sobre {h * 100:.1f} cm")
+                self.estado_maquina("BAJAR")
+                if self.camino([self.q14(lado, q) for q in tramo], c["t_bajar_s"], f"pulgar a {h * 100:.1f} cm",
+                               vigilar=tocando) == "cortado":
+                    self.evento("  un dedo toco algo (> 250 gf): se para aqui y se sube")
+                    self.brazos.detener()
+                    break
+                q_ant, p_ant = tramo[-1], p_h
+                self.esperar_quieto(1.0)
+                e = self.estado()
+                q_med = np.array(e["q_med"])[:7]
+                ang, _ = self.leer_mano(lado)
+                ch.poner({lado: q_med}, dedos={lado: ang.astype(int).tolist()})
+                pref = "L_"
+                mod = {}
+                for d, claves in dedos.items():
+                    hs = [float((ch.punto_mas_bajo(lado, b, n) - plano(x, y)) @ n)
+                          for b in (mujoco_nombre(ch, i) for i in range(ch.m.nbody))
+                          if b.startswith(pref) and any(k in b for k in claves)]
+                    mod[d] = min(hs) * 100 if hs else float("nan")
+                self.evento(f"  ({x:.2f}, {y:+.2f}), pulgar pedido a {h * 100:.1f} cm. MODELO (juntas medidas): " +
+                            ", ".join(f"{d} {v:.1f}" for d, v in mod.items()) + " cm")
+                txt = self.pedir(">>> Mide con la cinta, desde la MESA, la punta del PULGAR y la del INDICE (cm), p. ej. "
+                                 "'1.8 4.0' (Enter = saltar): ").replace(",", ".").split()
+                med_p = float(txt[0]) if len(txt) > 0 else float("nan")
+                med_i = float(txt[1]) if len(txt) > 1 else float("nan")
+                if not np.isnan(med_p):
+                    errores["pulgar"].append(med_p - mod["pulgar"])
+                if not np.isnan(med_i):
+                    errores["indice"].append(med_i - mod["indice"])
+                salida.write(f"{x:.3f},{y:.3f},{h * 100:.1f}," + ",".join(f"{v:.2f}" for v in mod.values()) +
+                             f",{med_p},{med_i}\n")
+                salida.flush()
+            self.estado_maquina("SUBIR")
+            self.mover(self.q14(lado, q_alto), c["t_subir_s"], "subiendo")
+            q_prev = q_alto
+        salida.close()
+        self.estado_maquina("ESPERA")
+        self.mover(self.q_espera, c["t_mover_s"], "brazos a la pose de espera")
+        r = {d: (round(float(np.mean(v)), 2), round(float(np.max(np.abs(v))), 2), len(v)) for d, v in errores.items() if v}
+        for d, (med_e, max_e, k) in r.items():
+            self.evento(f"CALIBRAR ALTURA, {d}: medido - modelo = {med_e:+.2f} cm de media (max {max_e:.2f}, {k} medidas)")
+        if not r:
+            self.evento("CALIBRAR ALTURA: sin medidas")
+        resumen.update(calibrar_altura=r, z_mesa_torso=z0)
+        self.estado_maquina("FIN", "")
+        return resumen
+
+    # ------------------------------------------------------------------ NIVEL 4
+    def ajustar_nivel4(self, nombre):
+        """La suelta del nivel 4 es sobre el tablero (sin paredes): se cambian en la tabla del objeto (todas sus
+        orientaciones) los parametros de suelta por los de nivel4.agarre (+ nivel4.por_objeto[nombre])."""
+        c4 = self.cfg["nivel4"]
+        cambios = dict(c4.get("agarre") or {}, **((c4.get("por_objeto") or {}).get(nombre) or {}))
+        ref = self.cfg["nivel2"]["objetos"][nombre]
+        ref["agarre"] = dict(ref["agarre"], **cambios)
+        if ref.get("agarre_orientaciones"):
+            ref["agarre_orientaciones"] = [dict(x, **cambios) for x in ref["agarre_orientaciones"]]
+        return cambios
+
+    def buscar_cruz(self, res, med, etiqueta):
+        """La cruz del nivel 4 (una pegatina como las dianas del nivel 1) en el CENTRO del tablero: la diana vista mas
+        cercana al centro medido de la mesa, a menos de nivel4.cruz_buscar_m, y no encima de un objeto."""
+        c4 = self.cfg["nivel4"]
+        if c4.get("cruz_xy"):
+            return tuple(float(v) for v in c4["cruz_xy"]), "nivel4.cruz_xy (config)"
+        centro = mesa.centro_tablero(self.cfg, med)
+        R, t = mesa.pose_camara(self.cfg, self.args.camara)
+        fs = self.fotos(self.args.n_fotos)
+        with self.latiendo():
+            rd = dianas.detectar(fs, self.cfg, R, t)
+            cv2.imwrite(os.path.join(self.salida, f"{etiqueta}.png"), dianas.dibujar(fs[-1].color, rd))
+        self.evento(f"{etiqueta}: {len(rd.dianas)} cruces vistas; centro del tablero ({centro[0]:.3f}, {centro[1]:+.3f})")
+        d, dist = dianas.cruz_central(rd.dianas, res.objetos, centro, c4.get("cruz_buscar_m", 0.10))
+        if d is None:
+            return None, dist
+        return (float(d.p[0]), float(d.p[1])), f"vista a {dist * 100:.1f} cm del centro del tablero (conf {d.confianza:.2f})"
+
+    def correr_nivel4(self, res, med, ch):
+        """NIVEL 4 (merito, PDF §4): el objeto `--nivel4` (no redondo) sobre la cruz del centro del tablero GIRADO 90
+        grados respecto de como esta; cumple con el centro a <= 1.5 cm de la cruz y el giro a <= 15 grados. La mano gira
+        la muneca entre coger y soltar (el objeto no gira en la mano).
+        Con la izquierda (hombro en roll >= -5) sobre la cruz la muneca solo llega a psi -60..-15: 90 grados de una vez
+        no caben (modelo, 17 dic). Por eso, si no hay plan directo, en DOS agarres: (1) se gira g1 en un punto
+        intermedio de nivel4.intermedios, donde la muneca tiene mas recorrido (en (0.42, 0.10) va de -100 a +10), y
+        (2) se lleva a la cruz girando lo que falta (casi siempre 0). Se mira otra vez antes del segundo agarre. Al
+        final la camara mide el error (y hay que comprobarlo con la regla)."""
+        a, c4 = self.args, self.cfg["nivel4"]
+        nombre = a.nivel4
+        if nombre not in self.cfg["nivel2"]["objetos"]:
+            raise Parar(f"--nivel4 {nombre}: no esta en la tabla ({list(self.cfg['nivel2']['objetos'])})")
+        cambios = self.ajustar_nivel4(nombre)
+        if c4.get("psi_agarre_rango") is not None:     # coger con la muneca como en el nivel 2; el giro, al soltar
+            self.c = dict(self.c, psi_agarre_rango=c4["psi_agarre_rango"])
+        T0 = float(c4["giro_deg"])
+        self.evento(f"NIVEL 4: {nombre} a la cruz girado {T0:+.0f} grados (suelta sobre el tablero: {cambios})")
+        cruz, txt = self.buscar_cruz(res, med, "cruz")
+        if cruz is None:
+            raise Parar(f"no se encuentra la cruz: {txt} (o pon nivel4.cruz_xy en la config)")
+        self.evento(f"cruz en ({cruz[0]:.3f}, {cruz[1]:+.3f}): {txt}")
+        o = self.elegir(nombre, res)
+        if o is None:
+            raise Parar(f"no se ve {nombre}")
+        ref0 = agarre.agarre_de(self.cfg["nivel2"]["objetos"][nombre], "izquierda", o)
+        cuadrado = abs(ref0["ancho"] - ref0["largo"]) < c4.get("cuadrado_m", 0.015)
+        sim = 90.0 if cuadrado else 180.0                 # simetria de la planta: un giro de 90 en un cuadrado no se ve
+        giro0 = o.giro_deg
+        self.evento(f"{nombre}: en ({o.p[0]:.3f}, {o.p[1]:+.3f}) giro {giro0:+.0f}"
+                    + (" (planta CUADRADA: la camara no distingue 90 grados; cuenta el giro de la muneca)" if cuadrado else ""))
+        resumen = {"nivel": 4, "objeto": nombre, "cruz": cruz, "cruz_como": txt, "p_inicial": o.p, "giro_inicial": giro0,
+                   "planta_cuadrada": cuadrado, "pasos": []}
+        self.estado_maquina("PLANIFICAR", nombre)
+        with self.latiendo(600.0):
+            pasos, mot = self.plan_nivel4(o, res, med, ch, cruz, T0)
+        if pasos is None:
+            resumen.update(con_plan=False, sin_plan=mot)
+            self.evento(f"{nombre}: SIN PLAN ({mot})")
+            return resumen
+        T = sum(g for _, g, _ in pasos)                  # +90 o -90 (iguales para una planta rectangular)
+        objetivo = giro0 + T
+        resumen.update(con_plan=True, giro_pedido=objetivo,
+                       plan=[{"destino": d, "giro": g} for _, g, d in pasos])
+        self.evento(f"{nombre}: PLAN NIVEL 4: " + "; ".join(
+            f"{'girar ' + format(g, '+.0f') + ' y ' if abs(g) > 0.5 else ''}dejar en "
+            f"{'la cruz' if d == cruz else '(' + format(d[0], '.2f') + ', ' + format(d[1], '+.2f') + ')'}" for _, g, d in pasos))
+        if a.solo_plan:
+            return resumen
+        self.confirmar()
+        plan = pasos[0][0]
+        donde = tuple(o.p[:2])                              # donde esta el objeto ahora (para encontrarlo al volver a mirar)
+        terminado = True
+        for k, (_, g, dxy) in enumerate(pasos, start=1):
+            hecho = False
+            for intento in range(1, self.c["intentos"] + 1):
+                if k > 1 or intento > 1:                    # mirar otra vez y planificar este agarre con lo visto
+                    self.estado_maquina("MIRAR", nombre)
+                    res, med, _ = self.mirar(f"nivel4_agarre{k}_{intento}")
+                    o = min((x for x in res.objetos if x.nombre in (nombre, "?")),
+                            key=lambda x: math.hypot(x.p[0] - donde[0], x.p[1] - donde[1]), default=None)
+                    if o is None or math.hypot(o.p[0] - donde[0], o.p[1] - donde[1]) > 0.08:
+                        raise Parar(f"{nombre}: no se ve cerca de ({donde[0]:.2f}, {donde[1]:+.2f})")
+                    o = copy.copy(o)
+                    o.nombre = nombre
+                    donde = tuple(o.p[:2])
+                    self.estado_maquina("PLANIFICAR", nombre)
+                    with self.latiendo():
+                        plan, mot = self.planificar(o, res, med, ch, lado=a.mano, destino_xy=dxy, giro_suelta=g,
+                                                    destino_nombre="cruz" if dxy == cruz else "punto intermedio")
+                    if plan is None:
+                        raise Parar(f"{nombre}: sin plan para el agarre {k} ({mot})")
+                plan.destino = "cruz" if dxy == cruz else "punto intermedio"
+                self.evento(f"{nombre}: agarre {k}/{len(pasos)} (intento {intento}): a {plan.destino}, el objeto gira "
+                            f"{g:+.0f} grados (la muneca de psi {plan.psi_deg:+.0f} a {plan.psi_bandeja_deg:+.0f})")
+                r = self.coger_y_dejar(o, plan, agarre.agarre_de(self.cfg["nivel2"]["objetos"][nombre], plan.lado, o))
+                r.update(paso=k, intento=intento)
+                self.estado_maquina("ESPERA")
+                self.mover(self.q_espera, self.c["t_mover_s"], "brazos a la pose de espera")
+                resumen["pasos"].append(r)
+                if r["resultado"].startswith("dejado"):
+                    donde, hecho = tuple(dxy), True
+                    break
+                self.evento(f"{nombre}: agarre {k}, intento {intento}: {r['resultado']}: se mira otra vez")
+            if not hecho:
+                self.evento(f"{nombre}: agarre {k}: {self.c['intentos']} intentos sin conseguirlo: se para")
+                terminado = False
+                break
+        resumen["terminado"] = terminado
+        # Medir
+        self.estado_maquina("MIRAR", "")
+        resf, _, _ = self.mirar("mesa_final")
+        of = min((x for x in resf.objetos if x.nombre in (nombre, "?")),
+                 key=lambda x: math.hypot(x.p[0] - cruz[0], x.p[1] - cruz[1]), default=None)
+        if of is not None:
+            err_cm = 100 * math.hypot(of.p[0] - cruz[0], of.p[1] - cruz[1])
+            err_g = abs(((of.giro_deg - objetivo + sim / 2) % sim) - sim / 2)
+            ok = err_cm <= c4.get("tolerancia_cm", 1.5) and err_g <= c4.get("tolerancia_deg", 15)
+            resumen.update(p_final=of.p, giro_final=of.giro_deg, error_cm=round(err_cm, 1), error_giro_deg=round(err_g, 1),
+                           cumple_segun_camara=ok)
+            self.evento(f"NIVEL 4 (camara): {nombre} a {err_cm:.1f} cm de la cruz, giro {of.giro_deg:+.0f} (pedido "
+                        f"{objetivo:+.0f}, error {err_g:.0f} grados{', mod 90' if cuadrado else ''}) -> "
+                        f"{'CUMPLE' if ok else 'NO cumple'} (<= {c4.get('tolerancia_cm', 1.5)} cm y <= "
+                        f"{c4.get('tolerancia_deg', 15)} grados). Compruebalo con la regla.")
+        else:
+            self.evento("NIVEL 4: la camara no ve el objeto en la cruz al final")
+        self.estado_maquina("FIN", "")
+        return resumen
+
+    def plan_nivel4(self, o, res, med, ch, cruz, T0):
+        """[(plan del primer agarre, giro, destino_xy), (None, giro, destino_xy)...] o (None, motivo). Primero directo
+        a la cruz con +-T0; si no, por un punto intermedio libre: g1 alli y T - g1 en la cruz (el segundo se comprueba
+        con el objeto supuesto en el intermedio, girado g1; en la tirada se vuelve a planificar con lo visto)."""
+        c4, lado = self.cfg["nivel4"], self.args.mano
+        for T in (T0, -T0):
+            p, mot = self.planificar(o, res, med, ch, lado=lado, destino_xy=cruz, giro_suelta=T)
+            if p is not None:
+                return [(p, T, cruz)], ""
+        self.evento(f"  {o.nombre}: directo a la cruz no ({mot[:70]}): por un punto intermedio")
+        otros = [x for x in res.objetos if x is not o and math.hypot(x.p[0] - o.p[0], x.p[1] - o.p[1]) > 0.05]
+        libres = []
+        Rc, tc = mesa.pose_camara(self.cfg, self.args.camara)
+        n = np.asarray(res.normal_torso, float)
+        for xy in c4.get("intermedios", []):
+            P = tuple(self.a_mesa_medida(xy, med))
+            zP = res.z_mesa_torso - (n[0] * P[0] + n[1] * P[1]) / n[2]
+            if not geometria.visible(P, zP, Rc, tc, self.cfg, c4.get("intermedio_margen_px", 50))[0]:
+                continue                                # alli no se volveria a ver bien el objeto
+            if math.hypot(P[0] - cruz[0], P[1] - cruz[1]) < c4.get("intermedio_libre_m", 0.10):
+                continue
+            if any(math.hypot(P[0] - x.p[0], P[1] - x.p[1]) < c4.get("intermedio_libre_m", 0.10) for x in otros):
+                continue
+            libres.append(P)
+        if not libres:
+            return None, "ningun punto intermedio libre y visible (nivel4.intermedios)"
+        res_sin = copy.copy(res)
+        res_sin.objetos = otros
+        for T in (T0, -T0):
+            for f in c4.get("fracciones_giro", [1.0, 0.667, 0.5, 0.333]):
+                g1 = round(T * f)
+                for P in libres:
+                    p1, _ = self.planificar(o, res, med, ch, lado=lado, destino_xy=P, giro_suelta=g1,
+                                            destino_nombre="punto intermedio")
+                    if p1 is None:
+                        continue
+                    o2 = copy.copy(o)
+                    o2.p = (P[0], P[1], o.p[2])
+                    o2.giro_deg = ((o.giro_deg + g1 + 90.0) % 180.0) - 90.0
+                    p2, _ = self.planificar(o2, res_sin, med, ch, lado=lado, destino_xy=cruz, giro_suelta=T - g1)
+                    if p2 is not None:
+                        return [(p1, g1, P), (None, T - g1, cruz)], ""
+        return None, "ni directo ni por los puntos intermedios"
+
     def correr_nivel3(self, resumen, ch):
         """NIVEL 3 (PDF §4): los cuatro a la vez, alguno en el lado contrario a su bandeja, y el instructor puede mover
         uno mientras se transporta otro. En cada vuelta: MIRAR otra vez todo (el plan no se calcula una sola vez), y
@@ -1010,19 +1477,44 @@ class Programa:
         c3 = self.cfg["nivel3"]
         resultados, hechos, fallos = [], set(), {}
         otra = {"izquierda": "derecha", "derecha": "izquierda"}
-        for vuelta in range(1, c3["vueltas_max"] + 1):
+        # SOLO MANO IZQUIERDA (nivel2.solo_izquierda): las mismas rondas que el nivel 2 (A y B cambian de color entre
+        # rondas); en cada ronda solo se cogen SUS dos objetos y los otros dos son obstaculos. Sin relevo: la derecha no
+        # coge. Lo que la izquierda no alcanza (mas de ~12 cm a la derecha de la linea media) queda sin plan.
+        if self.rondas:
+            vuelta = 0
+            for k, ronda in enumerate(self.rondas, start=1):
+                self.evento(f"NIVEL 3, RONDA {k}: {ronda[0]} -> A, {ronda[1]} -> B (mano izquierda)")
+                vuelta = self.vueltas_nivel3(c3, otra, ch, resultados, hechos, fallos, vuelta, set(ronda), relevo=False)
+                if k < len(self.rondas):
+                    self.cambiar_bandejas(k, self.rondas[k])
+        else:
+            self.vueltas_nivel3(c3, otra, ch, resultados, hechos, fallos, 0, None, relevo=True)
+        self.estado_maquina("FIN", "")
+        resumen.update(resultados=resultados, colocados_segun_robot=sorted(hechos), nivel=3)
+        return resumen
+
+    def vueltas_nivel3(self, c3, otra, ch, resultados, hechos, fallos, vuelta0, solo, relevo):
+        """Vueltas del nivel 3: MIRAR todo, elegir el mejor candidato, cogerlo y dejarlo; hasta que no quede ninguno.
+        solo: nombres que se pueden coger en esta ronda (None = todos). Devuelve la ultima vuelta."""
+        vuelta = vuelta0
+        for _ in range(c3["vueltas_max"]):
+            vuelta += 1
             self.estado_maquina("MIRAR", "")
             res, med, _ = self.mirar(f"vuelta_{vuelta}")
             pend = [o for o in res.objetos if o.nombre in self.cfg["nivel2"]["objetos"] and o.nombre not in hechos
-                    and fallos.get(o.nombre, 0) < c3["intentos_max"]]
+                    and fallos.get(o.nombre, 0) < c3["intentos_max"] and (solo is None or o.nombre in solo)]
+            if solo is not None:
+                vistos = {o.nombre for o in res.objetos}
+                for n in sorted(solo - hechos - vistos):
+                    self.evento(f"  {n}: no se ve en esta vuelta")
             if not pend:
                 break
             self.estado_maquina("PLANIFICAR", "")
-            cands = self.candidatos_nivel3(pend, res, med, ch, c3, otra, None)
+            cands = self.candidatos_nivel3(pend, res, med, ch, c3, otra, None, relevo)
             if not cands:
                 # Todos bloqueados por vecinos: se acepta rozar uno (empujarlo un poco; en la vuelta siguiente se mira otra vez)
                 self.evento(f"nivel 3: todos bloqueados; se acepta rozar un vecino ({c3['holgura_vecinos_relajada'] * 100:.1f} cm)")
-                cands = self.candidatos_nivel3(pend, res, med, ch, c3, otra, c3["holgura_vecinos_relajada"])
+                cands = self.candidatos_nivel3(pend, res, med, ch, c3, otra, c3["holgura_vecinos_relajada"], relevo)
             if not cands:
                 self.evento("nivel 3: ningun objeto pendiente tiene plan: fin")
                 break
@@ -1039,11 +1531,9 @@ class Programa:
                 hechos.add(o.nombre)
             elif r["resultado"] != "dejado en el relevo":
                 fallos[o.nombre] = fallos.get(o.nombre, 0) + 1
-        self.estado_maquina("FIN", "")
-        resumen.update(resultados=resultados, colocados_segun_robot=sorted(hechos), nivel=3)
-        return resumen
+        return vuelta
 
-    def candidatos_nivel3(self, pend, res, med, ch, c3, otra, holgura):
+    def candidatos_nivel3(self, pend, res, med, ch, c3, otra, holgura, relevo=True):
         cands = []
         for o in pend:
             ref = self.cfg["nivel2"]["objetos"][o.nombre]
@@ -1053,7 +1543,8 @@ class Programa:
             if p is not None:
                 cands.append((0, o.p[0], o, p))
                 continue
-            if otra[lado] not in self.lados:
+            if not relevo or otra[lado] not in self.lados:
+                self.evento(f"  {o.nombre}: sin plan ({mot[:100]})")
                 continue
             # relevo libre: sin otro objeto a menos de relevo_libre_m
             for xy in c3["relevos"]:
@@ -1101,6 +1592,11 @@ class Programa:
                 self.evento("brazos devueltos al operador")
         except Exception as e:  # noqa: BLE001
             self.evento(f"no se pudieron devolver los brazos: {e}")
+
+
+def mujoco_nombre(ch, i):
+    import mujoco
+    return mujoco.mj_id2name(ch.m, mujoco.mjtObj.mjOBJ_BODY, i) or ""
 
 
 def control_gemelo(dominio, msg):
@@ -1178,9 +1674,23 @@ def main():
                     "defecto 0.40,+-0.12 (lado de la mano)")
     ap.add_argument("--z-mesa", type=float, default=-0.079, help="con --en-el-aire: altura de la mesa virtual en el "
                     "torso (m); por defecto la de la mesa real (nivel 1, 11 dic)")
+    ap.add_argument("--echado", action="store_true", help="con --en-el-aire y el cilindro: el cilindro ECHADO (eje "
+                    "horizontal, 8 x 5 x 5 cm); los dedos cruzan su eje (giro + 90, +-10/20 grados). Solo para esta prueba")
+    ap.add_argument("--giro", type=float, default=0.0, help="con --echado: direccion del eje del cilindro en planta "
+                    "(grados; 0 = hacia delante)")
+    ap.add_argument("--calibrar-altura", metavar="OBJETO", help="MESA VACIA: la mano con la pose de agarre de OBJETO "
+                    "baja a varias alturas en --puntos; en cada una mides con una cinta el pulgar y el indice y lo comparas "
+                    "con el modelo")
+    ap.add_argument("--puntos", default="0.42,0.10;0.48,0.10;0.42,0.00", help="con --calibrar-altura: x,y;x,y;... (torso, m)")
+    ap.add_argument("--alturas", default="5,3,1.5", help="con --calibrar-altura: alturas de la punta del pulgar (cm)")
     ap.add_argument("--sostener", type=float, default=3.0, help="con --etapa sujetar: segundos arriba (por defecto 3)")
     ap.add_argument("--nivel3", action="store_true", help="NIVEL 3: los cuatro a la vez, mirando en cada vuelta, con "
                     "relevo por la mesa si la mano de la bandeja no llega (necesita las dos manos conectadas)")
+    ap.add_argument("--nivel4", metavar="OBJETO", help="NIVEL 4 (merito): OBJETO (no redondo: cubo o prisma) a la cruz "
+                    "del centro del tablero, girado nivel4.giro_deg (90) respecto de como esta")
+    ap.add_argument("--rondas", metavar="A,B;A,B", help="SOLO IZQUIERDA: que objeto va a A (cerca) y cual a B (fondo) en "
+                    "cada ronda, p. ej. \"esfera,cubo;cilindro,prisma\" (por defecto nivel2.solo_izquierda.rondas). Si el "
+                    "instructor cambia las bandejas de sitio o de color")
     ap.add_argument("--bandejas", metavar="OBJ=B,...", help="asignacion de bandejas para ESTA tirada, p. ej. "
                     "cilindro=C,esfera=D,cubo=A,prisma=B (por defecto: nivel2.bandejas de la config)")
     args = ap.parse_args()

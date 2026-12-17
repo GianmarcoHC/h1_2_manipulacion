@@ -177,6 +177,22 @@ def _cruce(pts, uv0):
     return tuple(x) if np.linalg.norm(x - c) < 8 else tuple(c)
 
 
+def cruz_central(lista_dianas, lista_objetos, centro, buscar_m=0.10):
+    """NIVEL 4: la cruz del centro del tablero = la diana vista mas cerca de `centro` (a menos de buscar_m) que no cae
+    encima de un objeto. Devuelve (diana, distancia_m) o (None, motivo)."""
+    cands = []
+    for d in lista_dianas:
+        if any(math.hypot(d.p[0] - o.p[0], d.p[1] - o.p[1]) < max(o.ancho, o.largo) / 2 + 0.01 for o in lista_objetos):
+            continue
+        dist = math.hypot(d.p[0] - centro[0], d.p[1] - centro[1])
+        if dist <= buscar_m:
+            cands.append((dist, d))
+    if not cands:
+        return None, f"ninguna cruz a menos de {buscar_m * 100:.0f} cm del centro del tablero"
+    dist, d = min(cands, key=lambda x: x[0])
+    return d, dist
+
+
 def dibujar(color, res, meta=None):
     img = color.copy()
     for i, d in enumerate(res.dianas):

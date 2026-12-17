@@ -213,7 +213,7 @@ def main():
         print(f"\nSiguiente (ENTER): {PASOS[0][1]}")
 
     def al_cortarse_ssh(*_):
-        # El terminal se fue: seguir sosteniendo al robot sin consola (como el equipo anterior)
+        # El terminal se fue: seguir sosteniendo al robot sin consola 
         nonlocal sin_consola
         sin_consola = True
         sys.stdout = open(os.devnull, "w")

@@ -1,0 +1,1098 @@
+{
+ "vistos": [
+  "esfera",
+  "cubo"
+ ],
+ "con_plan": [
+  "esfera",
+  "cubo"
+ ],
+ "resultados": [
+  {
+   "objeto": "esfera",
+   "lado": "izquierda",
+   "bandeja": "B",
+   "destino": "bandeja B",
+   "p_visto": [
+    0.47480645751953127,
+    -0.0006527862548828125,
+    -0.05163744224823902
+   ],
+   "t0": 5.758219859000064,
+   "tcp_error_mm": [
+    -14.3,
+    25.4,
+    -29.3
+   ],
+   "agarre": "angulos [15, 546, 774, 576, 461, 0] fuerzas [161, 277, 35, 203, 395, 129] gf -> pulgar si, 3 dedos con algo",
+   "resultado": "dejado en la bandeja",
+   "fuerza_max_gf": [
+    291,
+    674,
+    280,
+    487,
+    544,
+    217
+   ],
+   "t_s": 127.8,
+   "intento": 1
+  },
+  {
+   "objeto": "cubo",
+   "lado": "izquierda",
+   "bandeja": "A",
+   "destino": "bandeja A",
+   "p_visto": [
+    0.39480300903320314,
+    0.11356071472167968,
+    -0.0540537501991924
+   ],
+   "t0": 141.92131455499998,
+   "tcp_error_mm": [
+    -14.2,
+    14.1,
+    -23.1
+   ],
+   "agarre": "angulos [11, 513, 562, 591, 490, 0] fuerzas [182, 210, 224, 218, 368, 106] gf -> pulgar si, 3 dedos con algo",
+   "resultado": "dejado en la bandeja",
+   "fuerza_max_gf": [
+    291,
+    764,
+    617,
+    460,
+    501,
+    205
+   ],
+   "t_s": 125.4,
+   "intento": 1
+  },
+  {
+   "objeto": "prisma",
+   "lado": "izquierda",
+   "bandeja": "A",
+   "destino": "bandeja A",
+   "p_visto": [
+    0.35317022705078127,
+    0.13813829040527345,
+    -0.03252418380831456
+   ],
+   "t0": 314.66850973400005,
+   "tcp_error_mm": [
+    -19.1,
+    2.7,
+    -22.4
+   ],
+   "agarre": "angulos [13, 2, 522, 522, 344, 0] fuerzas [162, 253, 114, 283, 337, 43] gf -> pulgar si, 2 dedos con algo",
+   "resultado": "dejado en la bandeja",
+   "fuerza_max_gf": [
+    302,
+    273,
+    258,
+    572,
+    511,
+    207
+   ],
+   "t_s": 143.7,
+   "intento": 1
+  },
+  {
+   "objeto": "cilindro",
+   "lado": "izquierda",
+   "bandeja": "B",
+   "destino": "bandeja B",
+   "p_visto": [
+    0.42503973388671873,
+    0.048265419006347655,
+    -0.04510466407277658
+   ],
+   "t0": 466.689724761,
+   "tcp_error_mm": [
+    -12.3,
+    23.3,
+    -26.5
+   ],
+   "agarre": "angulos [2, 1, 522, 526, 453, 0] fuerzas [295, 269, 262, 278, 364, 50] gf -> pulgar si, 2 dedos con algo",
+   "resultado": "dejado en la bandeja",
+   "fuerza_max_gf": [
+    319,
+    277,
+    535,
+    516,
+    396,
+    218
+   ],
+   "t_s": 127.3,
+   "intento": 1
+  }
+ ],
+ "colocados_segun_robot": [
+  "cilindro",
+  "cubo",
+  "esfera",
+  "prisma"
+ ],
+ "supervisor": {
+  "motivo_salida_segura": null,
+  "maximos": {
+   "dyaw_deg": 0.10434613066760871,
+   "roll_deg": 0.28531671846657575,
+   "pitch_deg": 0.5415895515915532,
+   "pierna_deg": 1.580174509766205,
+   "seguimiento_deg": 5.333173989240634,
+   "fuerza_gf": {
+    "izquierda": [
+     319.0,
+     740.0,
+     617.0,
+     608.0,
+     544.0,
+     232.0
+    ],
+    "derecha": [
+     10.0,
+     236.0,
+     28.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "camara_fotogramas": 18283
+ },
+ "error": null,
+ "eventos": [
+  [
+   0.01,
+   "cuerpo: prestados True, de pie True, congelado False"
+  ],
+  [
+   0.01,
+   "manos conectadas: izquierda, derecha"
+  ],
+  [
+   0.346,
+   "-> MIRAR"
+  ],
+  [
+   0.626,
+   "mesa_inicio: 2 objetos: esfera (0.474, -0.001) giro +84 alto 6.8 cm conf 0.21; cubo (0.394, +0.114) giro -71 alto 7.0 cm conf 0.59"
+  ],
+  [
+   0.92,
+   "-> PLANIFICAR"
+  ],
+  [
+   0.978,
+   "  plan esfera: mano izquierda, dedos 45 grados abajo, psi -30 (bandeja B: psi -30); holgura de paso 11.9 cm (0.1 s)"
+  ],
+  [
+   1.02,
+   "  plan cubo: mano izquierda, dedos 30 grados abajo, psi -1 (bandeja A: psi -1); holgura de paso 13.2 cm (0.0 s)"
+  ],
+  [
+   5.294,
+   "RONDA 1: cubo -> A, esfera -> B (mano izquierda)"
+  ],
+  [
+   5.294,
+   "-> MIRAR (esfera)"
+  ],
+  [
+   5.643,
+   "antes_esfera_1: 3 objetos: ? (0.494, +0.033) giro -11 alto 2.7 cm conf 0.00; cubo (0.395, +0.114) giro -71 alto 6.9 cm conf 0.59; esfera (0.475, -0.001) giro +62 alto 6.8 cm conf 0.24"
+  ],
+  [
+   5.644,
+   "-> PLANIFICAR (esfera)"
+  ],
+  [
+   5.758,
+   "  plan esfera: mano izquierda, dedos 45 grados abajo, psi -30 (bandeja B: psi -30); holgura de paso 12.0 cm (0.1 s)"
+  ],
+  [
+   5.758,
+   "-> PREFORMA (esfera)"
+  ],
+  [
+   7.072,
+   "-> APROXIMAR (esfera)"
+  ],
+  [
+   7.083,
+   "esfera: mano izquierda sobre el objeto (8.0 s)"
+  ],
+  [
+   15.166,
+   "esfera: corrige el retraso del brazo sobre el objeto (+2.0, -1.6, +3.5 cm) (8.0 s)"
+  ],
+  [
+   23.227,
+   "-> BAJAR (esfera)"
+  ],
+  [
+   23.235,
+   "esfera: bajando hasta encima del objeto (8.0 s)"
+  ],
+  [
+   31.31,
+   "esfera: afina encima del objeto (antes de bajar) (-0.5, -0.5 cm) (8.0 s)"
+  ],
+  [
+   39.349,
+   "esfera: bajando en vertical (8.0 s)"
+  ],
+  [
+   47.402,
+   "esfera: junto al objeto, la mano a 0.3 cm en horizontal de lo planificado: no se afina"
+  ],
+  [
+   47.413,
+   "esfera: TCP medido - consigna al cerrar: [-14.3, 25.4, -29.3] mm"
+  ],
+  [
+   47.413,
+   "-> CERRAR (esfera)"
+  ],
+  [
+   51.237,
+   "-> COMPROBAR (esfera)"
+  ],
+  [
+   51.246,
+   "esfera: AGARRADO: angulos [15, 546, 774, 576, 461, 0] fuerzas [161, 277, 35, 203, 395, 129] gf -> pulgar si, 3 dedos con algo"
+  ],
+  [
+   51.246,
+   "-> LEVANTAR (esfera)"
+  ],
+  [
+   51.255,
+   "esfera: levantando (16.0 s)"
+  ],
+  [
+   67.299,
+   "-> COMPROBAR_ARRIBA (esfera)"
+  ],
+  [
+   67.308,
+   "esfera: arriba lo sigue sujetando: angulos [15, 547, 778, 576, 482, 0] fuerzas [159, 249, -1, 178, 343, 138] gf -> pulgar si, 3 dedos con algo"
+  ],
+  [
+   67.308,
+   "-> TRANSPORTAR (esfera)"
+  ],
+  [
+   67.31,
+   "esfera: a bandeja B (8.0 s)"
+  ],
+  [
+   75.41,
+   "esfera: corrige el retraso del brazo sobre la bandeja (+2.2, +1.0, +4.3 cm) (8.0 s)"
+  ],
+  [
+   83.467,
+   "-> BAJAR_SUELTA (esfera)"
+  ],
+  [
+   83.484,
+   "esfera: bajando a la bandeja (8.0 s)"
+  ],
+  [
+   91.542,
+   "esfera: afina sobre el fondo de la bandeja (+0.4, -1.2 cm) (8.0 s)"
+  ],
+  [
+   99.584,
+   "esfera: bajando al fondo (8.0 s)"
+  ],
+  [
+   107.63,
+   "-> ABRIR (esfera)"
+  ],
+  [
+   107.645,
+   "esfera: 0.0 cm arriba antes de abrir (8.0 s)"
+  ],
+  [
+   117.416,
+   "-> RETIRAR (esfera)"
+  ],
+  [
+   117.425,
+   "esfera: subiendo (16.0 s)"
+  ],
+  [
+   133.591,
+   "-> ESPERA (esfera)"
+  ],
+  [
+   133.593,
+   "brazos a la pose de espera (8.0 s)"
+  ],
+  [
+   141.677,
+   "-> MIRAR (cubo)"
+  ],
+  [
+   141.889,
+   "antes_cubo_1: 2 objetos: ? (0.474, -0.188) giro -65 alto 1.5 cm conf 0.00; cubo (0.395, +0.114) giro +24 alto 6.6 cm conf 0.61"
+  ],
+  [
+   141.889,
+   "-> PLANIFICAR (cubo)"
+  ],
+  [
+   141.921,
+   "  plan cubo: mano izquierda, dedos 30 grados abajo, psi +4 (bandeja A: psi +4); holgura de paso 13.0 cm (0.0 s)"
+  ],
+  [
+   141.921,
+   "-> PREFORMA (cubo)"
+  ],
+  [
+   143.28,
+   "-> APROXIMAR (cubo)"
+  ],
+  [
+   143.285,
+   "cubo: mano izquierda sobre el objeto (8.0 s)"
+  ],
+  [
+   151.343,
+   "cubo: corrige el retraso del brazo sobre el objeto (+0.4, -1.4, +2.2 cm) (8.0 s)"
+  ],
+  [
+   159.395,
+   "-> BAJAR (cubo)"
+  ],
+  [
+   159.405,
+   "cubo: bajando hasta encima del objeto (8.0 s)"
+  ],
+  [
+   167.488,
+   "cubo: afina encima del objeto (antes de bajar) (+0.8, +0.0 cm) (8.0 s)"
+  ],
+  [
+   175.54,
+   "cubo: bajando en vertical (8.0 s)"
+  ],
+  [
+   183.604,
+   "cubo: junto al objeto, la mano a 0.3 cm en horizontal de lo planificado: no se afina"
+  ],
+  [
+   183.614,
+   "cubo: TCP medido - consigna al cerrar: [-14.2, 14.1, -23.1] mm"
+  ],
+  [
+   183.614,
+   "-> CERRAR (cubo)"
+  ],
+  [
+   187.371,
+   "-> COMPROBAR (cubo)"
+  ],
+  [
+   187.374,
+   "cubo: AGARRADO: angulos [11, 513, 562, 591, 490, 0] fuerzas [182, 210, 224, 218, 368, 106] gf -> pulgar si, 3 dedos con algo"
+  ],
+  [
+   187.374,
+   "-> LEVANTAR (cubo)"
+  ],
+  [
+   187.378,
+   "cubo: levantando (16.0 s)"
+  ],
+  [
+   203.42,
+   "-> COMPROBAR_ARRIBA (cubo)"
+  ],
+  [
+   203.428,
+   "cubo: arriba lo sigue sujetando: angulos [10, 513, 562, 591, 490, 0] fuerzas [179, 173, 123, 175, 333, 98] gf -> pulgar si, 3 dedos con algo"
+  ],
+  [
+   203.429,
+   "-> TRANSPORTAR (cubo)"
+  ],
+  [
+   203.435,
+   "cubo: a bandeja A (8.0 s)"
+  ],
+  [
+   211.526,
+   "cubo: corrige el retraso del brazo sobre la bandeja (-0.2, +0.8, +1.4 cm) (8.0 s)"
+  ],
+  [
+   219.586,
+   "-> BAJAR_SUELTA (cubo)"
+  ],
+  [
+   219.602,
+   "cubo: bajando a la bandeja (8.0 s)"
+  ],
+  [
+   227.694,
+   "cubo: afina sobre el fondo de la bandeja (+1.1, -1.2 cm) (8.0 s)"
+  ],
+  [
+   235.707,
+   "cubo: bajando al fondo (8.0 s)"
+  ],
+  [
+   241.442,
+   "cubo: apoyado en la bandeja (fuerza +160 gf): se suelta ahi"
+  ],
+  [
+   241.442,
+   "-> ABRIR (cubo)"
+  ],
+  [
+   241.463,
+   "cubo: 1.5 cm arriba antes de abrir (8.0 s)"
+  ],
+  [
+   251.129,
+   "-> RETIRAR (cubo)"
+  ],
+  [
+   251.14,
+   "cubo: subiendo (16.0 s)"
+  ],
+  [
+   267.308,
+   "-> ESPERA (cubo)"
+  ],
+  [
+   267.317,
+   "brazos a la pose de espera (8.0 s)"
+  ],
+  [
+   275.336,
+   "-> CAMBIO_BANDEJAS"
+  ],
+  [
+   275.336,
+   "RONDA 1 terminada. CAMBIA LAS BANDEJAS: quita la de A y la de B (con sus objetos) y pon la naranja (prisma) en A (cerca) y la azul (cilindro) en B (lejos). Sin tocar los otros objetos."
+  ],
+  [
+   314.39,
+   "RONDA 2"
+  ],
+  [
+   314.39,
+   "RONDA 2: prisma -> A, cilindro -> B (mano izquierda)"
+  ],
+  [
+   314.39,
+   "-> MIRAR (prisma)"
+  ],
+  [
+   314.624,
+   "antes_prisma_1: 2 objetos: cilindro (0.424, +0.048) giro -52 alto 8.1 cm conf 0.69; prisma (0.353, +0.138) giro +78 alto 10.3 cm conf 0.77"
+  ],
+  [
+   314.624,
+   "-> PLANIFICAR (prisma)"
+  ],
+  [
+   314.668,
+   "  plan prisma: mano izquierda, dedos 30 grados abajo, psi -22 (bandeja A: psi -22); holgura de paso 15.5 cm (0.0 s)"
+  ],
+  [
+   314.669,
+   "-> PREFORMA (prisma)"
+  ],
+  [
+   316.041,
+   "-> APROXIMAR (prisma)"
+  ],
+  [
+   316.047,
+   "prisma: mano izquierda sobre el objeto (8.0 s)"
+  ],
+  [
+   324.105,
+   "prisma: corrige el retraso del brazo sobre el objeto (+1.4, +0.4, +2.7 cm) (8.0 s)"
+  ],
+  [
+   332.144,
+   "-> BAJAR (prisma)"
+  ],
+  [
+   332.15,
+   "prisma: bajando hasta encima del objeto (8.0 s)"
+  ],
+  [
+   340.241,
+   "prisma: afina encima del objeto (antes de bajar) (-0.6, -1.0 cm) (8.0 s)"
+  ],
+  [
+   348.263,
+   "prisma: bajando en vertical (8.0 s)"
+  ],
+  [
+   356.311,
+   "prisma: afina junto al objeto (+0.6, +0.1 cm) (8.0 s)"
+  ],
+  [
+   364.38,
+   "prisma: TCP medido - consigna al cerrar: [-19.1, 2.7, -22.4] mm"
+  ],
+  [
+   364.38,
+   "-> CERRAR (prisma)"
+  ],
+  [
+   368.129,
+   "-> COMPROBAR (prisma)"
+  ],
+  [
+   368.132,
+   "prisma: AGARRADO: angulos [13, 2, 522, 522, 344, 0] fuerzas [162, 253, 114, 283, 337, 43] gf -> pulgar si, 2 dedos con algo"
+  ],
+  [
+   368.132,
+   "-> LEVANTAR (prisma)"
+  ],
+  [
+   368.135,
+   "prisma: levantando (16.0 s)"
+  ],
+  [
+   384.19,
+   "-> COMPROBAR_ARRIBA (prisma)"
+  ],
+  [
+   384.194,
+   "prisma: arriba lo sigue sujetando: angulos [13, 2, 522, 524, 344, 0] fuerzas [163, 236, 95, 301, 367, 35] gf -> pulgar si, 2 dedos con algo"
+  ],
+  [
+   384.194,
+   "-> TRANSPORTAR (prisma)"
+  ],
+  [
+   384.2,
+   "prisma: a bandeja A (8.0 s)"
+  ],
+  [
+   392.266,
+   "prisma: corrige el retraso del brazo sobre la bandeja (+1.2, +1.4, +2.6 cm) (8.0 s)"
+  ],
+  [
+   400.315,
+   "-> BAJAR_SUELTA (prisma)"
+  ],
+  [
+   400.332,
+   "prisma: bajando a la bandeja (8.0 s)"
+  ],
+  [
+   408.432,
+   "prisma: afina sobre el fondo de la bandeja (-0.1, -1.5 cm) (8.0 s)"
+  ],
+  [
+   416.465,
+   "prisma: bajando al fondo (8.0 s)"
+  ],
+  [
+   424.542,
+   "prisma: sin tocar todavia: sigue bajando despacio hasta tocar (8.0 s)"
+  ],
+  [
+   432.58,
+   "prisma: bajo 3 cm mas sin notar el contacto: se suelta ahi"
+  ],
+  [
+   432.58,
+   "-> ABRIR (prisma)"
+  ],
+  [
+   432.591,
+   "prisma: 0.5 cm arriba antes de abrir (8.0 s)"
+  ],
+  [
+   442.241,
+   "-> RETIRAR (prisma)"
+  ],
+  [
+   442.25,
+   "prisma: subiendo (16.0 s)"
+  ],
+  [
+   458.407,
+   "-> ESPERA (prisma)"
+  ],
+  [
+   458.409,
+   "brazos a la pose de espera (8.0 s)"
+  ],
+  [
+   466.418,
+   "-> MIRAR (cilindro)"
+  ],
+  [
+   466.637,
+   "antes_cilindro_1: 1 objetos: cilindro (0.425, +0.048) giro +44 alto 8.0 cm conf 0.69"
+  ],
+  [
+   466.638,
+   "-> PLANIFICAR (cilindro)"
+  ],
+  [
+   466.689,
+   "  plan cilindro: mano izquierda, dedos 30 grados abajo, psi -15 (bandeja B: psi -15); holgura de paso 14.2 cm (0.1 s)"
+  ],
+  [
+   466.69,
+   "-> PREFORMA (cilindro)"
+  ],
+  [
+   468.043,
+   "-> APROXIMAR (cilindro)"
+  ],
+  [
+   468.052,
+   "cilindro: mano izquierda sobre el objeto (8.0 s)"
+  ],
+  [
+   476.126,
+   "cilindro: corrige el retraso del brazo sobre el objeto (+1.4, -1.3, +2.8 cm) (8.0 s)"
+  ],
+  [
+   484.166,
+   "-> BAJAR (cilindro)"
+  ],
+  [
+   484.173,
+   "cilindro: bajando hasta encima del objeto (8.0 s)"
+  ],
+  [
+   492.274,
+   "cilindro: afina encima del objeto (antes de bajar) (-0.3, -1.2 cm) (8.0 s)"
+  ],
+  [
+   500.304,
+   "cilindro: bajando en vertical (8.0 s)"
+  ],
+  [
+   508.349,
+   "cilindro: junto al objeto, la mano a 0.3 cm en horizontal de lo planificado: no se afina"
+  ],
+  [
+   508.361,
+   "cilindro: TCP medido - consigna al cerrar: [-12.3, 23.3, -26.5] mm"
+  ],
+  [
+   508.361,
+   "-> CERRAR (cilindro)"
+  ],
+  [
+   511.75,
+   "-> COMPROBAR (cilindro)"
+  ],
+  [
+   511.753,
+   "cilindro: AGARRADO: angulos [2, 1, 522, 526, 453, 0] fuerzas [295, 269, 262, 278, 364, 50] gf -> pulgar si, 2 dedos con algo"
+  ],
+  [
+   511.754,
+   "-> LEVANTAR (cilindro)"
+  ],
+  [
+   511.76,
+   "cilindro: levantando (16.0 s)"
+  ],
+  [
+   527.831,
+   "-> COMPROBAR_ARRIBA (cilindro)"
+  ],
+  [
+   527.84,
+   "cilindro: arriba lo sigue sujetando: angulos [1, 1, 522, 526, 453, 0] fuerzas [286, 262, 187, 188, 316, 46] gf -> pulgar si, 2 dedos con algo"
+  ],
+  [
+   527.84,
+   "-> TRANSPORTAR (cilindro)"
+  ],
+  [
+   527.842,
+   "cilindro: a bandeja B (8.0 s)"
+  ],
+  [
+   535.923,
+   "cilindro: corrige el retraso del brazo sobre la bandeja (+2.5, +1.0, +5.0 cm) (8.0 s)"
+  ],
+  [
+   543.991,
+   "-> BAJAR_SUELTA (cilindro)"
+  ],
+  [
+   543.999,
+   "cilindro: bajando a la bandeja (8.0 s)"
+  ],
+  [
+   552.07,
+   "cilindro: afina sobre el fondo de la bandeja (-0.3, -1.1 cm) (8.0 s)"
+  ],
+  [
+   560.119,
+   "cilindro: bajando al fondo (8.0 s)"
+  ],
+  [
+   568.142,
+   "-> ABRIR (cilindro)"
+  ],
+  [
+   568.157,
+   "cilindro: 0.5 cm arriba antes de abrir (8.0 s)"
+  ],
+  [
+   577.834,
+   "-> RETIRAR (cilindro)"
+  ],
+  [
+   577.845,
+   "cilindro: subiendo (16.0 s)"
+  ],
+  [
+   593.99,
+   "-> ESPERA (cilindro)"
+  ],
+  [
+   593.992,
+   "brazos a la pose de espera (8.0 s)"
+  ],
+  [
+   602.009,
+   "-> MIRAR"
+  ],
+  [
+   602.241,
+   "mesa_final: 0 objetos: "
+  ],
+  [
+   602.241,
+   "-> FIN"
+  ],
+  [
+   602.253,
+   "brazos a la pose de espera (8.0 s)"
+  ],
+  [
+   610.547,
+   "brazos devueltos al operador"
+  ]
+ ],
+ "estados": [
+  [
+   0.346,
+   "MIRAR",
+   ""
+  ],
+  [
+   0.92,
+   "PLANIFICAR",
+   ""
+  ],
+  [
+   5.294,
+   "MIRAR",
+   "esfera"
+  ],
+  [
+   5.644,
+   "PLANIFICAR",
+   "esfera"
+  ],
+  [
+   5.758,
+   "PREFORMA",
+   "esfera"
+  ],
+  [
+   7.072,
+   "APROXIMAR",
+   "esfera"
+  ],
+  [
+   23.227,
+   "BAJAR",
+   "esfera"
+  ],
+  [
+   47.413,
+   "CERRAR",
+   "esfera"
+  ],
+  [
+   51.237,
+   "COMPROBAR",
+   "esfera"
+  ],
+  [
+   51.246,
+   "LEVANTAR",
+   "esfera"
+  ],
+  [
+   67.299,
+   "COMPROBAR_ARRIBA",
+   "esfera"
+  ],
+  [
+   67.308,
+   "TRANSPORTAR",
+   "esfera"
+  ],
+  [
+   83.467,
+   "BAJAR_SUELTA",
+   "esfera"
+  ],
+  [
+   107.63,
+   "ABRIR",
+   "esfera"
+  ],
+  [
+   117.416,
+   "RETIRAR",
+   "esfera"
+  ],
+  [
+   133.591,
+   "ESPERA",
+   "esfera"
+  ],
+  [
+   141.677,
+   "MIRAR",
+   "cubo"
+  ],
+  [
+   141.889,
+   "PLANIFICAR",
+   "cubo"
+  ],
+  [
+   141.921,
+   "PREFORMA",
+   "cubo"
+  ],
+  [
+   143.28,
+   "APROXIMAR",
+   "cubo"
+  ],
+  [
+   159.395,
+   "BAJAR",
+   "cubo"
+  ],
+  [
+   183.614,
+   "CERRAR",
+   "cubo"
+  ],
+  [
+   187.371,
+   "COMPROBAR",
+   "cubo"
+  ],
+  [
+   187.374,
+   "LEVANTAR",
+   "cubo"
+  ],
+  [
+   203.42,
+   "COMPROBAR_ARRIBA",
+   "cubo"
+  ],
+  [
+   203.429,
+   "TRANSPORTAR",
+   "cubo"
+  ],
+  [
+   219.586,
+   "BAJAR_SUELTA",
+   "cubo"
+  ],
+  [
+   241.442,
+   "ABRIR",
+   "cubo"
+  ],
+  [
+   251.129,
+   "RETIRAR",
+   "cubo"
+  ],
+  [
+   267.308,
+   "ESPERA",
+   "cubo"
+  ],
+  [
+   275.336,
+   "CAMBIO_BANDEJAS",
+   ""
+  ],
+  [
+   314.39,
+   "MIRAR",
+   "prisma"
+  ],
+  [
+   314.624,
+   "PLANIFICAR",
+   "prisma"
+  ],
+  [
+   314.669,
+   "PREFORMA",
+   "prisma"
+  ],
+  [
+   316.041,
+   "APROXIMAR",
+   "prisma"
+  ],
+  [
+   332.144,
+   "BAJAR",
+   "prisma"
+  ],
+  [
+   364.38,
+   "CERRAR",
+   "prisma"
+  ],
+  [
+   368.129,
+   "COMPROBAR",
+   "prisma"
+  ],
+  [
+   368.132,
+   "LEVANTAR",
+   "prisma"
+  ],
+  [
+   384.19,
+   "COMPROBAR_ARRIBA",
+   "prisma"
+  ],
+  [
+   384.194,
+   "TRANSPORTAR",
+   "prisma"
+  ],
+  [
+   400.315,
+   "BAJAR_SUELTA",
+   "prisma"
+  ],
+  [
+   432.58,
+   "ABRIR",
+   "prisma"
+  ],
+  [
+   442.241,
+   "RETIRAR",
+   "prisma"
+  ],
+  [
+   458.407,
+   "ESPERA",
+   "prisma"
+  ],
+  [
+   466.418,
+   "MIRAR",
+   "cilindro"
+  ],
+  [
+   466.638,
+   "PLANIFICAR",
+   "cilindro"
+  ],
+  [
+   466.69,
+   "PREFORMA",
+   "cilindro"
+  ],
+  [
+   468.043,
+   "APROXIMAR",
+   "cilindro"
+  ],
+  [
+   484.166,
+   "BAJAR",
+   "cilindro"
+  ],
+  [
+   508.361,
+   "CERRAR",
+   "cilindro"
+  ],
+  [
+   511.75,
+   "COMPROBAR",
+   "cilindro"
+  ],
+  [
+   511.754,
+   "LEVANTAR",
+   "cilindro"
+  ],
+  [
+   527.831,
+   "COMPROBAR_ARRIBA",
+   "cilindro"
+  ],
+  [
+   527.84,
+   "TRANSPORTAR",
+   "cilindro"
+  ],
+  [
+   543.991,
+   "BAJAR_SUELTA",
+   "cilindro"
+  ],
+  [
+   568.142,
+   "ABRIR",
+   "cilindro"
+  ],
+  [
+   577.834,
+   "RETIRAR",
+   "cilindro"
+  ],
+  [
+   593.99,
+   "ESPERA",
+   "cilindro"
+  ],
+  [
+   602.009,
+   "MIRAR",
+   ""
+  ],
+  [
+   602.241,
+   "FIN",
+   ""
+  ]
+ ],
+ "camara": "provisional"
+}

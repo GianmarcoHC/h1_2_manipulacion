@@ -1,0 +1,8 @@
+semilla 3 esfera: NO (mano izquierda; a (+8.1,-8.4) cm, inclinado 81; mano -2.8 cm bajo la base del objeto al cerrar)
+semilla 2 esfera: NO (mano izquierda; a (+1.4,-27.2) cm, inclinado 84; mano -2.8 cm bajo la base del objeto al cerrar)
+semilla 4 esfera: COLOCADO (mano izquierda; a (-0.7,+1.7) cm, inclinado 46; mano -2.8 cm bajo la base del objeto al cerrar)
+semilla 1 esfera: COLOCADO (mano izquierda; a (-1.8,-1.7) cm, inclinado 35; mano -2.8 cm bajo la base del objeto al cerrar)
+semilla 6 esfera: NO (mano izquierda; a (-2.9,-36.1) cm, inclinado 33; mano -2.8 cm bajo la base del objeto al cerrar)
+semilla 7 esfera: NO (mano izquierda; a (-8.3,-15.4) cm, inclinado 60; mano -2.8 cm bajo la base del objeto al cerrar)
+semilla 5 esfera: NO (mano izquierda; a (+5.2,-27.4) cm, inclinado 73; mano -2.8 cm bajo la base del objeto al cerrar)
+semilla 8 esfera: NO (mano izquierda; a (+619.1,+449.4) cm, inclinado 74; mano -2.8 cm bajo la base del objeto al cerrar)

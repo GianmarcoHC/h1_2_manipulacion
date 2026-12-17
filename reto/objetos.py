@@ -77,22 +77,26 @@ def coste(obs, ref, c):
     observacion esta CORTADA por el borde de la imagen (obs["cortado"]), su planta no es fiable: solo cuentan el color y
     la altura."""
     k = c["pesos"]
+    # alto_visto: el alto que MIDE la camara (robot 11 y 17 dic: el cubo de 6 cm sale 4-5 cm, la esfera de 7 sale ~6): con
+    # el alto real, la esfera (6.1 visto) se parecia mas al cubo (6.0) que a si misma (7.0) y solo la saturacion las separaba
+    alto_ref = ref.get("alto_visto", ref["alto"])
     if ref.get("tono") is None:                       # objeto sin color (blanco, gris): penaliza lo saturado
         cst = k["tono"] * max(0.0, obs["saturacion"] - ref.get("saturacion", 30) - 40.0) / 30.0
     elif obs["saturacion"] < c.get("saturacion_min", 60) / 2:
         # Un objeto SIN color (blanco, gris) no puede ser uno de color: su tono no significa nada (sale 0 = rojo, cerca del
         # naranja del prisma: robot 11 dic, el cubo blanco salia "prisma")
-        cst = k["tono"] * 3.0
+        # ref["penal_sin_color"]: la esfera GRIS azulada (sat 55-84) con poca luz baja de 30 y con 3.0 salia "cubo" (robot 17 dic)
+        cst = k["tono"] * ref.get("penal_sin_color", 3.0)
     else:
         cst = k["tono"] * _dif_tono(obs["tono"], ref["tono"]) / 30.0
     if ref.get("saturacion") is not None:
         cst += k["saturacion"] * abs(obs["saturacion"] - ref["saturacion"]) / 100.0
     if obs.get("cortado"):
-        return float(cst + k["alto"] * abs(obs["alto"] - ref["alto"]) / 0.03)
+        return float(cst + k["alto"] * abs(obs["alto"] - alto_ref) / 0.03)
     if "relleno" in obs:          # lo que llena la cara de arriba su rectangulo: caja ~1.0, esfera/cilindro (circulo) ~0.79
         r_ref = ref.get("relleno", 1.0 if ref.get("forma") == "caja" else math.pi / 4)
         cst += k.get("relleno", 1.0) * abs(obs["relleno"] - r_ref) / 0.1
-    cst += k["alto"] * abs(obs["alto"] - ref["alto"]) / 0.03
+    cst += k["alto"] * abs(obs["alto"] - alto_ref) / 0.03
     cst += k["ancho"] * abs(obs["ancho"] - ref["ancho"]) / 0.03
     if ref.get("largo") is not None:
         cst += k["largo"] * abs(obs["largo"] - ref["largo"]) / 0.03

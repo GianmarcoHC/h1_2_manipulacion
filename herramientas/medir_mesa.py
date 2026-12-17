@@ -11,7 +11,7 @@ hasta "MESA EN SU SITIO", y sirve la imagen anotada en http://<robot>:5001 (--vi
   verde = donde deberia estar la mesa, rojo = donde la mide, amarillo = lo que ve la camara del tablero.
 
 OJO: la posicion depende de la pose de la camara (--camara). Antes de la calibracion del Hito 2 la nominal se
-equivoca en centimetros (en el gemelo con la camara del equipo anterior: 5 cm). Pre-calibracion del Hito 1:
+equivoca en centimetros (en el gemelo con la camara de referencia: 5 cm). Pre-calibracion del Hito 1:
   --ajustar-plano   la mesa tiene que salir horizontal y a su altura: corrige la inclinacion y la altura de la
                     camara (con --imu usa la inclinacion del torso de rt/lowstate; sin ella supone el torso derecho)
   --regla D [LAT [GIRO]]  d medida con la regla (pecho -> borde cercano, cm), y si se mide, el desplazamiento

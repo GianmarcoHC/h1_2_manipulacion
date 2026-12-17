@@ -1,0 +1,35 @@
+[   0.0s] cuerpo: prestados True, de pie True, congelado False
+[   0.0s] manos conectadas: izquierda, derecha
+1797053171.037472 [7]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[   0.3s] -> MIRAR
+[   0.3s] EN EL AIRE: cilindro ECHADO (eje a 90 grados) virtual en (0.40, +0.12), mesa virtual a z -0.079 del torso (sin camara); mano izquierda
+[   0.7s] -> PLANIFICAR
+[   0.8s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (relevo: psi +0); holgura de paso 9.0 cm (0.0 s)
+[supervisor    0.6s] vigilando desde aqui: yaw +7.62 grados, camara 3 fotogramas, giro por la mesa no (piernas + IMU)
+[   0.8s] -> PLANIFICAR (cilindro)
+[   0.8s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (relevo: psi +0); holgura de paso 9.0 cm (0.0 s)
+[   0.8s] -> PREFORMA (cilindro)
+[   2.3s] -> APROXIMAR (cilindro)
+[   2.3s] cilindro: mano izquierda sobre el sitio del objeto (8.0 s)
+[  10.4s] -> BAJAR (cilindro)
+[  10.4s] cilindro: bajando (en el aire) (8.0 s)
+[  18.6s] -> COLOCAR (cilindro)
+
+>>> Pon cilindro entre los dedos COMO SI ESTUVIERA EN LA MESA (apoyado en tu mano, como si fuera el tablero) y pulsa Enter: la mano cierra. [  18.6s] -> CERRAR (cilindro)
+[  27.3s] EN EL AIRE cilindro: al cerrar NO agarrado: angulos [0, 0, 0, 809, 0, 0] fuerzas [3, -5, -4, 433, 3, -7] gf -> pulgar NO, 1 dedos con algo
+>>> Pon tu mano DEBAJO del objeto y pulsa Enter: la mano abre. [  27.3s] -> ABRIR (cilindro)
+[  28.9s]   al abrir, dedo(s) [2] empujaban algo ([642] gf): se quedan donde estan
+[  29.2s] -> RETIRAR (cilindro)
+[  29.2s] cilindro: subiendo sin el objeto (16.0 s)
+[  45.3s] -> ESPERA (cilindro)
+[  45.3s] brazos a la pose de espera (8.0 s)
+[  53.4s] EN EL AIRE cilindro (izquierda): no agarrado; fuerza max por dedo [16, 483, 594, 757, 895, 17] gf
+[  53.4s] -> FIN
+[  53.4s] brazos a la pose de espera (8.0 s)
+[  61.8s] brazos devueltos al operador
+[  62.8s] gemelo: cubo -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  62.8s] gemelo: esfera -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  62.8s] gemelo: cilindro -> NO colocado: a (-42.8, -161.7) cm del centro de B2, inclinado 0 grados, velocidad 0.000 m/s
+[  62.8s] gemelo: prisma -> NO colocado: a (-30.2, -128.1) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+[  62.8s] gemelo (arbitro): pie movido 0.0 cm, giro 0.74 grados, fuerza de dedo 918 gf, contactos no previstos 2
+Registro en /home/utec/unitree_scripts/reto_manipulacion/datos/nivel2_20261212_002610_sim_d7

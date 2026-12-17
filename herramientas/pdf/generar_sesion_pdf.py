@@ -57,7 +57,7 @@ def contenido():
                  ["☐", "Las pruebas automáticas pasan", m("./pc.sh -m pytest -q tests")],
                  ["☐", "Distancia d de la mesa", "En " + m("config/reto.yaml") + ", " + m("escena.d_borde_mesa") +
                   ". Con 0.20 la diana del fondo-centro queda al límite (falló 5 de 10 en el gemelo); con 0.18 y "
-                  "0.17, todas. <b>Recomendado 0.18</b> (el muslo toca a menos de 0.17: medido por el equipo anterior)"],
+                  "0.17, todas. <b>Recomendado 0.18</b> (el muslo toca a menos de 0.17: de referencia)"],
                  ["☐", "Primera tirada a doble duración (PDF §8)", m("nivel1: t_ir_s, t_bajar_s, t_subir_s") +
                   " a 16 s; " + m("calibracion: t_mover_s") + " puede quedarse en 8"],
                  ["☐", "Material", "4 cruces de cinta masking (tiras de 10 × 2.4 cm), wincha/regla, báscula de "

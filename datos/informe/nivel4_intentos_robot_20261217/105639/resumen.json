@@ -1,0 +1,210 @@
+{
+ "supervisor": {
+  "motivo_salida_segura": null,
+  "maximos": {
+   "dyaw_deg": 0.03664198167358228,
+   "roll_deg": 0.8698571409213872,
+   "pitch_deg": 0.531937587159826,
+   "pierna_deg": 0.21954618558630487,
+   "seguimiento_deg": 4.977973618722305,
+   "fuerza_gf": {
+    "izquierda": [
+     302.0,
+     286.0,
+     264.0,
+     483.0,
+     431.0,
+     225.0
+    ],
+    "derecha": [
+     37.0,
+     215.0,
+     40.0,
+     2.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "camara_fotogramas": 2908
+ },
+ "error": "Ctrl+C",
+ "eventos": [
+  [
+   0.014,
+   "cuerpo: prestados True, de pie True, congelado False"
+  ],
+  [
+   0.014,
+   "manos conectadas: izquierda, derecha"
+  ],
+  [
+   0.354,
+   "-> MIRAR"
+  ],
+  [
+   0.599,
+   "mesa_inicio: 1 objetos: cubo (0.402, +0.173) giro +83 alto 6.0 cm conf 0.26"
+  ],
+  [
+   0.927,
+   "NIVEL 4: cubo a la cruz girado +90 grados (suelta sobre el tablero: {'corr_suelta': [0.0, 0.0], 'holgura_suelta': 0.0, 'bajar_extra_m': 0.015, 'subir_antes_de_abrir': 0.0})"
+  ],
+  [
+   1.127,
+   "cruz: 1 cruces vistas; centro del tablero (0.457, +0.019)"
+  ],
+  [
+   1.127,
+   "cruz en (0.454, +0.002): vista a 1.7 cm del centro del tablero (conf 0.88)"
+  ],
+  [
+   1.127,
+   "cubo: en (0.402, +0.173) giro +83 (planta CUADRADA: la camara no distingue 90 grados; cuenta el giro de la muneca)"
+  ],
+  [
+   1.127,
+   "-> PLANIFICAR (cubo)"
+  ],
+  [
+   2.301,
+   "  cubo: directo a la cruz no (alfa 30 psi -7: la bandeja no se alcanza; alfa 30 psi 3: la bandeja no): por un punto intermedio"
+  ],
+  [
+   2.827,
+   "  plan cubo: mano izquierda, dedos 40 grados abajo, psi -77 (punto intermedio: psi +13); holgura de paso 14.5 cm (0.5 s)"
+  ],
+  [
+   2.889,
+   "  plan cubo: mano izquierda, dedos 30 grados abajo, psi -17 (cruz: psi -17); holgura de paso 12.8 cm (0.1 s)"
+  ],
+  [
+   2.889,
+   "cubo: PLAN NIVEL 4: girar +90 y dejar en (0.45, +0.17); dejar en la cruz"
+  ],
+  [
+   8.683,
+   "cubo: agarre 1/2: a punto intermedio, el objeto gira +90 grados (la muneca de psi -77 a +13)"
+  ],
+  [
+   8.683,
+   "-> PREFORMA (cubo)"
+  ],
+  [
+   10.033,
+   "-> APROXIMAR (cubo)"
+  ],
+  [
+   10.035,
+   "cubo: mano izquierda sobre el objeto (8.1 s)"
+  ],
+  [
+   18.161,
+   "cubo: corrige el retraso del brazo sobre el objeto (+3.0, +0.3, +3.8 cm) (8.0 s)"
+  ],
+  [
+   26.233,
+   "-> BAJAR (cubo)"
+  ],
+  [
+   26.237,
+   "cubo: bajando hasta encima del objeto (8.0 s)"
+  ],
+  [
+   34.282,
+   "cubo: afina encima del objeto (antes de bajar) (-1.3, -0.1 cm) (8.0 s)"
+  ],
+  [
+   42.31,
+   "cubo: bajando en vertical (8.0 s)"
+  ],
+  [
+   50.372,
+   "cubo: afina junto al objeto (-1.0, -0.6 cm) (8.0 s)"
+  ],
+  [
+   58.428,
+   "cubo: TCP medido - consigna al cerrar: [-16.6, 3.7, -18.4] mm"
+  ],
+  [
+   58.428,
+   "-> CERRAR (cubo)"
+  ],
+  [
+   62.513,
+   "-> COMPROBAR (cubo)"
+  ],
+  [
+   62.517,
+   "cubo: NO AGARRADO: angulos [7, 1, 84, 376, 35, 0] fuerzas [241, 279, 78, 159, 328, 40] gf -> pulgar NO, 2 dedos con algo"
+  ],
+  [
+   62.517,
+   "-> ABRIR (cubo)"
+  ],
+  [
+   62.535,
+   "cubo: 1.5 cm arriba antes de abrir (8.0 s)"
+  ],
+  [
+   63.959,
+   "Ctrl+C: brazos detenidos donde estan"
+  ],
+  [
+   63.962,
+   "-> SALIDA_SEGURA (cubo)"
+  ],
+  [
+   97.327,
+   "salida segura hecha (Ctrl+C)"
+  ]
+ ],
+ "estados": [
+  [
+   0.354,
+   "MIRAR",
+   ""
+  ],
+  [
+   1.127,
+   "PLANIFICAR",
+   "cubo"
+  ],
+  [
+   8.683,
+   "PREFORMA",
+   "cubo"
+  ],
+  [
+   10.033,
+   "APROXIMAR",
+   "cubo"
+  ],
+  [
+   26.233,
+   "BAJAR",
+   "cubo"
+  ],
+  [
+   58.428,
+   "CERRAR",
+   "cubo"
+  ],
+  [
+   62.513,
+   "COMPROBAR",
+   "cubo"
+  ],
+  [
+   62.517,
+   "ABRIR",
+   "cubo"
+  ],
+  [
+   63.962,
+   "SALIDA_SEGURA",
+   "cubo"
+  ]
+ ],
+ "camara": "provisional"
+}

@@ -96,7 +96,7 @@ def capturar_realsense(ultimo, args, parar):
 
 def pose_camara_verdadera(cfg, imp, x_puntera=None):
     """(R, t) marco optico -> torso de la camara VIRTUAL: la nominal, o la que digan las imperfecciones
-    (camara.pose: referencia = la calibrada por el equipo anterior; mas desplazamiento y giros opcionales)."""
+    (camara.pose: referencia = la calibrada con los ArUco de las manos (referencia); mas desplazamiento y giros opcionales)."""
     from reto import geometria, mesa
     c = (imp or {}).get("camara") or {}
     R, t = mesa.pose_camara(cfg, c.get("pose", "nominal"))

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# SIN PROBAR TODAVIA (revisar en el robot con un companero): crea el entorno propio
+# SIN PROBAR TODAVIA (revisar en el robot): crea el entorno propio
 # ~/retos_Pastor_Humpiri/manipulacion/.venv en el PC del robot. Desde la laptop se reenvia solo por SSH;
 # antes hay que haber desplegado (./desplegar.sh). Necesita internet en el robot (pypi).
 # Mientras no exista, ejecutar.sh usa el python del curso (teleop_venv).
-# Patron tomado del repo del companero (retos_capacitacion/manipulacion/instalar_entorno.sh):
+# Patron de los lanzadores del curso:
 # el PC del robot no tiene python3-venv con pip, asi que el pip lo pone el de teleop_venv.
 source "$(dirname "$0")/comun.sh"
 reenviar_al_robot "$@"

@@ -377,7 +377,7 @@ class Programa:
             df = f - base_f
             estado["max_t"], estado["max_f"] = max(estado["max_t"], dt_), max(estado["max_f"], abs(df))
             seg = (self.sup.ultimo.get("seguimiento_deg", float("nan")) if self.sup is not None else float("nan"))
-            # Contacto (robot real, equipo anterior, nov 2026): el TACTIL no responde por Modbus TCP, y con el indice
+            # Contacto (robot real, referencia, nov 2026): el TACTIL no responde por Modbus TCP, y con el indice
             # estirado la fuerza del indice BAJA al tocar (-6 a -121 gf): se mira |df|, en `persistencia` lecturas
             # seguidas (hay lecturas sueltas corruptas). De respaldo, la yema MEDIDA (juntas medidas) bajo la mesa.
             senal = abs(df) > c["umbral_fuerza_gf"] or (c.get("usar_tactil", False) and

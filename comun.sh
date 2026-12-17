@@ -6,7 +6,7 @@
 #   - LAPTOP (simulacion): ./pc.sh <script.py>        -> python con .deps/ (instalar_entorno_pc.sh)
 #   - ROBOT  (PC del robot): ./ejecutar.sh <script.py> -> desde la laptop se reenvia solo por SSH y
 #     ejecuta la copia que hay en el robot (antes: ./desplegar.sh).
-# Patron tomado de ~/unitree_scripts/comun.sh (curso) y del repo del companero.
+# Patron tomado de ~/unitree_scripts/comun.sh (curso) .
 
 RETO_PC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROBOT_SSH=${ROBOT_SSH:-unitree@192.168.0.143}          # Wi-Fi UTEC_H1_2; por cable: unitree@192.168.123.164

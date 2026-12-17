@@ -1,0 +1,112 @@
+{
+ "nivel": 4,
+ "objeto": "prisma",
+ "cruz": [
+  0.47402179390950316,
+  0.004483752589551651
+ ],
+ "cruz_como": "vista a 0.6 cm del centro del tablero (conf 0.65)",
+ "p_inicial": [
+  0.49487191772460937,
+  0.2033038330078125,
+  -0.06965285380855805
+ ],
+ "giro_inicial": 1.7455233335494995,
+ "planta_cuadrada": false,
+ "pasos": [],
+ "con_plan": false,
+ "sin_plan": "ni directo ni por los puntos intermedios",
+ "supervisor": {
+  "motivo_salida_segura": null,
+  "maximos": {
+   "dyaw_deg": 0.0,
+   "roll_deg": 0.0,
+   "pitch_deg": 0.0,
+   "pierna_deg": 0.0,
+   "seguimiento_deg": 0.0,
+   "fuerza_gf": {
+    "izquierda": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "derecha": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "camara_fotogramas": 80
+ },
+ "error": null,
+ "eventos": [
+  [
+   0.009,
+   "cuerpo: prestados True, de pie True, congelado False"
+  ],
+  [
+   0.009,
+   "manos conectadas: izquierda, derecha"
+  ],
+  [
+   0.261,
+   "-> MIRAR"
+  ],
+  [
+   0.529,
+   "mesa_inicio: 1 objetos: prisma (0.495, +0.203) giro +2 alto 3.4 cm conf 0.15"
+  ],
+  [
+   0.826,
+   "NIVEL 4: prisma a la cruz girado +90 grados (suelta sobre el tablero: {'corr_suelta': [0.0, 0.0], 'holgura_suelta': 0.0, 'bajar_extra_m': 0.015, 'subir_antes_de_abrir': 0.0})"
+  ],
+  [
+   1.035,
+   "cruz: 1 cruces vistas; centro del tablero (0.468, +0.007)"
+  ],
+  [
+   1.035,
+   "cruz en (0.474, +0.004): vista a 0.6 cm del centro del tablero (conf 0.65)"
+  ],
+  [
+   1.035,
+   "prisma: en (0.495, +0.203) giro +2"
+  ],
+  [
+   1.035,
+   "-> PLANIFICAR (prisma)"
+  ],
+  [
+   1.369,
+   "  prisma: directo a la cruz no (alfa 30 psi -88: sin IK arriba; alfa 30 psi -78: sin IK arriba; alfa 3): por un punto intermedio"
+  ],
+  [
+   4.388,
+   "prisma: SIN PLAN (ni directo ni por los puntos intermedios)"
+  ],
+  [
+   4.698,
+   "brazos devueltos al operador"
+  ]
+ ],
+ "estados": [
+  [
+   0.261,
+   "MIRAR",
+   ""
+  ],
+  [
+   1.035,
+   "PLANIFICAR",
+   "prisma"
+  ]
+ ],
+ "camara": "provisional"
+}

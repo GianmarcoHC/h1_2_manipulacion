@@ -1,0 +1,105 @@
+{
+ "tirada": "nivel2_20261217_090432",
+ "modo": "solo mano izquierda (bandejas A y B; pulgar derecho averiado)",
+ "rondas": [
+  [
+   "cubo->A",
+   "esfera->B"
+  ],
+  [
+   "prisma->A",
+   "cilindro->B"
+  ]
+ ],
+ "vistos_al_empezar": [
+  "esfera",
+  "cubo"
+ ],
+ "intentados": 4,
+ "colocados_segun_robot": [
+  "cilindro",
+  "cubo",
+  "esfera",
+  "prisma"
+ ],
+ "intentos_por_objeto": {
+  "esfera": 1,
+  "cubo": 1,
+  "prisma": 1,
+  "cilindro": 1
+ },
+ "tiempo_por_objeto_s": {
+  "esfera": 127.8,
+  "cubo": 125.4,
+  "prisma": 143.7,
+  "cilindro": 127.3
+ },
+ "cambio_de_bandejas_s": 39.1,
+ "tiempo_total_s": 610.5,
+ "fuerza_max_por_dedo_gf": {
+  "izquierda": [
+   319,
+   740,
+   617,
+   608,
+   544,
+   232
+  ],
+  "derecha": [
+   10,
+   236,
+   28,
+   0,
+   0,
+   0
+  ]
+ },
+ "fuerza_max_por_objeto_gf": {
+  "esfera": [
+   291,
+   674,
+   280,
+   487,
+   544,
+   217
+  ],
+  "cubo": [
+   291,
+   764,
+   617,
+   460,
+   501,
+   205
+  ],
+  "prisma": [
+   302,
+   273,
+   258,
+   572,
+   511,
+   207
+  ],
+  "cilindro": [
+   319,
+   277,
+   535,
+   516,
+   396,
+   218
+  ]
+ },
+ "agarre_al_cerrar": {
+  "esfera": "angulos [15, 546, 774, 576, 461, 0] fuerzas [161, 277, 35, 203, 395, 129] gf -> pulgar si, 3 dedos con algo",
+  "cubo": "angulos [11, 513, 562, 591, 490, 0] fuerzas [182, 210, 224, 218, 368, 106] gf -> pulgar si, 3 dedos con algo",
+  "prisma": "angulos [13, 2, 522, 522, 344, 0] fuerzas [162, 253, 114, 283, 337, 43] gf -> pulgar si, 2 dedos con algo",
+  "cilindro": "angulos [2, 1, 522, 526, 453, 0] fuerzas [295, 269, 262, 278, 364, 50] gf -> pulgar si, 2 dedos con algo"
+ },
+ "yaw_max_deg": 0.1,
+ "roll_max_deg": 0.29,
+ "pitch_max_deg": 0.54,
+ "pierna_max_deg": 1.58,
+ "seguimiento_max_deg": 5.33,
+ "salida_segura": null,
+ "error": null,
+ "intervenciones": "solo el cambio de bandejas entre rondas (pedido por el programa)"
+}

@@ -1,0 +1,42 @@
+[   0.0s] cuerpo: prestados True, de pie True, congelado False
+[   0.0s] manos conectadas: izquierda, derecha
+1797053368.046806 [7]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+[   0.3s] -> MIRAR
+[   0.3s] EN EL AIRE: cilindro virtual en (0.40, +0.12), mesa virtual a z -0.079 del torso (sin camara); mano izquierda
+[   0.7s] -> PLANIFICAR
+[   0.7s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (relevo: psi +0); holgura de paso 12.0 cm (0.0 s)
+[supervisor    0.5s] vigilando desde aqui: yaw +3.30 grados, camara 2 fotogramas, giro por la mesa no (piernas + IMU)
+[   0.8s] -> PLANIFICAR (cilindro)
+[   0.8s]   plan cilindro: mano izquierda, dedos 30 grados abajo, psi +0 (relevo: psi +0); holgura de paso 12.0 cm (0.0 s)
+[   0.8s] -> PREFORMA (cilindro)
+[   2.2s] -> APROXIMAR (cilindro)
+[   2.2s] cilindro: mano izquierda sobre el sitio del objeto (8.0 s)
+[  10.2s] -> BAJAR (cilindro)
+[  10.2s] cilindro: bajando (en el aire) (8.0 s)
+[  18.4s] -> COLOCAR (cilindro)
+
+>>> Pon cilindro entre los dedos COMO SI ESTUVIERA EN LA MESA (apoyado en tu mano, como si fuera el tablero) y pulsa Enter: la mano cierra. [  18.4s] -> CERRAR (cilindro)
+[  25.5s] fuerza 1009 gf en el dedo 4 (> 950): se suelta y se reintenta
+[  25.6s] EN EL AIRE cilindro: al cerrar AGARRADO: angulos [0, 430, 540, 615, 821, 0] fuerzas [-4, 255, 306, 284, 955, 3] gf -> pulgar si, 3 dedos con algo
+>>> RETIRA tu mano de debajo (pero cerca, por si cae) y pulsa Enter: lo levanta. [  25.6s] -> LEVANTAR (cilindro)
+[  25.6s] cilindro: levantando (16.0 s)
+[  42.8s] fuerza 957 gf en el dedo 4 (> 950): se suelta y se reintenta
+[  42.8s] EN EL AIRE cilindro: arriba, 3 s despues, LO SUJETA: angulos [0, 365, 484, 558, 1000, 0] fuerzas [1, 269, 265, 252, 950, 7] gf -> pulgar si, 3 dedos con algo
+[  42.8s] -> BAJAR_SUELTA (cilindro)
+[  42.8s] cilindro: bajandolo (8.0 s)
+>>> Pon tu mano DEBAJO del objeto y pulsa Enter: la mano abre. [  50.9s] -> ABRIR (cilindro)
+[  51.5s]   al abrir, dedo(s) [4] empujaban algo ([1000] gf): se quedan donde estan
+[  52.7s] -> RETIRAR (cilindro)
+[  52.7s] cilindro: subiendo sin el objeto (16.0 s)
+[  68.8s] -> ESPERA (cilindro)
+[  68.8s] brazos a la pose de espera (8.0 s)
+[  76.8s] EN EL AIRE cilindro (izquierda): sujeto arriba; fuerza max por dedo [14, 306, 335, 343, 1292, 15] gf
+[  76.8s] -> FIN
+[  76.8s] brazos a la pose de espera (8.0 s)
+[  85.2s] brazos devueltos al operador
+[  86.2s] gemelo: cubo -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  86.2s] gemelo: esfera -> NO colocado (ronda 1): no estaba en ninguna bandeja
+[  86.2s] gemelo: cilindro -> NO colocado: a (-30.4, -163.8) cm del centro de B2, inclinado 0 grados, velocidad 0.000 m/s
+[  86.2s] gemelo: prisma -> NO colocado: a (-20.4, -129.3) cm del centro de A2, inclinado 0 grados, velocidad 0.000 m/s
+[  86.2s] gemelo (arbitro): pie movido 0.1 cm, giro 0.39 grados, fuerza de dedo 1270 gf, contactos no previstos 0
+Registro en /home/utec/unitree_scripts/reto_manipulacion/datos/nivel2_20261212_002927_sim_d7
