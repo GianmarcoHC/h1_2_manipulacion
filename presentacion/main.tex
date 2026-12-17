@@ -504,6 +504,45 @@ corregidos \\
 \end{frame}
 
 % =====================================================================================================================
+\begin{frame}{Cómo llegamos: las pruebas en el robot}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xcc@{}}
+\toprule
+\textbf{Sesión} & \textbf{Qué se probó (niveles 2--4)} & \textbf{Bandeja} & \textbf{Fallos} \\ \midrule
+11 dic & 12 veces solo mirar y planificar; 2 tiradas completas & 4 & 5 \\
+13 dic & 7 agarres levantando en el aire & 4 sujetos & 3 \\
+17 dic & 26 pruebas de un objeto, 3 tiradas completas y el nivel 4 & 27 & 9 \\ \bottomrule
+\end{tabularx}\\[0.25cm]
+\begin{itemize}\setlength{\itemsep}{2pt}\footnotesize
+  \item \textbf{120 lanzamientos}; 52 agarres reales: 35 bien, 17 fallidos
+  \item 38 no arrancaron (la comprobación de seguridad: brazos sin prestar), 15 parados por el operador con Ctrl+C,
+        4 por un error del programa (corregido), 1 salida segura
+  \item Cada fallo, analizado con su registro antes de repetir
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{tikzpicture}
+\begin{axis}[informe, xbar stacked, width=\linewidth, height=5.2cm, bar width=9pt, xmin=0, xmax=18,
+  xlabel={agarres en el robot (11--17 dic)}, symbolic y coords={Prisma,Cilindro,Esfera,Cubo}, ytick=data,
+  legend columns=3, legend style={at={(0.5,1.02)}, anchor=south}, y tick label style={font=\scriptsize}]
+\addplot[fill=bien!70, draw=none] coordinates {(9,Cubo) (8,Esfera) (7,Cilindro) (7,Prisma)};
+\addplot[fill=bien!30, draw=none] coordinates {(2,Cubo) (0,Esfera) (2,Cilindro) (0,Prisma)};
+\addplot[fill=naranja!80, draw=none] coordinates {(3,Cubo) (5,Esfera) (1,Cilindro) (0,Prisma)};
+\addplot[fill=mal!70, draw=none] coordinates {(2,Cubo) (4,Esfera) (1,Cilindro) (0,Prisma)};
+\addplot[fill=gris, draw=none] coordinates {(1,Cubo) (0,Esfera) (0,Cilindro) (0,Prisma)};
+\legend{en la bandeja, sujeto en el aire, no agarrado, se cayó, fuerza alta}
+\end{axis}
+\end{tikzpicture}\\
+{\tiny\color{gris} Resultado según el registro de cada tirada (\texttt{resumen.json}). Fechas: reloj del robot.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================================
 \begin{frame}{Resultados generales}
 \vspace{0.2cm}
 \centering
@@ -514,8 +553,8 @@ corregidos \\
 \textbf{Nivel} & \textbf{Tirada} & \textbf{Colocados} & \textbf{Tiempo} & \textbf{Giro máx.} & \textbf{Fuerza máx.} &
 \textbf{Cumple} \\ \midrule
 1 & 11 dic, 03:57 & 4/4 dianas, $<$ 1~cm & 245~s & 5.1$^\circ$\textsuperscript{*} & 91~gf al tocar & \si \\
-2 & 17 dic, 09:04 & 4/4 al 1.\textsuperscript{er} intento & 610~s & 0.10$^\circ$ & 764~gf & \si{}\textsuperscript{\dag} \\
-3 & 17 dic, 09:35 & 4/4 al 1.\textsuperscript{er} intento & 556~s & 0.13$^\circ$ & 805~gf & parcial \\
+2 & 17 dic, 09:04 & 4/4, cogidos a la primera & 610~s & 0.10$^\circ$ & 764~gf & \si{}\textsuperscript{\dag} \\
+3 & 17 dic, 09:35 & 4/4, cogidos a la primera & 556~s & 0.13$^\circ$ & 805~gf & parcial \\
 4 & 17 dic, 6 intentos & 0 & --- & 0.06$^\circ$ & 666~gf & \no \\ \bottomrule
 \end{tabular}\\[0.3cm]
 \begin{minipage}{0.86\linewidth}
@@ -524,6 +563,8 @@ corregidos \\
   \item Sin intervenciones con el mando
   \item \textsuperscript{*}Deriva de la IMU, no un giro: desde entonces el giro se mide con las piernas
   \item \textsuperscript{\dag}Solo con la mano izquierda, en dos rondas (pulgar derecho averiado)
+  \item ``Cogido a la primera'' (métrica de la sección 9): dentro de esa tirada, sin reintentar el agarre. Antes hubo
+        120 lanzamientos de prueba (diapositiva anterior)
   \item Fechas y horas: reloj del robot (13~h por delante de Lima)
 \end{itemize}
 \end{minipage}
@@ -569,10 +610,10 @@ corregidos \\
 \toprule
 \textbf{Ronda} & \textbf{Objeto} & \textbf{Bandeja} & \textbf{Posición vista (m)} & \textbf{Pulgar al cerrar} &
 \textbf{Fuerza máx.} & \textbf{Tiempo} & \textbf{Resultado} \\ \midrule
-1 & Esfera & B (roja) & (0.475, $-$0.001) & 395~gf + 3 dedos & 674~gf & 128~s & \si, al 1.\textsuperscript{er} intento \\
-1 & Cubo & A (blanca) & (0.395, +0.114) & 368~gf + 3 dedos & 764~gf & 125~s & \si, al 1.\textsuperscript{er} intento \\
-2 & Prisma de pie & A (naranja) & (0.353, +0.138) & 337~gf + 2 dedos & 572~gf & 144~s & \si, al 1.\textsuperscript{er} intento \\
-2 & Cilindro & B (azul) & (0.425, +0.048) & 364~gf + 2 dedos & 535~gf & 127~s & \si, al 1.\textsuperscript{er} intento \\ \bottomrule
+1 & Esfera & B (roja) & (0.475, $-$0.001) & 395~gf + 3 dedos & 674~gf & 128~s & \si, cogido a la primera \\
+1 & Cubo & A (blanca) & (0.395, +0.114) & 368~gf + 3 dedos & 764~gf & 125~s & \si, cogido a la primera \\
+2 & Prisma de pie & A (naranja) & (0.353, +0.138) & 337~gf + 2 dedos & 572~gf & 144~s & \si, cogido a la primera \\
+2 & Cilindro & B (azul) & (0.425, +0.048) & 364~gf + 2 dedos & 535~gf & 127~s & \si, cogido a la primera \\ \bottomrule
 \end{tabular}\\[0.15cm]
 \raggedright\footnotesize Solo la mano izquierda: bandejas A (cerca) y B (fondo); el programa pide el cambio de bandejas
 entre rondas (39~s). Total 610~s, giro 0.10$^\circ$, pierna 1.6$^\circ$, sin salida segura.
@@ -627,7 +668,7 @@ el seguimiento del brazo llega a 5.3$^\circ$ y lo compensa la corrección del re
 \begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
   \item Los 4 a la vez; el robot \textbf{mira toda la mesa antes de cada agarre}
   \item El operador movió 3 objetos \textbf{10--15~cm}, 5 veces, durante los transportes
-  \item \textbf{4/4 al primer intento}, 556~s; giro 0.13$^\circ$; 805~gf máx.
+  \item \textbf{4/4, cogidos a la primera}, 556~s; giro 0.13$^\circ$; 805~gf máx.
   \item Parcial: una sola mano, y ningún objeto en el lado contrario
 \end{itemize}
 \end{column}

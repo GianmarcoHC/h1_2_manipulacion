@@ -1,3 +1,36 @@
+\subsection{Pruebas en el robot hasta las tiradas del informe}
+\label{sec:pruebas}
+Las tiradas de los niveles~2 y~3 que se presentan son las últimas de una serie. En el robot hubo \textbf{120
+lanzamientos} del programa de los niveles~2--4 (carpetas \cod{datos/nivel2_*} con la cámara del robot), en tres
+sesiones. ``Cogido a la primera'' es la métrica de la sección~9 del enunciado: dentro de \emph{esa} tirada, el objeto se
+cogió sin reintentar el agarre. No significa que no hubiera pruebas antes.
+
+\begin{table}[H]
+\centering
+\caption{Pruebas de los niveles~2--4 en el robot, por sesión (reloj del robot). Agarres: intentos reales de coger un
+objeto, con su resultado según \cod{resumen.json}.}
+\label{tab:pruebas}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{lXcc}
+\toprule
+\textbf{Sesión} & \textbf{Qué se probó} & \textbf{Agarres bien} & \textbf{Fallidos} \\ \midrule
+11 dic & 12 lanzamientos solo para mirar y planificar; 2 tiradas completas & 4 en la bandeja & 5 \\
+13 dic & 7 agarres levantando el objeto en el aire & 4 sujetos & 3 \\
+17 dic & 26 pruebas de un objeto, 3 tiradas completas (las del informe entre ellas) y el nivel~4 & 27 en la bandeja & 9 \\
+\midrule
+Total & 52 agarres reales & 35 & 17 \\ \bottomrule
+\end{tabularx}}
+\end{table}
+
+Por objeto: el cubo, 11 bien de 17 (3 no agarrados, 2 caídos al levantar, 1 corte por fuerza alta al cerrar); la
+esfera, 8 de 17 (5 no agarrados, 4 caídos); el cilindro, 9 de 11; el prisma, 7 de 7. De los 120 lanzamientos, 38 no
+llegaron a mover el brazo porque la comprobación de seguridad los paró (brazos sin prestar en \cod{arnes.py}), 14
+solo miraron y planificaron, 15 los paró el operador con Ctrl+C, 4 cayeron por un error del programa (corregido) y uno
+acabó en salida segura. Cada fallo se analizó con su registro antes de repetir; los cambios que salieron de ahí están
+en la tabla~\ref{tab:nivel2_problemas}.
+
 \subsection{Nivel 2 en el robot real}
 \label{sec:nivel2}
 
@@ -31,10 +64,10 @@ vuelta a la pose de espera.}
 \toprule
 \textbf{Ronda} & \textbf{Objeto} & \textbf{Bandeja} & \textbf{Posición (m)} & \textbf{Agarre} &
 \textbf{Fuerza máx.} & \textbf{Tiempo} & \textbf{Colocado} \\ \midrule
-1 & Esfera & B (roja) & (0.475, $-$0.001) & 395~gf + 3 dedos & 674~gf & 128~s & \si{}, 1.\textsuperscript{er} intento \\
-1 & Cubo & A (blanca) & (0.395, +0.114) & 368~gf + 3 dedos & 764~gf & 125~s & \si{}, 1.\textsuperscript{er} intento \\
-2 & Prisma de pie & A (naranja) & (0.353, +0.138) & 337~gf + 2 dedos & 572~gf & 144~s & \si{}, 1.\textsuperscript{er} intento \\
-2 & Cilindro & B (azul) & (0.425, +0.048) & 364~gf + 2 dedos & 535~gf & 127~s & \si{}, 1.\textsuperscript{er} intento \\
+1 & Esfera & B (roja) & (0.475, $-$0.001) & 395~gf + 3 dedos & 674~gf & 128~s & \si{}, a la primera \\
+1 & Cubo & A (blanca) & (0.395, +0.114) & 368~gf + 3 dedos & 764~gf & 125~s & \si{}, a la primera \\
+2 & Prisma de pie & A (naranja) & (0.353, +0.138) & 337~gf + 2 dedos & 572~gf & 144~s & \si{}, a la primera \\
+2 & Cilindro & B (azul) & (0.425, +0.048) & 364~gf + 2 dedos & 535~gf & 127~s & \si{}, a la primera \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -60,7 +93,7 @@ antebrazo izquierdo en la pose de espera.}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.2cm}Xc}
 \toprule
 \textbf{Criterio} & \textbf{Resultado} & \\ \midrule
-Los cuatro objetos, uno a uno, en su bandeja & 4/4, todos al primer intento & \cumple{} \\
+Los cuatro objetos, uno a uno, en su bandeja & 4/4, todos cogidos a la primera & \cumple{} \\
 Quietos dentro de la bandeja & Los cuatro, de pie y dentro (comprobado por el operador; la mesa queda vacía) &
 \cumple{} \\
 Sin pasos & Junta de la pierna: 1.6$^\circ$ máx. (el supervisor para en 5$^\circ$); giro 0.10$^\circ$ & \cumple{} \\
@@ -204,7 +237,7 @@ hacia el centro).}
 \label{fig:nivel3}
 \end{figure}
 
-Los cuatro objetos quedaron en su bandeja al primer intento, en 556~s, sin salida segura. Los tiempos por objeto
+Los cuatro objetos quedaron en su bandeja, todos cogidos a la primera, en 556~s, sin salida segura. Los tiempos por objeto
 fueron: cubo 118~s, esfera 120~s, cilindro 127~s y prisma 144~s. El cuerpo se mantuvo como en el nivel~2: giro
 0.13$^\circ$, roll 0.31$^\circ$, pitch 0.54$^\circ$, pierna 1.3$^\circ$, seguimiento 6.0$^\circ$. La fuerza máxima en un
 dedo fue de 805~gf, en el índice con el cilindro. En la ronda~2 el orden no fue el del nivel~2: el robot cogió
