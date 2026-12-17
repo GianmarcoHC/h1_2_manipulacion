@@ -134,8 +134,8 @@ el robot, los cuatro contactos del nivel~1 se detectaron por fuerza, con picos d
 bandeja se usa la misma idea, con un umbral de 140~gf: con el objeto en la mano, el índice oscila hasta +110.
 \end{Respuesta}
 La figura~\ref{fig:contacto} muestra la fuerza del índice durante la bajada a cada diana: plana hasta el contacto, y
-al tocar, un salto claro por encima del umbral. El táctil se registró, pero no decide, porque por Modbus TCP no
-respondió de forma fiable. El error de seguimiento del brazo llega a 3--6$^\circ$ en movimiento: no sirve para un toque
+al tocar, un salto claro por encima del umbral. El táctil del índice (registros 4110 y 4128) se registró, pero no
+decide: en nuestras 754 lecturas del nivel~1 dio siempre 0. El error de seguimiento del brazo llega a 3--6$^\circ$ en movimiento: no sirve para un toque
 de 50~gf. Al tocar, la yema medida estaba a 3.4 y 3.9~mm de la mesa en las dianas 3 y 2 (las dos en que se registró).
 
 \begin{figure}[H]

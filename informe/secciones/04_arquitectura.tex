@@ -82,7 +82,7 @@ Cuerpo & \cod{herramientas/arnes.py}, \cod{reto/cuerpo.py} & Teclado del operado
 Todo corre en el PC de desarrollo del robot (PC4), en tres procesos. \cod{camara_servidor.py} abre la D435i (necesita
 root) y entrega los fotogramas por un socket TCP local; \cod{arnes.py} es el Cuerpo; y el programa del nivel
 (\cod{nivel1.py} o \cod{nivel2.py}) hace la percepción, la planificación y la supervisión, y pide los movimientos al
-Cuerpo por UDP local. La tabla~\ref{tab:canales} resume los canales. No se usa \cod{LocoClient} (el robot no camina)
+Cuerpo por UDP local. La tabla~\ref{tab:canales} resume los canales. No se usa \cod{LocoClient} (el robot no camina, y en Debug no responde)
 ni \cod{rt/arm_sdk}.
 
 \begin{table}[H]

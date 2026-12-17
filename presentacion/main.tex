@@ -246,7 +246,7 @@ registros en el dominio 1.\par}
 \texttt{rt/lowcmd} (DDS) & \textbf{Solo el Cuerpo}, 500~Hz: $q$, $\dot q$, kp, kd y $\tau$ de las 27 juntas + CRC \\
 \texttt{MotionSwitcher}\newline\texttt{Client} & \texttt{CheckMode} y \texttt{ReleaseMode}: pasa a Debug con el robot colgado \\
 \texttt{rt/arm\_sdk} & No: con la marcha de Unitree el cuerpo reacciona a los brazos \\
-\texttt{LocoClient} & No: el robot no camina \\
+\texttt{LocoClient} & No: el robot no camina (y en Debug no responde) \\
 Manos & Modbus TCP: FORCE\_SET 1498, ángulo 1486 / 1546, fuerza 1582 \\
 Mando (L2 + B) & En Debug Unitree no lo atiende: el Cuerpo lo lee en \texttt{rt/lowstate} y amortigua \\ \bottomrule
 \end{tabularx}
@@ -419,7 +419,7 @@ Cilindro & 30$^\circ$, mitad & 750 & 250 / 400 \\ \bottomrule
   \item \textbf{Agarre comprobado} antes y después de levantar: dedos parados lejos de su cierre en vacío y pulgar
         $>$ 190~gf
   \item \textbf{Contacto con la mesa} por la fuerza del índice ($>$ 10~gf, 3 lecturas): 42--91~gf en el nivel 1
-  \item El táctil no responde por Modbus TCP: no decide
+  \item El táctil del índice (4110 / 4128) dio 0 en nuestras lecturas: se registra, no decide
 \end{itemize}
 \end{column}
 \begin{column}{0.51\textwidth}
@@ -694,13 +694,15 @@ el seguimiento del brazo llega a 5.3$^\circ$ y lo compensa la corrección del re
   \item \textbf{Manos}: IP al revés (.211 la izquierda) y las dos responden como HAND\_ID 1; los registros se leen por
         grupos, no de un bloque
   \item \textbf{FORCE\_SET no es la fuerza final}: al cerrar, el firmware pasa de lo pedido (764~gf con 200); el
-        táctil por Modbus TCP dio 0 en las 754 lecturas del nivel~1
+        táctil del índice dio 0 en nuestras 754 lecturas del nivel~1
   \item \textbf{Modbus es frágil}: un Ctrl+C a mitad de una lectura deja la mano sin responder $\rightarrow$ reconectar
   \item \textbf{Cámara y modelo}: la D435i solo se abre como root (servidor aparte); con la pose inicial de la cámara, la
         mano tocaba la mesa 3.9~cm antes de lo previsto; la batería por \texttt{rt/lf/bmsstate} llega a cero
 \end{itemize}
 \end{column}
 \end{columns}
+\vspace{0.2cm}
+{\scriptsize\color{gris} Modo Debug y manos: comprobado en el robot lo que avisaba la capacitación. El resto, medido por nosotros.\par}
 \end{frame}
 
 % =====================================================================================================================
