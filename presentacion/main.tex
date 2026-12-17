@@ -12,7 +12,7 @@
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{booktabs, tabularx, array, colortbl}
 \usepackage{tikz, pgfplots}
-\usetikzlibrary{arrows.meta, positioning, calc}
+\usetikzlibrary{arrows.meta, positioning, calc, fit}
 \pgfplotsset{compat=1.16}
 \graphicspath{{figuras/}{../informe/figuras/}}
 \newcommand{\datos}{../informe/figuras/datos}
@@ -89,7 +89,7 @@
 \begin{itemize}\setlength{\itemsep}{3pt}
   \item Arquitectura y código de los bloques
   \item Gemelo digital en MuJoCo y pruebas automáticas
-  \item Despliegue y tiradas en el PC2
+  \item Despliegue y tiradas en el PC del robot (PC4)
   \item Análisis de cada registro antes de repetir
   \item Ajustes por objeto: agarre, fuerza y suelta
 \end{itemize}
@@ -114,10 +114,10 @@ Informe y documentación: ambos.
 \begin{columns}[T]
 \begin{column}{0.42\textwidth}
 \begin{itemize}\setlength{\itemsep}{4pt}
-  \item De pie ante una mesa a 86~cm, \textbf{sin dar un paso}
+  \item De pie ante una mesa (tablero a 86~cm del suelo), \textbf{sin dar un paso}
   \item Ver con la D435i de la cabeza, reconocer y coger con las manos Inspire
   \item Dejar cada objeto en su bandeja de color
-  \item Movimientos $\geq$ 8~s; FORCE\_SET $\leq$ 800~gf; corte a 1200~gf
+  \item Movimientos $\geq$ 8~s; FORCE\_SET (tope de fuerza de cada dedo) $\leq$ 800~gf; corte a 1200~gf medidos
   \item Supervisor con salida segura; palabra de confirmación antes de mover
 \end{itemize}
 \end{column}
@@ -134,7 +134,7 @@ Informe y documentación: ambos.
 \end{tabularx}
 \vspace{0.25cm}
 {\scriptsize\color{gris} Además: espacio de trabajo y calibración 15, percepción 15, brazo y cuerpo 15, mano y contacto
-10, software 5, informe 5. Seguridad: eliminatoria.}
+10, software 5, informe 5. Seguridad: eliminatoria.\par}
 \end{column}
 \end{columns}
 \end{frame}
@@ -173,30 +173,85 @@ Prisma & naranja, 10$\times$4$\times$4~cm, de pie & 47.8~g \\ \bottomrule
 % =====================================================================================================================
 \begin{frame}{Arquitectura del sistema}
 \centering
-\begin{tikzpicture}[node distance=0.35cm and 0.32cm, scale=0.95, transform shape]
-  \node[bloque, dashed] (cam) {Cámara D435i\\ \tiny 640$\times$480, 30 fps};
-  \node[bloque, right=of cam] (per) {Percepción\\ \tiny mesa, objetos, cruces};
-  \node[bloque, right=of per] (pla) {Planificación\\ \tiny IK y choques propios};
-  \node[bloque, right=of pla, fill=fondo] (sup) {Supervisor\\ \tiny estados, salida segura};
-  \node[bloque, right=of sup] (bra) {Brazo\\ \tiny mínima sacudida};
-  \node[bloque, below=of bra] (man) {Mano\\ \tiny Modbus TCP};
-  \node[bloque, above=of per] (cal) {Calibración\\ \tiny cámara--torso};
-  \node[bloque, right=of bra, fill=fondo] (cue) {Cuerpo (arnés)\\ \tiny único en \texttt{rt/lowcmd}};
-  \draw[flecha] (cam) -- (per); \draw[flecha] (cal) -- (per); \draw[flecha] (per) -- (pla);
-  \draw[flecha] (pla) -- (sup); \draw[flecha] (sup) -- (bra); \draw[flecha] (sup) |- (man);
-  \draw[flecha] (bra) -- (cue);
-  \node[bloque, text width=6.6cm] (reg) at ($(per.south)!0.5!(sup.south)+(0,-0.95)$) {Registro: CSV a 50~Hz,
-  imágenes de cada mirada, \texttt{resumen.json} y \texttt{metricas.json}};
-  \draw[flecha, dashed] (sup.south) -- (sup.south |- reg.north);
+\begin{tikzpicture}[node distance=0.3cm and 0.62cm, scale=0.9, transform shape]
+  \tikzset{b/.style={bloque, minimum width=1.8cm}, r/.style={font=\tiny, text=gris, midway, above}}
+  \node[b, dashed] (cam) {Cámara D435i\\ \tiny color y profundidad};
+  \node[b, right=of cam] (per) {Percepción\\ \tiny objetos y cruces};
+  \node[b, right=of per] (pla) {Planificación\\ \tiny IK y choques};
+  \node[b, right=of pla, fill=fondo] (sup) {Supervisor\\ \tiny estados};
+  \node[b, right=of sup] (bra) {Brazo\\ \tiny mínima sacudida};
+  \node[b, right=of bra, fill=fondo] (cue) {Cuerpo\\ \tiny \texttt{arnes.py}};
+  \node[b, above=0.45cm of per] (cal) {Calibración\\ \tiny cámara--torso};
+  \node[b, below=0.7cm of sup] (man) {Mano\\ \tiny \texttt{reto/mano.py}};
+  \node[b, dashed, right=of man] (ins) {Mano Inspire\\ \tiny izquierda};
+  \node[b, dashed, below=0.7cm of cue] (mot) {27 motores\\ \tiny e IMU};
+  \node[b, text width=6.3cm, anchor=north west] (reg) at ($(cam.south west)+(0,-0.7)$) {Registro (lo escriben
+    todos): CSV a 50~Hz, imágenes de cada mirada, \texttt{resumen.json} y \texttt{metricas.json}};
+  \draw[flecha] (cam) -- node[r]{imagen} (per);
+  \draw[flecha] (cal) -- node[r, right]{pose de la cámara} (per);
+  \draw[flecha] (per) -- node[r]{objetos} (pla);
+  \draw[flecha] (pla) -- node[r]{plan} (sup);
+  \draw[flecha] (sup) -- node[r]{puntos} (bra);
+  \draw[flecha] (bra) -- node[r]{UDP} (cue);
+  \draw[flecha] (sup) -- node[r, left]{abrir / cerrar} (man);
+  \draw[flecha] (man) -- node[r]{Modbus} (ins);
+  \draw[flecha] ([xshift=-3pt]cue.south) -- node[r, left]{\texttt{rt/lowcmd}} ([xshift=-3pt]mot.north);
+  \draw[flecha] ([xshift=3pt]mot.north) -- node[r, right]{\texttt{rt/lowstate}} ([xshift=3pt]cue.south);
 \end{tikzpicture}
-\vspace{0.2cm}
-\begin{itemize}\setlength{\itemsep}{2pt}\small
-  \item \textbf{Cuerpo}: sostiene las piernas en postura fija por \texttt{rt/lowcmd} y \emph{presta} los brazos
-        (autorizado por el instructor). Sin latido en 2~s, recupera los brazos.
-  \item \textbf{Percepción}: profundidad para el plano y los objetos, color para el nombre; marco del torso.
-  \item \textbf{Supervisor}: único que da un objeto por terminado; vigila a 50~Hz.
-  \item Configuración en \texttt{config/reto.yaml}; todo en el PC2; el portátil despliega y analiza.
+\vspace{0.1cm}
+\begin{itemize}\setlength{\itemsep}{1pt}\footnotesize
+  \item \textbf{Calibración}: dónde está la cámara en el torso (plano de la mesa + regla, y corrección medida tocando la mesa)
+  \item \textbf{Percepción}: profundidad para la mesa y los objetos, color para el nombre; todo en el marco del torso
+  \item \textbf{Planificación}: IK propia con la palma abajo y choques con mesa, bandejas y cuerpo; si un tramo choca, no se mueve
+  \item \textbf{Supervisor}: único que da un objeto por terminado; vigila a 50~Hz y lanza la salida segura
+  \item \textbf{Cuerpo}: sostiene las piernas en postura fija y \emph{presta} los brazos (autorizado por el instructor); sin
+        latido en 2~s, los detiene
+  \item Todo corre en el PC del robot (PC4); números en \texttt{config/reto.yaml}; el portátil despliega y analiza
 \end{itemize}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Comunicación con el robot: DDS, tópicos y manos}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.5cm, every node/.style={font=\tiny}, scale=0.94, transform shape]
+  \tikzset{p/.style={draw=gris, rounded corners=1pt, align=center, fill=white, minimum width=2.1cm, minimum height=0.7cm},
+    h/.style={p, dashed, minimum width=1.7cm}, r/.style={font=\tiny, text=gris}}
+  \node[p] (srv) {\texttt{camara\_servidor.py}\\ (root)};
+  \node[p, below=0.75cm of srv, fill=fondo] (n2) {\texttt{nivel2.py} (niveles 2--4)\\ percepción, plan, supervisor};
+  \node[p, below=0.75cm of n2, fill=fondo] (arn) {\texttt{arnes.py} (Cuerpo)\\ lazo a 500~Hz};
+  \node[h, left=0.55cm of srv] (cam) {D435i};
+  \node[h, right=1.15cm of n2] (man) {Mano izq.\\ 192.168.124.211};
+  \node[h, right=1.15cm of arn] (mot) {Placa de bajo\\ nivel y motores};
+  \draw[flecha] (cam) -- node[r, above]{USB 3} (srv);
+  \draw[flecha] (srv) -- node[r, right]{TCP local :5556} (n2);
+  \draw[flecha, <->] (n2) -- node[r, right, align=left]{UDP local :5620\\ mover, latido} (arn);
+  \draw[flecha, <->] (n2) -- node[r, above, align=center, pos=0.62]{Modbus\\ TCP} (man);
+  \draw[flecha] ([yshift=3pt]arn.east) -- node[r, above, pos=0.6]{\texttt{rt/lowcmd}} ([yshift=3pt]mot.west);
+  \draw[flecha] ([yshift=-3pt]mot.west) -- node[r, below, pos=0.4]{\texttt{rt/lowstate}} ([yshift=-3pt]arn.east);
+  \node[draw=grisclaro, dashed, rounded corners=2pt, fit=(srv)(n2)(arn), inner sep=6pt, label={[r]above:PC del robot (PC4)}] {};
+\end{tikzpicture}\\[2pt]
+{\tiny\color{gris} \texttt{unitree\_sdk2py} (CycloneDDS), dominio 0, \texttt{eth0}. El gemelo usa los mismos tópicos y
+registros en el dominio 1.\par}
+\end{column}
+\begin{column}{0.51\textwidth}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.25cm}Y@{}}
+\toprule
+\textbf{Canal} & \textbf{Uso} \\ \midrule
+\texttt{rt/lowstate} (DDS) & Lectura a $\sim$490~Hz: juntas, IMU y mando. Lo leen el Cuerpo y el Supervisor \\
+\texttt{rt/lowcmd} (DDS) & \textbf{Solo el Cuerpo}, 500~Hz: $q$, $\dot q$, kp, kd y $\tau$ de las 27 juntas + CRC \\
+\texttt{MotionSwitcher}\newline\texttt{Client} & \texttt{CheckMode} y \texttt{ReleaseMode}: pasa a Debug con el robot colgado \\
+\texttt{rt/arm\_sdk} & No: con la marcha de Unitree el cuerpo reacciona a los brazos \\
+\texttt{LocoClient} & No: el robot no camina \\
+Manos & Modbus TCP: FORCE\_SET 1498, ángulo 1486 / 1546, fuerza 1582 \\
+Mando (L2 + B) & En Debug Unitree no lo atiende: el Cuerpo lo lee en \texttt{rt/lowstate} y amortigua \\ \bottomrule
+\end{tabularx}
+\end{column}
+\end{columns}
 \end{frame}
 
 % =====================================================================================================================
@@ -231,10 +286,13 @@ Prisma & naranja, 10$\times$4$\times$4~cm, de pie & 47.8~g \\ \bottomrule
 \begin{column}{0.46\textwidth}
 \textbf{Qué hace:}
 \begin{enumerate}\setlength{\itemsep}{0pt}\footnotesize
-  \item congelar los brazos
-  \item \textbf{subir} 10~cm y \textbf{después} abrir (orden cambiado: abriendo abajo, los dedos golpeaban la mesa)
+  \item congelar los brazos donde están
+  \item \textbf{subir} la mano 10~cm (con el objeto, si lo lleva)
+  \item \textbf{abrir} la mano
   \item pose de espera y devolver los brazos al Cuerpo
 \end{enumerate}
+{\scriptsize\color{gris} El enunciado pide abrir y después subir. Lo invertimos: abriendo a 1~cm de la mesa, los dedos
+barren hacia abajo y golpean el tablero (gemelo: 1152~gf).\par}\vspace{2pt}
 {\scriptsize\color{gris} Si Modbus no contesta, reconecta y reintenta 3 veces.}
 \end{column}
 \end{columns}
@@ -615,6 +673,34 @@ el seguimiento del brazo llega a 5.3$^\circ$ y lo compensa la corrección del re
 4 & Pulgar en el aire al coger & Muñeca en un extremo: rango de $\psi$ y giro en dos pasos \\
 4 & La mano no abría en la salida segura & Modbus cortado por Ctrl+C: reconectar y reintentar \\ \bottomrule
 \end{tabularx}
+\end{frame}
+
+% =====================================================================================================================
+\begin{frame}{Lo que aprendimos del robot}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{itemize}\setlength{\itemsep}{4pt}\footnotesize
+  \item \textbf{El brazo no va adonde se le manda}: con kp $\leq$ 150 se queda 2--5~cm atrás de la consigna, sobre todo
+        hacia abajo $\rightarrow$ corregir con las juntas medidas
+  \item \textbf{La IMU deriva en yaw}: 0.3--1.35$^\circ$/min con el robot quieto $\rightarrow$ el giro se mide con las
+        piernas
+  \item \textbf{Modo Debug}: \texttt{CheckMode} daba \texttt{ai} (control de Unitree activo); \texttt{ReleaseMode}
+        suelta las piernas: solo con el robot colgado. En Debug, L2 + B lo atiende nuestro programa
+  \item \textbf{Un solo dueño de \texttt{rt/lowcmd}}: el Cuerpo escucha 1~s antes de arrancar; si otro publica, no arranca
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{itemize}\setlength{\itemsep}{4pt}\footnotesize
+  \item \textbf{Manos}: IP al revés (.211 la izquierda) y las dos responden como HAND\_ID 1; los registros se leen por
+        grupos, no de un bloque
+  \item \textbf{FORCE\_SET no es la fuerza final}: al cerrar, el firmware pasa de lo pedido (764~gf con 200); el
+        táctil por Modbus TCP dio 0 en las 754 lecturas del nivel~1
+  \item \textbf{Modbus es frágil}: un Ctrl+C a mitad de una lectura deja la mano sin responder $\rightarrow$ reconectar
+  \item \textbf{Cámara y modelo}: la D435i solo se abre como root (servidor aparte); con la pose inicial de la cámara, la
+        mano tocaba la mesa 3.9~cm antes de lo previsto; la batería por \texttt{rt/lf/bmsstate} llega a cero
+\end{itemize}
+\end{column}
+\end{columns}
 \end{frame}
 
 % =====================================================================================================================

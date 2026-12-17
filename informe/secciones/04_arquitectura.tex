@@ -31,7 +31,7 @@ Las interfaces se escribieron antes de programar (\cod{docs/INTERFACES.md}) y la
   \node[bloqueC, below=of pla] (bra) {Brazo\\ \scriptsize caminos de mínima sacudida};
   \node[bloqueC, below=of sup] (man) {Mano\\ \scriptsize Modbus TCP};
   \node[bloqueG, below=of bra] (cue) {Cuerpo (arnés)\\ \scriptsize único en \texttt{rt/lowcmd}};
-  \node[bloqueL, below=of per] (reg) {Registro\\ \scriptsize CSV 50 Hz, imágenes, JSON};
+  \node[bloqueL, below=of per] (reg) {Registro\\ \scriptsize lo escriben todos:\\ \scriptsize CSV 50 Hz, imágenes, JSON};
   \draw[flecha] (cam) -- (per);
   \draw[flecha] (cal) -- (per);
   \draw[flecha] (per) -- (pla);
@@ -39,8 +39,7 @@ Las interfaces se escribieron antes de programar (\cod{docs/INTERFACES.md}) y la
   \draw[flecha] (sup) -- (bra);
   \draw[flecha] (sup) -- (man);
   \draw[flecha] (bra) -- node[rotulo, right]{UDP: prestar, mover, latido} (cue);
-  \draw[flecha, dashed] (sup.north) to[bend right=25] node[rotulo, above]{IMU, juntas, fuerzas} (cal.north east);
-  \draw[flecha, dashed] (per) -- (reg);
+  \draw[flecha, dashed] (sup.north) to[bend right=25] node[rotulo, right, pos=0.15]{juntas medidas} (cal.north east);
 \end{tikzpicture}
 \caption{Bloques del sistema. El Cuerpo sostiene las piernas y presta los brazos; el Supervisor es el único que da
 una diana u objeto por terminado y el único que puede pedir la salida segura.}
@@ -76,6 +75,36 @@ Registro & cada programa en \cod{datos/<programa>_<fecha>/} & \cod{supervisor.cs
 \cod{supervisor_eventos.csv}, \cod{registro.csv}, imágenes y \cod{resumen.json} por tirada. \\ 
 Cuerpo & \cod{herramientas/arnes.py}, \cod{reto/cuerpo.py} & Teclado del operador + \cod{rt/lowstate} $\rightarrow$
 \cod{rt/lowcmd}; presta los brazos por UDP. \\ \bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Comunicación con el robot}
+Todo corre en el PC de desarrollo del robot (PC4), en tres procesos. \cod{camara_servidor.py} abre la D435i (necesita
+root) y entrega los fotogramas por un socket TCP local; \cod{arnes.py} es el Cuerpo; y el programa del nivel
+(\cod{nivel1.py} o \cod{nivel2.py}) hace la percepción, la planificación y la supervisión, y pide los movimientos al
+Cuerpo por UDP local. La tabla~\ref{tab:canales} resume los canales. No se usa \cod{LocoClient} (el robot no camina)
+ni \cod{rt/arm_sdk}.
+
+\begin{table}[H]
+\centering
+\caption{Canales de comunicación con el robot (SDK \cod{unitree_sdk2py} sobre CycloneDDS, dominio 0, interfaz
+\cod{eth0}; el gemelo usa los mismos tópicos y registros en el dominio 1).}
+\label{tab:canales}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize
+\rowcolors{2}{fila}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}X}
+\toprule
+\textbf{Canal} & \textbf{Uso} \\ \midrule
+\cod{rt/lowstate} (DDS, lectura) & $\sim$490~Hz medidos: juntas, IMU y mando. Lo leen el Cuerpo y el Supervisor. \\ 
+\cod{rt/lowcmd} (DDS, escritura) & Solo el Cuerpo, a 500~Hz: $q$, $\dot q$, kp, kd y par de las 27 juntas, con su CRC.
+Antes de arrancar escucha 1~s: si otro programa publica, no arranca. \\ 
+\cod{MotionSwitcher}\-\cod{Client} & \cod{CheckMode} (en el robot daba \cod{ai}, el control de Unitree activo) y
+\cod{ReleaseMode} para pasar a Debug, solo con el robot colgado. \\ 
+Manos (Modbus TCP) & \cod{pymodbus} a 192.168.124.211:6000 (izquierda): FORCE\_SET 1498, ángulo pedido 1486, ángulo
+medido 1546, fuerza 1582, borrar error 1004. Cada grupo de registros se lee por separado. \\ 
+Mando & En Debug el control de Unitree no atiende L2\,+\,B: el Cuerpo lo lee en \cod{rt/lowstate} y amortigua. \\ 
+Cámara y brazos (locales) & TCP 127.0.0.1:5556 para los fotogramas; UDP 127.0.0.1:5620 para prestar, mover y el latido. \\ \bottomrule
 \end{tabularx}}
 \end{table}
 
