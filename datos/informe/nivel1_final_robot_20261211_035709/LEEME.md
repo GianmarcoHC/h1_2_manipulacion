@@ -1,4 +1,4 @@
-# Nivel 1 en el robot real — tirada para el INFORME (11 dic 2026, 03:57 hora del robot)
+# Nivel 1 en el robot real — tirada para el INFORME (10 dic 2026, 14:57 hora de Lima; 11 dic 03:57 en el reloj del robot)
 
 Carpeta original: `datos/nivel1_20261211_035709` (copia intacta aquí, más la config de la laptop en ese momento).
 

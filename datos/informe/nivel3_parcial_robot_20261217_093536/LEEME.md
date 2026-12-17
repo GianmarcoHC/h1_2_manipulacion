@@ -1,4 +1,4 @@
-# Nivel 3 PARCIAL en el robot real — tirada para el INFORME (17 dic 2026, 09:35 hora del robot)
+# Nivel 3 PARCIAL en el robot real — tirada para el INFORME (16 dic 2026, 20:35 hora de Lima; 17 dic 09:35 en el reloj del robot)
 
 Carpeta original: `datos/nivel2_20261217_093536`. El programa es `nivel2.py --robot --nivel3`, que guarda en una carpeta
 `nivel2_*`. Aquí hay una copia intacta, más la config y el `nivel2.py` con los que se corrió. Son los mismos que en la

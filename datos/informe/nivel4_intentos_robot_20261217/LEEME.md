@@ -1,4 +1,4 @@
-# Nivel 4 en el robot real — intentos del 17 dic 2026 (10:30–10:57, hora del robot)
+# Nivel 4 en el robot real — intentos del 16 dic 2026 (21:30–21:57 hora de Lima; 17 dic 10:30–10:57 en el reloj del robot)
 
 `nivel2.py --nivel4 OBJETO`: el robot busca la cruz central del tablero, coge el objeto (no redondo) y lo deja sobre
 la cruz girado 90°. Si la muñeca no da el giro de una vez, lo hace en dos pasos con un punto intermedio de la mesa.

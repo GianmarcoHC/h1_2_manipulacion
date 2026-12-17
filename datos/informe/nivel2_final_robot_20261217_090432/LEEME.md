@@ -1,4 +1,4 @@
-# Nivel 2 en el robot real — tirada para el INFORME (17 dic 2026, 09:04 hora del robot)
+# Nivel 2 en el robot real — tirada para el INFORME (16 dic 2026, 20:04 hora de Lima; 17 dic 09:04 en el reloj del robot)
 
 Carpeta original: `datos/nivel2_20261217_090432` (copia intacta aquí, más la config y el `nivel2.py` de la laptop, sin
 cambios desde la tirada).

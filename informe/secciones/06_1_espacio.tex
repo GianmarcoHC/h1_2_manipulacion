@@ -65,7 +65,7 @@ error tiene sobre el tablero vacío?
 En el robot: la cámara ve el tablero desde $x \approx 0.35$~m del torso, a 0.8--1.0~m de distancia. Profundidad válida
 95--96~\%; ruido del plano 3.1~mm y temporal 2.6~mm a 0.8--1.0~m (3.8~mm a 1.0--1.2~m).
 \end{Respuesta}
-Medido el 8 de diciembre con \cod{herramientas/medir_quieto.py} y el robot quieto (\cod{datos/quieto_20261208_104345}
+Medido el 7 de diciembre con \cod{herramientas/medir_quieto.py} y el robot quieto (\cod{datos/quieto_20261208_104345}
 y \cod{_112913}). Como el borde cercano de la mesa está en $x = 0.244$, la cámara \textbf{no ve los primeros
 ${\sim}11$~cm} del tablero, ni los ArUco de las esquinas cercanas. La profundidad es fiable sobre el tablero, que es
 negro mate, pero no sobre superficies blancas en ángulo: el cubo blanco se ve a veces 2--3~cm más bajo de lo que mide.
@@ -118,7 +118,7 @@ cámara y deja de ser corregible. Por eso la calibración usa las juntas medidas
 \begin{Respuesta}
 0.03--0.06~píxeles de vibración en los ArUco de la mesa (0.05--0.09~mm; máximo 0.7~mm) en 60~s con el robot de pie y
 nadie cerca. El giro del cuerpo por la cámara fue de 0.003$^\circ$/min, mientras el yaw de la IMU derivaba
-0.32--0.73$^\circ$/min (y 1.35$^\circ$/min el 11 de diciembre).
+0.32--0.73$^\circ$/min (y 1.35$^\circ$/min el 10 de diciembre).
 \end{Respuesta}
 La cámara apenas se mueve; la IMU sí deriva, y ese dato decidió cómo vigila el supervisor el giro del cuerpo
 (sección~\ref{sec:supervisor}).
