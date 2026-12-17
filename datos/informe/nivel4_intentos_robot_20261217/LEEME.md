@@ -9,14 +9,14 @@ enteros (`registro.csv`, `supervisor.csv`) quedan en `datos/nivel2_20261217_<hor
 |---|---|---|---|---|
 | 103057 | prisma | (0.474, +0.004) | 0.6 cm | Sin plan: ni directo ni por los puntos intermedios de entonces |
 | 103113 | prisma | (0.474, +0.005) | 0.4 cm | Sin plan (igual) |
-| 103145 | prisma | (0.473, +0.004) | 1.0 cm | Plan en 2 pasos (psi −46). Agarrado con el pulgar justo (191 gf); al levantar se soltó (141 gf). Ctrl+C del operador; salida segura completa |
-| 105222 | prisma | (0.465, +0.003) | 2.0 cm | Plan en 2 pasos (psi −51). Agarrado (pulgar 259 gf). El operador paró con Ctrl+C a los 75 s; salida segura completa |
-| 105456 | cubo | (0.457, +0.004) | 0.6 cm | Plan en 2 pasos (psi −55). No agarrado: el pulgar cerró en el aire (ángulo 37). El cubo quedó a 15.8 cm de la cruz |
-| 105639 | cubo | (0.454, +0.002) | 1.7 cm | Plan en 2 pasos (psi −17). No agarrado (pulgar en ángulo 35). Ctrl+C; salida segura completa |
+| 103145 | prisma | (0.473, +0.004) | 1.0 cm | Plan en 2 pasos (psi −56 al coger, −46 en la cruz). Agarrado con el pulgar justo (191 gf); al levantar se soltó (141 gf). Ctrl+C del operador; salida segura completa |
+| 105222 | prisma | (0.465, +0.003) | 2.0 cm | Plan en 2 pasos (psi −71 al coger, −51 en la cruz). Agarrado (pulgar 259 gf). El operador paró con Ctrl+C a los 75 s; salida segura completa |
+| 105456 | cubo | (0.457, +0.004) | 0.6 cm | Plan en 2 pasos (psi −75 al coger, −55 en la cruz). No agarrado: el pulgar cerró en el aire (ángulo 37). El cubo quedó a 15.8 cm de la cruz |
+| 105639 | cubo | (0.454, +0.002) | 1.7 cm | Plan en 2 pasos (psi −77 al coger, −17 en la cruz). No agarrado (pulgar en ángulo 35). Ctrl+C; salida segura completa |
 
 - La **cruz** se encontró en los 6 intentos, a 0.4–2.0 cm del centro del tablero medido, con confianza 0.65–0.94.
 - Ningún intento terminó con el objeto en la cruz: **el nivel 4 no está superado**.
-- Causa de los agarres fallidos: para girar 90° de una vez, la muñeca cogía el objeto con un giro extremo (psi −55 a −77°).
+- Causa de los agarres fallidos: para girar 90° de una vez, la muñeca cogía el objeto con un giro extremo (psi −56 a −77°).
   Con ese giro, el error del brazo (~2 cm) cae de lado respecto de la pinza, y el pulgar no alcanza el objeto.
 - Cambios hechos después, en el código actual. Están **sin probar en el robot**:
   - `nivel4.psi_agarre_rango` [−40, 10]: solo agarres con la muñeca cerca de su giro natural.

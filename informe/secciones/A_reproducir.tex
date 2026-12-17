@@ -8,9 +8,9 @@ robot en la red \cod{UTEC_H1_2}:
 ./desplegar.sh                                     # código, configuración y modelo al robot
 ./camara.sh usb ; ./camara.sh                      # cámara a 5000 Mbps y su servidor
 ./ejecutar.sh herramientas/comprobar.py            # LISTO
-./ejecutar.sh herramientas/arnes.py --robot        # otra terminal: [t], polipasto, [n], [e], [v], [p]
-./ejecutar.sh herramientas/medir_mesa.py --vivo --camara provisional    # colocar la mesa (d = 17 cm)
-./ejecutar.sh herramientas/ver_camara.py --dianas --camara provisional  # las cuatro cruces se ven
+./ejecutar.sh herramientas/arnes.py --robot        # otra terminal (teclas del arnés)
+./ejecutar.sh herramientas/medir_mesa.py --vivo --camara provisional    # colocar la mesa, d = 17
+./ejecutar.sh herramientas/ver_camara.py --dianas --camara provisional  # se ven las cruces
 ./ejecutar.sh herramientas/nivel1.py --robot --solo-plan                # plan sin mover
 ./ejecutar.sh herramientas/nivel1.py --robot                            # la tirada (MOVER)
 ./desplegar.sh --traer                             # registros a la laptop
@@ -43,7 +43,7 @@ qué objeto va a cada bandeja.
 \renewcommand{\arraystretch}{1.12}
 {\small
 \rowcolors{2}{fila}{white}
-\begin{tabularx}{\textwidth}{lX}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.38\textwidth}X}
 \toprule
 \textbf{Fichero} & \textbf{Contenido} \\ \midrule
 \cod{config_reto_usada.yaml} & La configuración exacta de la tirada (correcciones, ganancias, tiempos, umbrales). \\ 

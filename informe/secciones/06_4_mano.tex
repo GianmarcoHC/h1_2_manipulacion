@@ -116,8 +116,10 @@ Se comprueba antes de levantar y otra vez arriba. En el robot:
         soltó al levantarlo. La comprobación de arriba lo detectó (141~gf).
 \end{itemize}
 \end{Respuesta}
-La primera versión pedía al pulgar más de 60~gf y daba ``agarrado'' cuando el pulgar solo rozaba. En el robot, los
-agarres fallidos dejaban el pulgar en 112--141~gf y los buenos en 259--767~gf, y el umbral de 190 los separa. En el
+La primera versión pedía al pulgar más de 60~gf y daba ``agarrado'' cuando el pulgar solo rozaba. En el robot, cuando el
+pulgar solo rozaba el objeto, los agarres fallidos lo dejaban en 112--141~gf y los buenos en 259--767~gf: el umbral de
+190 los separa. Cuando el pulgar cierra en el aire contra los otros dedos (el cubo del nivel~4, con 316~gf), lo
+detecta la primera condición. En el
 nivel~2, el pulgar sujetó con 337--395~gf y 2--3 dedos más. Cuando la comprobación falla, el programa no levanta:
 abre, retira el brazo, vuelve a mirar y lo intenta otra vez (\cod{nivel2.intentos}).
 

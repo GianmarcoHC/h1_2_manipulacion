@@ -129,7 +129,7 @@ Informe y documentación: ambos.
 \textbf{Nivel} & \textbf{Tarea y criterio} & \textbf{Puntos} \\ \midrule
 1 & Tocar 4 dianas con la yema del índice: $\leq$ 2~cm, $\leq$ 300~gf & 8 \\
 2 & Los 4 objetos, uno a uno, a su bandeja con la mano de su lado & 10 \\
-3 & Los 4 a la vez, 2 en el lado contrario; uno se mueve 5--10~cm & 12 \\
+3 & Los 4 a la vez, 2 en el lado contrario; otro se desplaza o gira 5--10~cm & 12 \\
 4 & Un objeto sobre la cruz central girado 90$^\circ$: $\leq$ 1.5~cm, $\leq$ 15$^\circ$ & 5 \\ \bottomrule
 \end{tabularx}
 \vspace{0.25cm}
@@ -232,7 +232,7 @@ Prisma & naranja, 10$\times$4$\times$4~cm, de pie & 47.8~g \\ \bottomrule
 \textbf{Qué hace:}
 \begin{enumerate}\setlength{\itemsep}{0pt}\footnotesize
   \item congelar los brazos
-  \item \textbf{subir} 10~cm y \textbf{después} abrir (al revés, los dedos golpeaban la mesa)
+  \item \textbf{subir} 10~cm y \textbf{después} abrir (orden cambiado: abriendo abajo, los dedos golpeaban la mesa)
   \item pose de espera y devolver los brazos al Cuerpo
 \end{enumerate}
 {\scriptsize\color{gris} Si Modbus no contesta, reconecta y reintenta 3 veces.}
@@ -274,7 +274,7 @@ Tiradas en el gemelo, niveles 1--2 & $>$ 400 \\ \bottomrule
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
 \includegraphics[width=\linewidth]{mapa_alcance_d20.png}\\
-{\tiny\color{gris} Mapa de alcance: verde, se ve y se coge con la palma abajo; amarillo, no se ve.}
+{\tiny\color{gris} Mapa de alcance con $d$ = 20~cm: verde, se ve y se coge con la palma abajo; amarillo, no se ve.}
 \end{column}
 \begin{column}{0.48\textwidth}
 \begin{itemize}\setlength{\itemsep}{3pt}\small
@@ -399,7 +399,7 @@ Cilindro & 30$^\circ$, mitad & 750 & 250 / 400 \\ \bottomrule
 6.1.5 Vibración de la cámara & 0.03--0.06~px en 60~s; giro 0.003$^\circ$/min; IMU 0.3--1.35$^\circ$/min & ArUco de la
 mesa, robot quieto \\
 6.2.1 Color o profundidad & Las dos: profundidad para el plano y los objetos, color para el nombre & Diseño \\
-6.2.2 Reconocer & Tono, saturación, alto, ancho, largo y forma; 76/84 fotos bien & 89 fotos reales etiquetadas \\
+6.2.2 Reconocer & Tono, saturación, alto, ancho, largo y forma; 76/84 fotos bien & 84 fotos reales etiquetadas \\
 6.2.3 Centro y giro & Rectángulo mínimo de la cara de arriba; 0.13~cm de media & Gemelo, 80 objetos \\
 6.2.4 Brazo y sombra & Esferas de 9~cm sobre la mano (modelo); la sombra no sobresale & Diseño \\
 6.2.5 Oclusión & Se mide antes de bajar; el brazo se corrige con las juntas & Robot, N1--N3 \\
@@ -426,8 +426,7 @@ corregidos \\
 6.3.7 Soltar el brazo & Congelar, subir, abrir, espera y devolver & Gemelo: 1152 $\rightarrow$ 39~gf \\
 6.4.1 Agarre por objeto & Desde arriba; esfera a 45$^\circ$ envuelta, meñique primero & Banco + mano sola \\
 6.4.2 FORCE\_SET & 200--250 dedos, 400--450 pulgar; pico al cerrar $\times$2.7--3.8 & \texttt{registro.csv} \\
-6.4.3 ¿Está agarrado? & Dedos lejos del cierre en vacío + pulgar $>$ 190~gf & Robot: buenos 259--767, malos
-112--141 \\
+6.4.3 ¿Está agarrado? & Dedos lejos del cierre en vacío + pulgar $>$ 190~gf & Robot: buenos 259--767, rozando 112--141 \\
 6.4.4 Contacto con la mesa & Fuerza del índice: 42--91~gf, 4/4 & Robot, nivel 1 \\
 6.4.5 Soltar & Corregir sobre la bandeja, bajar, abrir 200, subir y abrir & 8/8 quietos en la bandeja \\
 6.4.6 Mano a mano & No; relevo por la mesa programado (gemelo) & Diseño \\ \bottomrule
@@ -639,11 +638,11 @@ el seguimiento del brazo llega a 5.3$^\circ$ y lo compensa la corrección del re
   \item Dos manos con el pulgar reparado
   \item Calibración con los ArUco de las manos
   \item Fuerza medida con báscula
-  \item Menos tiempo por objeto ($\sim$130~s)
+  \item Menos tiempo por objeto (hoy $\sim$130~s)
 \end{itemize}
 \end{column}
 \end{columns}
-\vspace{0.7cm}
+\vspace{0.35cm}
 {\small\texttt{github.com/GianmarcoHC/h1\_2\_manipulacion}}
 \end{frame}
 
